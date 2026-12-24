@@ -4,6 +4,7 @@ import ModePicker from './ModePicker';
 import StudioScript from './StudioScript';
 import ReaderSettings from './ReaderSettings';
 import ReaderDialogue from './ReaderDialogue';
+import SceneResults from './SceneResults';
 import { speakBasic } from '../../../utils/basicReader';
 import { StudioRehearsalHeader, StudioRehearsalControls } from './StudioRehearsalChrome';
 import axios from '../../../redux/http';
@@ -14,6 +15,7 @@ import { isNativeIOS } from '../../../utils/purchases';
 import { SpeechRecognition as NativeSpeech } from '@capgo/capacitor-speech-recognition';
 import { cueProgress, tok as cueTokens, quietMsToEnd } from '../../../utils/cueMatch';
 import { spokenText } from '../../../utils/scriptParse';
+import { lineResult, sceneClock, summarize } from '../../../utils/sceneResults';
 import { ttsBody as buildTtsBody } from '../../../utils/lineDelivery';
 import { DIRECTIONS_ENABLED, sceneDirections } from './sceneDirections';
 import { lineAudio } from '../../../utils/lineAudio';
@@ -291,6 +293,14 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
   const actorAdvanceRef = useRef(null);
   const [sceneStarted, setSceneStarted] = useState(false);
   const [sceneComplete, setSceneComplete] = useState(false);
+  // How each actor line went, keyed by its place in the script.
+  const [results, setResults] = useState({});
+  const resultsRef = useRef({});
+  const [clockwork] = useState(() => sceneClock());
+  const [runInfo, setRunInfo] = useState({ run: 1, seconds: 0, practiced: false });
+  // Lines still to practice, or null while the whole scene is running.
+  const drillRef = useRef(null);
+  const nextDrillLineRef = useRef(null);
   const [showMicPermission, setShowMicPermission] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const isPausedRef = useRef(false);
@@ -694,6 +704,16 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     }
   }, [playPremiumTTS]);
 
+  const finishScene = useCallback(() => {
+    clockwork.stop();
+    const practiced = drillRef.current !== null;
+    drillRef.current = null;
+    // Practicing a few lines keeps the time of the run they came from.
+    setRunInfo((info) => ({ ...info, practiced, seconds: practiced ? info.seconds : clockwork.seconds() }));
+    setStatus('idle');
+    setSceneComplete(true);
+  }, [clockwork]);
+
   /**
    * Play ALL consecutive AI lines from startIdx, one line at a time.
    * Each line: fetch GPT response for that exact script line → display → TTS → next line.
@@ -765,9 +785,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     setAiCurrentCharacter('');
 
     if (idx >= lines.length) {
-      setStatus('idle');
-      setAiCurrentLine('🎬 Scene complete!');
-      setSceneComplete(true);
+      finishScene();
       return;
     }
 
@@ -775,22 +793,35 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     scrollToLine(idx);
     setStatus('listening');
     beginListeningRef.current?.();
-  }, [lines, userRole, voiceFor, prefetchPartnerLines, playTTS, scrollToLine, setCurrentLine, readerText]);
+  }, [lines, userRole, voiceFor, prefetchPartnerLines, playTTS, scrollToLine, setCurrentLine, readerText, finishScene]);
 
   /**
    * Called when actor finishes speaking. Records their line, then plays AI lines one by one.
+   * `heard` is what the recognizer returned; null when they tapped on instead.
    */
   const handleActorLineComplete = useCallback(
-    async (spokenText) => {
-      if (!spokenText.trim()) return;
+    async (said, heard = null) => {
+      if (!said.trim()) return;
       if (isProcessingRef.current) return; // prevent double-fire
       isProcessingRef.current = true;
 
       // Use refs for both to avoid stale closures
-      const newHistory = [...conversationHistoryRef.current, { role: 'actor', text: spokenText.trim() }];
+      const newHistory = [...conversationHistoryRef.current, { role: 'actor', text: said.trim() }];
       setConversationHistory(newHistory);
       conversationHistoryRef.current = newHistory;
       setLiveTranscript('');
+
+      const at = currentLineIdxRef.current;
+      const result = lineResult(spokenText(lines[at]?.dialogue || ''), heard, (resultsRef.current[at]?.tries || 0) + 1);
+      if (result) {
+        resultsRef.current = { ...resultsRef.current, [at]: result };
+        setResults(resultsRef.current);
+      }
+      if (drillRef.current) {
+        isProcessingRef.current = false;
+        nextDrillLineRef.current?.();
+        return;
+      }
 
       // Use ref for current index — always up to date
       // Listen mode advances ONE line at a time (consecutive same-character
@@ -806,9 +837,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       }
 
       if (nextIdx >= lines.length) {
-        setStatus('idle');
-        setAiCurrentLine('🎬 Scene complete!');
-        setSceneComplete(true);
+        finishScene();
         isProcessingRef.current = false;
         return;
       }
@@ -831,7 +860,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
         isProcessingRef.current = false;
       }
     },
-    [lines, userRole, playAiLinesFrom, scrollToLine, setCurrentLine]
+    [lines, userRole, playAiLinesFrom, scrollToLine, setCurrentLine, finishScene]
   );
 
   // The actor's expected turn = the CURRENT line only — progress one beat at a
@@ -880,7 +909,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       if (cueConfirmRef.current) { clearTimeout(cueConfirmRef.current); cueConfirmRef.current = null; }
       if (silenceTimerRef.current) { clearTimeout(silenceTimerRef.current); silenceTimerRef.current = null; }
       try { recognition.stop(); } catch { /* already stopped */ }
-      if (isActiveRef.current) handleActorLineComplete(text || expected);
+      if (isActiveRef.current) handleActorLineComplete(text || expected, text);
     };
 
     recognition.onresult = (event) => {
@@ -1045,7 +1074,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
         if (ctx && ctx.state === 'suspended') await ctx.resume();
         primeAudio(); // silent-buffer kick to re-wake playback after recording
       } catch { /* swallow */ }
-      if (isActiveRef.current) handleActorLineComplete(text || expected);
+      if (isActiveRef.current) handleActorLineComplete(text || expected, text);
     };
 
     // Content-match is the primary trigger; this ticker catches the very common
@@ -1134,6 +1163,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     setSceneStarted(true);
     isActiveRef.current = true;
     sceneStartTimeRef.current = Date.now();
+    clockwork.start();
     const firstLine = lines[0];
     if (firstLine && firstLine.character !== userRole) {
       playAiLinesFrom(0, []);
@@ -1143,7 +1173,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       setStatus('listening');
       beginListeningRef.current?.();
     }
-  }, [lines, userRole, applyPrimaryVoice, playAiLinesFrom, scrollToLine, setCurrentLine]);
+  }, [lines, userRole, applyPrimaryVoice, playAiLinesFrom, scrollToLine, setCurrentLine, clockwork]);
   useEffect(() => { startListenSceneRef.current = startListenScene; }, [startListenScene]);
 
   // Fallback: if listening misbehaves (noisy room, hard delivery), drop to the
@@ -1162,6 +1192,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     } catch { /* swallow */ }
     setReaderMode('pretimed');
     readerModeRef.current = 'pretimed';
+    drillRef.current = null; // the timed reader plays on to the end
     // primaryVoiceRef, not `voice` — this can fire in the same tick the scene
     // started (native recognition unavailable), when the state is still stale.
     startPreTimedSceneRef.current?.(primaryVoiceRef.current, prePauseSeconds, currentLineIdxRef.current);
@@ -1236,6 +1267,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       setSceneStarted(true);
       isActiveRef.current = true;
       sceneStartTimeRef.current ??= Date.now();
+      clockwork.start();
 
       const firstLine = lines[0];
       if (firstLine && firstLine.character !== userRole) {
@@ -1247,7 +1279,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
         beginListeningRef.current?.();
       }
     },
-    [SpeechRecognition, lines, userRole, applyPrimaryVoice, playAiLinesFrom, scrollToLine, canListen, setCurrentLine]
+    [SpeechRecognition, lines, userRole, applyPrimaryVoice, playAiLinesFrom, scrollToLine, canListen, setCurrentLine, clockwork]
   );
 
   // Start pre-timed mode — AI reads, then pauses for actor, then auto-advances
@@ -1264,6 +1296,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       // duration=0 → practice-log skipped, Jericho session_log dur=0, and
       // the Craft Journey End-Scene completion guard never fired.
       sceneStartTimeRef.current ??= Date.now();
+      clockwork.start();
 
       const generation = playGenRef.current;
       const stopped = () => !isActiveRef.current || generation !== playGenRef.current;
@@ -1271,8 +1304,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       const runPreTimed = async (idx) => {
         if (stopped()) return;
         if (idx >= lines.length) {
-          setStatus('idle');
-          setSceneComplete(true);
+          finishScene();
           return;
         }
 
@@ -1321,7 +1353,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
 
       runPreTimed(startIdx);
     },
-    [lines, userRole, applyPrimaryVoice, voiceFor, prefetchPartnerLines, playTTS, scrollToLine, readerText]
+    [lines, userRole, applyPrimaryVoice, voiceFor, prefetchPartnerLines, playTTS, scrollToLine, readerText, finishScene, clockwork]
   );
 
   // Bind the ref so onVoiceSelected (defined above) can call into the
@@ -1409,11 +1441,12 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
   const pauseScene = useCallback(() => {
     isPausedRef.current = true;
     setIsPaused(true);
+    clockwork.stop();
     haltTurn();
     if (audioContextRef.current?.state === 'running') {
       audioContextRef.current.suspend();
     }
-  }, [haltTurn, audioContextRef]);
+  }, [haltTurn, audioContextRef, clockwork]);
 
   /**
    * Resume from pause — restart recognition and audio context.
@@ -1422,6 +1455,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     isPausedRef.current = false;
     setIsPaused(false);
     isActiveRef.current = true;
+    clockwork.start();
     if (audioContextRef.current?.state === 'suspended') {
       audioContextRef.current.resume();
     }
@@ -1441,7 +1475,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     } else if (currentLine && currentLine.character !== userRole) {
       playAiLinesFrom(currentLineIdxRef.current, conversationHistoryRef.current);
     }
-  }, [lines, userRole, playAiLinesFrom, readerMode, voice, prePauseSeconds, audioContextRef]);
+  }, [lines, userRole, playAiLinesFrom, readerMode, voice, prePauseSeconds, audioContextRef, clockwork]);
 
   // Play the scene from any line: go back a beat, start here, or run it again.
   const jumpSeqRef = useRef(0);
@@ -1466,6 +1500,27 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     isProcessingRef.current = false;
     resumeScene();
   }, [haltTurn, primeAudio, resumeScene, scrollToLine, setCurrentLine]);
+
+  // A new run from the top, or from a line picked once the scene is over.
+  const runFrom = (idx) => {
+    drillRef.current = null;
+    if (idx === 0 || sceneComplete) {
+      resultsRef.current = {};
+      setResults({});
+      clockwork.reset();
+      setRunInfo((info) => ({ run: info.run + 1, seconds: 0, practiced: false }));
+    }
+    playFrom(idx);
+  };
+
+  // Practice only some lines: hear the cue, say the line, on to the next one.
+  const nextDrillLine = useCallback(() => {
+    const idx = drillRef.current?.shift();
+    if (idx === undefined) { finishScene(); return; }
+    playFrom(idx > 0 && lines[idx - 1].character !== userRole ? idx - 1 : idx);
+  }, [finishScene, lines, playFrom, userRole]);
+  useEffect(() => { nextDrillLineRef.current = nextDrillLine; }, [nextDrillLine]);
+  const practice = (indexes) => { drillRef.current = [...indexes]; nextDrillLine(); };
 
   // Back to the cue before this line: the actor hears it again, then answers.
   const goBack = useCallback(() => {
@@ -1532,12 +1587,19 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       audioContextRef.current = null;
     }
     // Log session to Jericho (fire and forget)
+    const ran = summarize(lines, userRole, resultsRef.current);
     const duration = sceneStartTimeRef.current ? Math.round((Date.now() - sceneStartTimeRef.current) / 1000) : 0;
     dispatch(logSession({
       session_type: 'live_scene',
       script_text: lines.map((l) => `${l.character}: ${l.dialogue}`).join('\n').slice(0, 2000),
       role_played: userRole,
-      ai_feedback: { conversation_history: conversationHistoryRef.current?.slice(-20) || [] },
+      ai_feedback: {
+        conversation_history: conversationHistoryRef.current?.slice(-20) || [],
+        ...(ran.ran > 0 && { scene_result: {
+          lines_by_voice: ran.byVoice, lines_ran: ran.ran, lines_total: ran.mine,
+          lines_to_revisit: ran.revisit.map((line) => line.index + 1),
+        } }),
+      },
       duration_seconds: duration,
     }));
     // Log to the practice-time tracker so the home widget reflects this
@@ -1657,6 +1719,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       className="dst-rehearsal fixed inset-0 z-[60] flex flex-col overflow-hidden"
       data-started={sceneStarted}
       data-paused={isPaused}
+      data-complete={sceneComplete}
       data-running={sceneStarted && !isPaused && !sceneComplete}
       style={{
         background: 'var(--aurora-bg, #FAFAF7)',
@@ -1776,7 +1839,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
           </div>
         )}
         <StudioScript lines={lines} userRole={userRole} currentLineIdx={currentLineIdx} panelRef={scriptPanelRef} hideActor={readerSettings.hideActor} showDirections={readerSettings.showDirections}
-          onPick={sceneStarted && (isPaused || sceneComplete) ? playFrom : undefined}/>
+          onPick={sceneStarted && (isPaused || sceneComplete) ? runFrom : undefined} results={sceneComplete ? results : undefined}/>
 
         {/* Main Stage */}
         <div className="dst-rehearsal-stage flex-1 flex flex-col items-center justify-center px-4 lg:px-6 min-h-0 overflow-y-auto relative z-10 bg-[var(--aurora-bg,#FAFAF7)]">
@@ -1872,7 +1935,10 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
           {/* AI Character Line Display — when listening, show the
               user's UPCOMING line in big teleprompter type so they can
               read it. When the AI is speaking, show the AI line. */}
-          {(sceneStarted || status !== 'idle') && (
+          {sceneComplete && <SceneResults summary={summarize(lines, userRole, results)} {...runInfo}
+            hideActor={readerSettings.hideActor} showDirections={readerSettings.showDirections}
+            onPractice={readerMode === 'pretimed' ? undefined : practice} />}
+          {!sceneComplete && (sceneStarted || status !== 'idle') && (
           <div className="dst-rehearsal-quote text-center max-w-2xl w-full mb-2 lg:mb-4">
             {status === 'playing' || aiCurrentLine ? (
               <>
@@ -1903,7 +1969,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
             <div className="hidden lg:flex items-center gap-3 mt-4">
               <button
                 type="button"
-                onClick={sceneComplete ? () => playFrom(0) : forceAdvanceActor}
+                onClick={sceneComplete ? () => runFrom(0) : forceAdvanceActor}
                 className="min-h-[48px] px-7 rounded-xl bg-[#D4A85F] hover:bg-[#C09850] text-[#0A0A0A] font-semibold cursor-pointer"
               >
                 {sceneComplete ? 'Run it again' : 'Next line'}
@@ -1980,7 +2046,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
         actorTurn={status === 'listening' && lines[currentLineIdx]?.character === userRole}
         readerMode={readerMode} transcript={liveTranscript} onNext={forceAdvanceActor}
         onPause={pauseScene} onResume={resumeScene} onEnd={() => endScene()} onTimed={() => switchToPretimedRef.current?.()}
-        onBack={goBack} onAgain={() => playFrom(0)} onTape={onTape && (() => endScene(onTape))} />}
+        onBack={goBack} onAgain={() => runFrom(0)} onTape={onTape && (() => endScene(onTape))} />}
       <div className="dst-rehearsal-footer px-4 sm:px-6 py-3 border-t border-[#1a1a2e] flex items-center justify-between">
         <div className="flex items-center gap-3 sm:gap-4 text-xs text-[rgba(10,10,10,0.62)]">
           <span>
