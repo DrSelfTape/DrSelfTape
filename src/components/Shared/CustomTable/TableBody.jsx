@@ -17,7 +17,7 @@ const BodyCell = styled(TableCell)(() => ({
 }));
 
 const BodyRow = styled(TableRow)(() => ({
-  backgroundColor: 'var(--color-white)',
+  backgroundColor: 'var(--dst-surface)',
   '&:nth-of-type(even)': {
     backgroundColor: 'var(--color-primary-light)',
   },

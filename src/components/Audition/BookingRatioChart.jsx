@@ -55,7 +55,7 @@ const BookingRatioChart = ({
         <YAxis />
         <Tooltip />
         <Legend />
-        <ReferenceLine y={0} stroke='#000' />
+        <ReferenceLine y={0} stroke='var(--dst-line-strong)' />
         
         {stackKeys?.map((key, index) => (
           <Bar

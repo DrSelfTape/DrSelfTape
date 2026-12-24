@@ -19,7 +19,7 @@ const ConnectReaders = () => {
 
       <div className='flex flex-col sm:flex-row gap-3 justify-center items-center mt-5'>
         <CustomButton
-          className='!min-w-[200px] !h-10 !bg-primary !text-white hover:!bg-primary-dark !font-medium !rounded-lg !shadow-sm hover:!shadow-md !transition-all !duration-200 !px-5 !py-2 !flex !items-center !justify-center !gap-2 group !text-sm'
+          className='!min-w-[200px] !h-10 !bg-primary !text-[var(--dst-on-fill-ink)] hover:!bg-primary-dark !font-medium !rounded-lg !shadow-sm hover:!shadow-md !transition-all !duration-200 !px-5 !py-2 !flex !items-center !justify-center !gap-2 group !text-sm'
           onClick={() => navigate('/scene-study/live-rehearsal')}
         >
           <UsersGroupIcon className='w-4 h-4 transition-transform group-hover:scale-110' />

@@ -38,13 +38,13 @@ function DeckGlyph({ emoji, pulse }) {
         <div key={i} style={{
           position: 'absolute', inset: 0, transform: `translateX(${off}px) rotate(${off / 2}deg)`,
           borderRadius: 12, background: 'color-mix(in oklch, var(--aurora-heritage-gold) 22%, transparent)',
-          border: '1px solid rgba(212,168,95,0.35)',
+          border: '1px solid rgba(180,221,164,0.35)',
         }} />
       ))}
       <div style={{
         position: 'absolute', inset: 0, borderRadius: 12,
         background: 'color-mix(in oklch, var(--aurora-heritage-gold) 40%, transparent)',
-        border: '1px solid rgba(212,168,95,0.55)',
+        border: '1px solid rgba(180,221,164,0.55)',
         display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 20,
       }}>{emoji}</div>
       {pulse && (

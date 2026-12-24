@@ -68,7 +68,7 @@ export default function V1HeroGraph({ data, onSubmitFirst }) {
 
   // Pre-compute solid color from the CSS variable for SVG fills that
   // can't consume var() directly inside `stop-color` of a gradient.
-  const solidGold = '#D4A85F';
+  const solidGold = '#B4DDA4';
   const solidSky = '#A7D6FF';
   const solidMint = '#9FE6B4';
   const solidPeach = '#FFC9A3';
@@ -88,7 +88,7 @@ export default function V1HeroGraph({ data, onSubmitFirst }) {
               fontSize: 10,
               padding: '3px 8px',
               borderRadius: 100,
-              background: 'rgba(10,10,10,0.05)',
+              background: 'var(--dst-line-soft)',
               color: 'var(--aurora-dim)',
               letterSpacing: '0.05em',
               fontWeight: 600,
@@ -103,15 +103,15 @@ export default function V1HeroGraph({ data, onSubmitFirst }) {
               width: 88,
               height: 88,
               borderRadius: '50%',
-              background: 'radial-gradient(circle at 50% 50%, rgba(212,168,95,0.18), rgba(212,168,95,0) 70%)',
-              border: '1px dashed rgba(212,168,95,0.45)',
+              background: 'radial-gradient(circle at 50% 50%, rgba(180,221,164,0.18), rgba(180,221,164,0) 70%)',
+              border: '1px dashed rgba(180,221,164,0.45)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               marginBottom: 16,
             }}
           >
-            <span style={{ fontFamily: 'Playfair Display, serif', fontSize: 30, color: 'var(--aurora-heritage-gold-deep, #7A5A18)' }}>0%</span>
+            <span style={{ fontFamily: 'Playfair Display, serif', fontSize: 30, color: 'var(--aurora-heritage-gold-deep, #C8F6B6)' }}>0%</span>
           </div>
           <div style={{ fontFamily: 'Playfair Display, serif', fontSize: 18, lineHeight: 1.3, color: 'var(--aurora-text)', marginBottom: 6 }}>
             Your ring starts with your first tape.
@@ -228,7 +228,7 @@ export default function V1HeroGraph({ data, onSubmitFirst }) {
           </defs>
           <circle cx={cx} cy={cy} r={ringR + 6} fill="url(#v1hg-ringbg)" />
           {/* background ring */}
-          <circle cx={cx} cy={cy} r={ringR} stroke="rgba(10,10,10,0.07)" strokeWidth="12" fill="none" />
+          <circle cx={cx} cy={cy} r={ringR} stroke="var(--dst-line)" strokeWidth="12" fill="none" />
           {/* foreground arc */}
           <circle
             className="v1hg-ring-arc"
@@ -336,7 +336,7 @@ export default function V1HeroGraph({ data, onSubmitFirst }) {
             display: 'inline-flex',
             gap: 2,
             padding: 3,
-            background: 'rgba(10,10,10,0.05)',
+            background: 'var(--dst-line-soft)',
             borderRadius: 100,
           }}
         >
@@ -356,13 +356,13 @@ export default function V1HeroGraph({ data, onSubmitFirst }) {
                 style={{
                   padding: '6px 12px',
                   borderRadius: 100,
-                  background: on ? '#FFFFFF' : 'transparent',
+                  background: on ? 'var(--dst-fill-ink)' : 'transparent',
                   boxShadow: on ? '0 2px 6px rgba(10,10,10,0.08), 0 0 0 1px rgba(10,10,10,0.04)' : 'none',
                   fontFamily: 'JetBrains Mono, monospace',
                   fontSize: 9,
                   letterSpacing: '0.15em',
                   fontWeight: on ? 700 : 500,
-                  color: on ? 'var(--aurora-text)' : 'var(--aurora-dim)',
+                  color: on ? 'var(--dst-on-fill-ink)' : 'var(--aurora-dim)',
                   border: 'none',
                   cursor: 'pointer',
                   transition: 'background 0.2s, box-shadow 0.2s, color 0.2s',

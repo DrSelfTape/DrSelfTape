@@ -77,7 +77,7 @@ export default function PostCallScreen({ partnerName, matchId, onClose, onHome }
         <button
           onClick={onHome || onClose}
           className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm text-[#0A0A0A] transition-all"
-          style={{ background: 'linear-gradient(135deg, #D4A85F, #7A5A18)' }}
+          style={{ background: 'linear-gradient(135deg, #B4DDA4, #C8F6B6)' }}
         >
           <Home className="w-4 h-4" /> Back to Home
         </button>

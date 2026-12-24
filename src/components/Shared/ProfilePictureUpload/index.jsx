@@ -249,7 +249,7 @@ export const ProfilePictureUpload = ({
             onClick={handleAvatarClick}
             disabled={disabled || isUploading}
             loading={isUploading}
-            className='!bg-primary !text-white hover:!bg-primary-dark !font-medium !px-4 !py-0.5 !rounded-md !text-sm !transition-all !w-full sm:!w-auto !shadow-sm hover:!shadow-md !h-8'
+            className='!bg-primary !text-[var(--dst-on-fill-ink)] hover:!bg-primary-dark !font-medium !px-4 !py-0.5 !rounded-md !text-sm !transition-all !w-full sm:!w-auto !shadow-sm hover:!shadow-md !h-8'
             startIcon={isUploading ? null : <CloudUploadIcon sx={{ fontSize: 18 }} />}
           >
             {isUploading 

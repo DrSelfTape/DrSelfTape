@@ -46,7 +46,7 @@ export default function NoTokensModal({ onClose, onUpgrade }) {
         style={{
           background: 'var(--aurora-surface-solid)',
           border: '1px solid var(--aurora-line)',
-          boxShadow: '0 24px 60px rgba(212,168,95,0.30), var(--aurora-shadow-modal)',
+          boxShadow: '0 24px 60px rgba(180,221,164,0.30), var(--aurora-shadow-modal)',
           animation: 'slideUp 0.3s ease',
         }}
       >
@@ -63,7 +63,7 @@ export default function NoTokensModal({ onClose, onUpgrade }) {
         </p>
         {/* Concrete, honest comparison — no "tokens" jargon, no fake trial */}
         {showUpgrade && (
-        <div className="text-left mb-5 rounded-2xl p-4" style={{ background: 'color-mix(in oklch, var(--aurora-heritage-gold, #D4A85F) 8%, transparent)', border: '1px solid var(--aurora-line)' }}>
+        <div className="text-left mb-5 rounded-2xl p-4" style={{ background: 'color-mix(in oklch, var(--aurora-heritage-gold, #B4DDA4) 8%, transparent)', border: '1px solid var(--aurora-line)' }}>
           {[
             ['Tape Reviews', 'The full deep read on every tape'],
             ['AI scene partner', 'Run any scene, at your pace'],
@@ -83,11 +83,11 @@ export default function NoTokensModal({ onClose, onUpgrade }) {
         {showUpgrade && (<>
         <button
           onClick={handleUpgrade}
-          className="aurora-mono w-full py-3.5 rounded-full text-white text-sm mb-1"
+          className="aurora-mono w-full py-3.5 rounded-full text-[var(--dst-on-fill-ink)] text-sm mb-1"
           style={{
-            background: 'linear-gradient(135deg, #D4A85F, #7A5A18)',
+            background: 'linear-gradient(135deg, #B4DDA4, #C8F6B6)',
             fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 700,
-            boxShadow: '0 8px 22px rgba(212,168,95,0.30)',
+            boxShadow: '0 8px 22px rgba(180,221,164,0.30)',
             border: 'none',
           }}
         >

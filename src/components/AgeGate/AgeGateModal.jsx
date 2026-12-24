@@ -27,7 +27,7 @@ import { performLogout, setDateOfBirth } from '../../redux/features/auth/authSli
 import { MIN_SIGNUP_AGE, calculateAge, meetsMinAge } from '../../utils/age';
 import { isAgeGateHeld, subscribeAgeGateHold } from './ageGateHold';
 
-const PRIMARY_GOLD = '#D4A85F';
+const PRIMARY_GOLD = '#B4DDA4';
 // Ink and brass come from the theme so the card reads on light and dark
 // --dst-paper alike. brass-deep is the text-safe rung in every theme.
 const DEEP_GOLD = 'var(--dst-brass-deep)';
@@ -108,7 +108,7 @@ export default function AgeGateModal() {
         maxHeight: 'calc(100dvh - 40px)',
         background: 'var(--dst-paper)',
         borderRadius: 20,
-        border: '1px solid rgba(212, 168, 95, 0.35)',
+        border: '1px solid rgba(180,221,164,0.35)',
         boxShadow: '0 20px 60px rgba(0,0,0,0.35)',
         display: 'flex', flexDirection: 'column',
         overflow: 'hidden',
@@ -155,7 +155,7 @@ export default function AgeGateModal() {
             style={{
               width: '100%', height: 48, padding: '0 14px',
               borderRadius: 12,
-              border: '1px solid rgba(212, 168, 95, 0.4)',
+              border: '1px solid rgba(180,221,164,0.4)',
               background: 'var(--dst-surface)',
               fontFamily: "'Space Grotesk', sans-serif",
               fontSize: 15, color: 'var(--dst-ink)',
@@ -180,7 +180,7 @@ export default function AgeGateModal() {
           padding: '16px 22px 22px',
           display: 'flex', flexDirection: 'column', gap: 10,
           background: 'var(--dst-paper)',
-          borderTop: '1px solid rgba(212, 168, 95, 0.18)',
+          borderTop: '1px solid rgba(180,221,164,0.18)',
           marginTop: 12,
         }}>
           <button

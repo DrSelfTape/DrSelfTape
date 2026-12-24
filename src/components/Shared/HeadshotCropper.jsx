@@ -88,7 +88,7 @@ export default function HeadshotCropper({ imageSrc, onCancel, onComplete }) {
           type="range" min={1} max={3} step={0.01} value={zoom}
           onChange={(e) => setZoom(Number(e.target.value))}
           aria-label="Zoom"
-          style={{ width: '100%', accentColor: '#D4A85F' }}
+          style={{ width: '100%', accentColor: '#B4DDA4' }}
         />
         <div style={{ display: 'flex', gap: 12 }}>
           <button
@@ -101,7 +101,7 @@ export default function HeadshotCropper({ imageSrc, onCancel, onComplete }) {
           <button
             onClick={handleUse}
             disabled={saving || !pixels}
-            style={{ flex: 2, padding: '13px', borderRadius: 14, background: 'linear-gradient(135deg, #D4A85F, #7A5A18)', border: 'none', color: '#0E0D0A', fontSize: 15, fontWeight: 800, cursor: 'pointer', opacity: (saving || !pixels) ? 0.6 : 1 }}
+            style={{ flex: 2, padding: '13px', borderRadius: 14, background: 'linear-gradient(135deg, #B4DDA4, #C8F6B6)', border: 'none', color: '#0E0D0A', fontSize: 15, fontWeight: 800, cursor: 'pointer', opacity: (saving || !pixels) ? 0.6 : 1 }}
           >
             {saving ? 'Saving…' : 'Use photo'}
           </button>

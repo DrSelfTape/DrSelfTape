@@ -59,7 +59,7 @@ const ProfileCompleteness = ({ onTapMissing }) => {
       className="rounded-2xl p-4 mb-4"
       style={{
         background: 'var(--aurora-surface, rgba(255,255,255,0.9))',
-        border: '1px solid var(--aurora-line, rgba(10,10,10,0.08))',
+        border: '1px solid var(--aurora-line, var(--dst-line))',
       }}
     >
       <div className="flex items-baseline justify-between mb-2">
@@ -80,7 +80,7 @@ const ProfileCompleteness = ({ onTapMissing }) => {
       {/* Progress bar */}
       <div
         className="h-1.5 rounded-full mb-3 overflow-hidden"
-        style={{ background: 'var(--aurora-line, rgba(10,10,10,0.08))' }}
+        style={{ background: 'var(--aurora-line, var(--dst-line-soft))' }}
       >
         <div
           className="h-full transition-all duration-500"

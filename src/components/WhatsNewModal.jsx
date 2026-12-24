@@ -16,7 +16,7 @@ import { Sparkles, X } from 'lucide-react';
 import { WHATS_NEW } from '../data/whatsNew';
 
 export const WHATS_NEW_SEEN_KEY = 'dst_whats_new_seen';
-const GOLD = '#D4A85F';
+const GOLD = '#B4DDA4';
 const latestId = () => (WHATS_NEW[0]?.id || 0);
 
 export default function WhatsNewModal({ enabled = true, forceOpen = false, onClose }) {
@@ -71,7 +71,7 @@ export default function WhatsNewModal({ enabled = true, forceOpen = false, onClo
         style={{
           width: '100%', maxWidth: 420, maxHeight: '88vh', overflowY: 'auto',
           background: 'var(--aurora-surface-solid, #fff)',
-          border: '1px solid var(--aurora-glass-border, rgba(10,10,10,0.08))',
+          border: '1px solid var(--aurora-glass-border, var(--dst-line))',
           borderRadius: 26, boxShadow: 'var(--aurora-shadow-modal, 0 20px 60px rgba(0,0,0,0.3))',
           padding: '22px 20px calc(20px + env(safe-area-inset-bottom, 0px))',
           animation: 'whatsNewPop 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards',
@@ -84,7 +84,7 @@ export default function WhatsNewModal({ enabled = true, forceOpen = false, onClo
           </span>
           <button onClick={dismiss} aria-label="Close" style={{
             width: 30, height: 30, borderRadius: 9, border: 'none', cursor: 'pointer',
-            background: 'var(--aurora-glass, rgba(10,10,10,0.04))', display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: 'var(--aurora-glass, var(--dst-line-soft))', display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
             <X size={16} color="var(--aurora-sub, rgba(10,10,10,0.5))" />
           </button>
@@ -96,25 +96,25 @@ export default function WhatsNewModal({ enabled = true, forceOpen = false, onClo
               fontSize: 21, color: 'var(--aurora-text, #0A0A0A)', margin: 0, letterSpacing: '-0.4px',
               fontFamily: "'Playfair Display', serif",
             }}>{rel.title}</h2>
-            <p style={{ fontSize: 12, color: 'var(--aurora-dim, rgba(10,10,10,0.4))', margin: '3px 0 0', fontWeight: 600 }}>
+            <p style={{ fontSize: 12, color: 'var(--aurora-dim, var(--dst-ink-3))', margin: '3px 0 0', fontWeight: 600 }}>
               Version {rel.version} · {rel.date}
             </p>
             {rel.intro && (
-              <p style={{ fontSize: 13.5, color: 'var(--aurora-sub, rgba(10,10,10,0.6))', margin: '10px 0 0', lineHeight: 1.5 }}>{rel.intro}</p>
+              <p style={{ fontSize: 13.5, color: 'var(--aurora-sub, var(--dst-ink-2))', margin: '10px 0 0', lineHeight: 1.5 }}>{rel.intro}</p>
             )}
 
             <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
               {rel.highlights.map((h) => (
                 <div key={h.title} style={{
                   display: 'flex', alignItems: 'flex-start', gap: 12,
-                  background: 'var(--aurora-glass, rgba(10,10,10,0.03))',
-                  border: '1px solid var(--aurora-glass-border, rgba(10,10,10,0.06))',
+                  background: 'var(--aurora-glass, var(--dst-line-soft))',
+                  border: '1px solid var(--aurora-glass-border, var(--dst-line))',
                   borderRadius: 16, padding: 12,
                 }}>
                   <span style={{ fontSize: 20, lineHeight: 1, marginTop: 1 }}>{h.emoji}</span>
                   <div>
                     <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--aurora-text, #0A0A0A)', margin: '0 0 2px' }}>{h.title}</p>
-                    <p style={{ fontSize: 12.5, color: 'var(--aurora-sub, rgba(10,10,10,0.6))', margin: 0, lineHeight: 1.5 }}>{h.body}</p>
+                    <p style={{ fontSize: 12.5, color: 'var(--aurora-sub, var(--dst-ink-2))', margin: 0, lineHeight: 1.5 }}>{h.body}</p>
                   </div>
                 </div>
               ))}

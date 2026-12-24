@@ -18,6 +18,10 @@
   --dst-shadow-raised:0 12px 30px #0003; --dst-shadow-color:#0003;
   --dst-font-serif:'Manrope',sans-serif; --dst-font-sans:'Manrope',sans-serif;
   --aurora-surface:var(--dst-surface);
+  --color-input:var(--dst-line-strong); --color-input-hover:var(--dst-ink-faint); --color-input-active:var(--dst-brass-ui);
+  --color-input-placeholder:var(--dst-ink-3); --color-input-disabled:var(--dst-surface-sunken); --color-input-title:var(--dst-ink-2);
+  --color-primary:var(--dst-brass-ui); --color-primary-dark:var(--dst-fill-ink-press); --color-primary-light:var(--dst-brass-tint);
+  --color-secondary:var(--dst-ink-2); --color-secondary-light:var(--dst-surface);
   --bg-deepest: var(--dst-paper);
   --bg-deep: var(--dst-paper);
   --bg-card: var(--dst-surface);
@@ -122,3 +126,10 @@
 .studio-mobile-shell button[aria-label="Ask Slate"]::after{content:'✦';color:#1d3d2d;font-size:27px;line-height:1}
 .studio-app-header button[aria-label*="otification"]{background:#213432!important;border-color:#4b6255!important}
 .future-theme .future-sides-upload{background:linear-gradient(125deg,#263d35,#182829)!important;border-color:#486c53!important}
+/* Inside the desktop frame the sheet is the surface; full-page panels must not
+   paint their own darker page on top of it. */
+.future-theme .console-paper .dst-studio-panel{background:transparent}
+/* MUI paints disabled values with a near-black text fill; keep them legible. */
+.future-theme .MuiInputBase-input.Mui-disabled{-webkit-text-fill-color:var(--dst-ink-2);color:var(--dst-ink-2)}
+.future-theme .MuiSelect-icon{color:var(--dst-ink-2)}
+.future-theme .console-paper .topbar-style{background:transparent!important}

@@ -86,7 +86,7 @@ export default function ReaderOnboardingModal({ onClose }) {
           className="aurora-mono w-full py-3 rounded-full transition-colors"
           style={{
             background: 'linear-gradient(135deg, var(--aurora-accent), var(--aurora-accent-deep))',
-            color: '#fff',
+            color: 'var(--dst-on-fill-ink)',
             fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase',
             boxShadow: 'var(--aurora-shadow-coral)',
             border: 'none',

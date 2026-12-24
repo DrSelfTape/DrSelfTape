@@ -43,7 +43,7 @@ export const Textarea = ({
             position: 'absolute',
             top: required ? '-8.5px' : '-5.5px',
             left: '12px',
-            backgroundColor: 'var(--color-white)',
+            backgroundColor: 'var(--dst-surface)',
             padding: '0 4px',
             zIndex: 1,
             transform: 'none',
@@ -85,10 +85,10 @@ export const Textarea = ({
           '& .MuiInputBase-root': {
             fontFamily: '"Inter", sans-serif',
             fontSize: '14px',
-            color: 'var(--color-secondary-dark)',
+            color: 'var(--dst-ink)',
             backgroundColor:
               !className &&
-              (disabled ? 'var(--color-input-disabled)' : 'var(--color-white)'),
+              (disabled ? 'var(--color-input-disabled)' : 'var(--dst-surface)'),
             borderRadius: '2px',
             padding: '9px 12px',
             '& fieldset': {
@@ -128,7 +128,7 @@ export const Textarea = ({
             fontFamily: '"Inter", sans-serif',
             fontSize: '12px',
             color: error ? 'var(--color-danger)' : 'var(--color-input-title)',
-            backgroundColor: 'var(--color-white)',
+            backgroundColor: 'var(--dst-surface)',
             padding: '0 4px',
             transform: 'translate(14px, -6px) scale(0.75)',
             '&.Mui-focused': {

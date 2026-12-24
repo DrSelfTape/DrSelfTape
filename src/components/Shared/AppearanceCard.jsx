@@ -108,7 +108,7 @@ export default function AppearanceCard({ profile }) {
             style={{
               padding: '11px 18px', borderRadius: 12, minHeight: 44, fontSize: 13.5, fontWeight: 700,
               background: 'linear-gradient(135deg, var(--aurora-accent), var(--aurora-accent-deep))',
-              border: 'none', color: '#fff', boxShadow: 'var(--aurora-shadow-coral)',
+              border: 'none', color: 'var(--dst-on-fill-ink)', boxShadow: 'var(--aurora-shadow-coral)',
               cursor: busy ? 'default' : 'pointer', opacity: busy ? 0.6 : 1,
             }}
           >

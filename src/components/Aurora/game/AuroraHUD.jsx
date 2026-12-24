@@ -102,8 +102,8 @@ export function AuroraHUD({ className = '', style = {} }) {
           height: 52px;
           border-radius: 18px;
           color: #0A0A0A;
-          background: linear-gradient(145deg, var(--aurora-heritage-gold-light, #F0D097), var(--aurora-heritage-gold));
-          box-shadow: 0 12px 22px rgba(212,168,95,.24), inset 0 1px 0 rgba(255,255,255,.55);
+          background: linear-gradient(145deg, var(--aurora-heritage-gold-light, #DDFFD0), var(--aurora-heritage-gold));
+          box-shadow: 0 12px 22px rgba(180,221,164,.24), inset 0 1px 0 rgba(255,255,255,.55);
         }
         .aurora-game-hud__level span,
         .aurora-game-hud__topline,
@@ -143,7 +143,7 @@ export function AuroraHUD({ className = '', style = {} }) {
           min-width: 6px;
           border-radius: inherit;
           background: linear-gradient(90deg, var(--aurora-mint), var(--aurora-sky), var(--aurora-heritage-gold));
-          box-shadow: 0 0 16px rgba(212,168,95,.34);
+          box-shadow: 0 0 16px rgba(180,221,164,.34);
         }
         .aurora-game-hud__stats {
           display: flex;
