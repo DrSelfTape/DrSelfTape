@@ -1,7 +1,7 @@
 import {
   Monitor, BookOpen, Target, Send, LayoutDashboard, Users2, MessageSquare,
   UserCircle, Clapperboard, Sparkles, Video, Crown, Film,
-  Brain, FileText, Trophy, Gift, Settings, Bell, BarChart3, Compass, Star,
+  Brain, FileText, Trophy, Gift, Settings, Bell, BarChart3, Compass, Star, TrendingUp,
 } from 'lucide-react';
 
 /* ── Grouped desktop navigation ──
@@ -42,6 +42,7 @@ export const NAV_GROUPS = [
       { label: 'Scene Study', path: '/dashboard/scene-study', icon: BookOpen },
       { label: 'Scripts', path: '/dashboard/scripts', icon: FileText },
       { label: 'Self-Tapes', path: '/dashboard/self-tapes', icon: Video },
+      { label: 'Progress', path: '/dashboard/progress', icon: TrendingUp },
       // Routed but linked from nowhere on desktop (mobile reaches it from the
       // Home teaser).
       { label: 'Craft Journey', path: '/dashboard/craft-journey', icon: Compass },

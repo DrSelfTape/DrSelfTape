@@ -69,6 +69,7 @@ const SceneStudy = lazy(() => import('../panels/Dashboard/SceneStudy'));
 const CDSim = lazy(() => import('../panels/Dashboard/CDSim'));
 const DashboardProfile = lazy(() => import('../panels/Dashboard/Profile'));
 const Scripts = lazy(() => import('../panels/Dashboard/Scripts'));
+const Progress = lazy(() => import('../panels/Dashboard/Progress'));
 const Reports = lazy(() => import('../panels/Dashboard/Reports'));
 const Submissions = lazy(() => import('../panels/Dashboard/Submissions'));
 const AuditionGenerator = lazy(() => import('../panels/Dashboard/AuditionGenerator'));
@@ -187,6 +188,7 @@ export const commonRoutes = [
       { path: 'scene-study', moduleName: 'SceneStudy', element: <SceneStudy /> },
       { path: 'auditions', moduleName: 'Auditions', element: <DashboardAuditions /> },
       { path: 'submissions', moduleName: 'Submissions', element: <Submissions /> },
+      { path: 'progress', moduleName: 'Progress', element: <Progress /> },
       { path: 'reports', moduleName: 'Reports', element: <Reports /> },
       { path: 'scripts', moduleName: 'Scripts', element: <Scripts /> },
       { path: 'membership', moduleName: 'Membership', element: <Membership /> },
