@@ -123,6 +123,7 @@ const endPoints = {
   scenePartner: `${baseURL}/v1/ai/scene-partner/`,
   transcribe: `${baseURL}/v1/ai/transcribe/`,
   tts: `${baseURL}/v1/ai/tts/`,
+  sceneDirections: `${baseURL}/v1/ai/scene-directions/`,
 
   // Jericho — Self-Evolving AI Coach
   actorMemory: `${baseURL}/v1/ai/actor-memory/`,
