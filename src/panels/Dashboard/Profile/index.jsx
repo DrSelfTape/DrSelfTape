@@ -308,7 +308,7 @@ export default function Profile() {
               style={{
                 background: 'linear-gradient(135deg, var(--aurora-peach) 0%, var(--aurora-heritage-gold) 55%, var(--aurora-accent-deep) 100%)',
                 color: 'var(--aurora-bg)',
-                boxShadow: '0 8px 20px rgba(212,168,95,0.25)',
+                boxShadow: '0 8px 20px rgba(180,221,164,0.25)',
               }}
             >
               Got It
@@ -398,12 +398,12 @@ export default function Profile() {
                   src={avatarPreview}
                   alt="Avatar"
                   className="w-32 h-32 rounded-full object-cover border-4"
-                  style={{ borderColor: 'rgba(212,168,95,0.20)' }}
+                  style={{ borderColor: 'rgba(180,221,164,0.20)' }}
                 />
               ) : (
                 <div
                   className="w-32 h-32 rounded-full flex items-center justify-center border-4"
-                  style={{ background: 'var(--aurora-heritage-gold)', borderColor: 'rgba(212,168,95,0.20)' }}
+                  style={{ background: 'var(--aurora-heritage-gold)', borderColor: 'rgba(180,221,164,0.20)' }}
                 >
                   <span className="text-3xl font-bold" style={{ color: 'var(--aurora-bg)' }}>
                     {getInitials(profile)}
@@ -434,7 +434,7 @@ export default function Profile() {
             </h2>
             <span
               className="inline-block mt-1 px-3 py-0.5 text-xs font-medium rounded-full capitalize"
-              style={{ background: 'rgba(212,168,95,0.10)', color: 'var(--aurora-accent-deep)' }}
+              style={{ background: 'rgba(180,221,164,0.10)', color: 'var(--aurora-accent-deep)' }}
             >
               {profile?.role || 'actor'}
             </span>
@@ -457,8 +457,8 @@ export default function Profile() {
           {/* Referral Card */}
           {referral.code && (
             <div className="aurora-card p-5 mt-6" style={{
-              background: 'linear-gradient(135deg, rgba(212,168,95,0.08), var(--aurora-glass))',
-              border: '1px solid rgba(212,168,95,0.30)',
+              background: 'linear-gradient(135deg, rgba(180,221,164,0.08), var(--aurora-glass))',
+              border: '1px solid rgba(180,221,164,0.30)',
             }}>
               <div className="flex items-center gap-2 mb-3">
                 <Gift className="w-4 h-4" style={{ color: 'var(--aurora-accent-deep)' }} />
@@ -496,7 +496,7 @@ export default function Profile() {
                     url: referral.share_url || `https://drselftape.app/signup?ref=${referral.code}`,
                   }).catch(() => {})}
                   className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold mb-3 transition-colors"
-                  style={{ background: 'rgba(212,168,95,0.12)', border: '1px solid rgba(212,168,95,0.35)', color: 'var(--aurora-accent-deep)' }}
+                  style={{ background: 'rgba(180,221,164,0.12)', border: '1px solid rgba(180,221,164,0.35)', color: 'var(--aurora-accent-deep)' }}
                 >
                   <Share2 className="w-4 h-4" /> Share Invite Link
                 </button>

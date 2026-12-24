@@ -67,10 +67,10 @@ function AnalyzingPhase({ error, onRetry }) {
               <div
                 style={{
                   width: 32, height: 32, borderRadius: '50%', flexShrink: 0,
-                  background: done ? '#9FE6B4' : active ? '#D4A85F' : 'rgba(10,10,10,0.06)',
+                  background: done ? '#9FE6B4' : active ? '#B4DDA4' : 'var(--dst-line-soft)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   color: '#0E0D0A',
-                  boxShadow: active ? '0 0 16px rgba(212,168,95,0.55)' : 'none',
+                  boxShadow: active ? '0 0 16px rgba(180,221,164,0.55)' : 'none',
                   transition: 'background 0.3s, box-shadow 0.3s',
                 }}
               >
@@ -121,11 +121,11 @@ function AnalyzingPhase({ error, onRetry }) {
               padding: '12px 22px',
               borderRadius: 12,
               background: 'linear-gradient(135deg, var(--aurora-heritage-gold-light) 0%, var(--aurora-heritage-gold) 55%, var(--aurora-heritage-gold-deep) 100%)',
-              color: '#FFF',
+              color: 'var(--dst-on-fill-ink)',
               border: 'none',
               fontWeight: 600,
               cursor: 'pointer',
-              boxShadow: '0 8px 20px rgba(212,168,95,0.25)',
+              boxShadow: '0 8px 20px rgba(180,221,164,0.25)',
             }}
           >
             Retry

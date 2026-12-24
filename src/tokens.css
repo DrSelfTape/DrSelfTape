@@ -31,11 +31,9 @@
  *  inset     --dst-safe-top/-bottom/-left/-right
  * ══════════════════════════════════════════════════════════════════════ */
 
-/* The light (paper) scale. Also restored inside .console-paper, the light
- * island that legacy panels render on when the noir console is on. */
-:root,
-[data-surface="console"] .console-paper,
-[data-theme="dark"] .console-paper {
+/* The light (paper) scale: the base values. The app itself runs on the dark
+ * green overrides in FutureStudio/future-theme.css, on every platform. */
+:root {
   color-scheme: light;
 
   /* ── Surfaces ─────────────────────────────────────────────────────── */

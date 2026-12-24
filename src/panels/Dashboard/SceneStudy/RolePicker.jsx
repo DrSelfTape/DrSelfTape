@@ -3,7 +3,7 @@ import { PARTNER_VOICES as VOICES, DEFAULT_PARTNER_VOICE } from './partnerVoices
 const chip = (selected) => `min-h-[44px] rounded-xl border-2 transition-colors cursor-pointer ${
   selected
     ? 'border-[#D4A85F] bg-[#D4A85F]/10 text-[#7A5A18]'
-    : 'border-[rgba(10,10,10,0.14)] bg-white text-[rgba(10,10,10,0.72)] hover:border-[rgba(10,10,10,0.3)]'
+    : 'border-[var(--dst-line)] bg-white text-[rgba(10,10,10,0.72)] hover:border-[rgba(10,10,10,0.3)]'
 }`;
 
 /** The one screen between a script and hearing it: who you are, who reads with you, go. */

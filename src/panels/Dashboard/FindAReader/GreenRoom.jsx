@@ -58,7 +58,7 @@ const GreenRoom = ({ onSelectMatch } = {}) => {
               onClick={() => (isMobile || Capacitor.isNativePlatform())
                 ? window.dispatchEvent(new CustomEvent('drst-navigate', { detail: { panel: 'find-a-reader' } }))
                 : navigate('/dashboard/find-a-reader')}
-              className="aurora-mono px-8 py-3 rounded-full text-white transition-all"
+              className="aurora-mono px-8 py-3 rounded-full text-[var(--dst-on-fill-ink)] transition-all"
               style={{
                 background: 'linear-gradient(135deg, var(--aurora-accent), var(--aurora-accent-deep))',
                 fontSize: 'var(--type-sm)', letterSpacing: '0.12em', textTransform: 'uppercase',

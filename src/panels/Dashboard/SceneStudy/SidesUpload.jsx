@@ -133,7 +133,7 @@ export default function SidesUpload({ onReady }) {
                 <path d="M4 12a8 8 0 018-8" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
               </svg>
               <p style={{ fontSize: 13, fontWeight: 600, color: 'var(--aurora-text, #0A0A0A)', margin: 0 }}>Reading your sides…</p>
-              <p style={{ fontSize: 11, color: 'var(--aurora-sub, rgba(10,10,10,0.5))', margin: 0 }}>Finding your role + the other parts. This can take up to 90 seconds</p>
+              <p style={{ fontSize: 11, color: 'var(--aurora-sub, var(--dst-ink-2))', margin: 0 }}>Finding your role + the other parts. This can take up to 90 seconds</p>
             </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -144,7 +144,7 @@ export default function SidesUpload({ onReady }) {
               </div>
               <div style={{ minWidth: 0 }}>
                 <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--aurora-text, #0A0A0A)', margin: 0, letterSpacing: '-0.2px' }}>Upload your audition sides</p>
-                <p style={{ fontSize: 12, color: 'var(--aurora-sub, rgba(10,10,10,0.55))', margin: '4px 0 0', lineHeight: 1.35 }}>
+                <p style={{ fontSize: 12, color: 'var(--aurora-sub, var(--dst-ink-2))', margin: '4px 0 0', lineHeight: 1.35 }}>
                   Actors Access, Backstage, any PDF: we read the other part for you
                 </p>
               </div>
@@ -183,7 +183,7 @@ export default function SidesUpload({ onReady }) {
               {scene.title || 'Your scene'}
             </h3>
 
-            <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--aurora-sub, rgba(10,10,10,0.55))', margin: '0 0 6px' }}>
+            <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--aurora-sub, var(--dst-ink-2))', margin: '0 0 6px' }}>
               You're playing
             </label>
             <select value={role} onChange={(e) => setRole(e.target.value)} style={{
@@ -222,8 +222,8 @@ export default function SidesUpload({ onReady }) {
 function Chip({ label }) {
   return (
     <span style={{
-      fontSize: 12, fontWeight: 600, color: 'var(--aurora-sub, rgba(10,10,10,0.6))',
-      background: 'var(--aurora-glass, rgba(10,10,10,0.04))', border: '1px solid var(--aurora-line, rgba(10,10,10,0.08))',
+      fontSize: 12, fontWeight: 600, color: 'var(--aurora-sub, var(--dst-ink-2))',
+      background: 'var(--aurora-glass, var(--dst-line-soft))', border: '1px solid var(--aurora-line, var(--dst-line))',
       padding: '6px 11px', borderRadius: 999,
     }}>{label}</span>
   );

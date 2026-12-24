@@ -116,7 +116,7 @@ const GreenRoomMessage = ({ message, isOwn = false }) => {
               ? 'rounded-br-md'
               : 'rounded-bl-md'
           }`}
-          style={isOwn ? { background: 'linear-gradient(135deg, #D4A85F, #7A5A18)', color: 'white' } : { background: 'var(--border-default)', color: 'var(--text-primary)' }}
+          style={isOwn ? { background: 'linear-gradient(135deg, #B4DDA4, #C8F6B6)', color: 'var(--dst-on-fill-ink)' } : { background: 'var(--border-default)', color: 'var(--text-primary)' }}
         >
           {!isOwn && message.senderName && (
             <p className="text-[10px] font-semibold mb-1 text-[#7A5A18]">{message.senderName}</p>
@@ -174,7 +174,7 @@ const GreenRoomMessage = ({ message, isOwn = false }) => {
         className={`max-w-[72%] rounded-2xl px-4 py-2.5 ${
           isOwn ? 'rounded-br-sm' : 'rounded-bl-sm'
         }`}
-        style={isOwn ? { background: 'linear-gradient(135deg, #D4A85F, #7A5A18)' } : { background: 'var(--border-default)' }}
+        style={isOwn ? { background: 'linear-gradient(135deg, #B4DDA4, #C8F6B6)' } : { background: 'var(--border-default)' }}
       >
         {!isOwn && message.senderName && (
           <p className="text-[10px] font-semibold mb-0.5 text-[#7A5A18]">{message.senderName}</p>

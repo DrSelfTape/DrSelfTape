@@ -62,7 +62,7 @@ export default function AdminDashboard() {
           <h1 className="text-2xl font-bold" style={{ color: 'var(--aurora-text)', fontFamily: '"Space Grotesk", sans-serif' }}>Admin Dashboard</h1>
           <p className="text-sm mt-1" style={{ color: 'var(--aurora-sub)' }}>Manage users and send notifications</p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg" style={{ background: 'rgba(212,168,95,0.10)', border: '1px solid rgba(212,168,95,0.30)' }}>
+        <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg" style={{ background: 'rgba(180,221,164,0.10)', border: '1px solid rgba(180,221,164,0.30)' }}>
           <Shield className="w-4 h-4" style={{ color: 'var(--aurora-accent-deep)' }} />
           <span className="text-xs font-semibold" style={{ color: 'var(--aurora-accent-deep)' }}>Admin</span>
         </div>
@@ -86,7 +86,7 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Broadcast Notification */}
         <div className="rounded-2xl p-6" style={{
-          background: 'linear-gradient(135deg, rgba(212,168,95,0.10), var(--aurora-glass))',
+          background: 'linear-gradient(135deg, rgba(180,221,164,0.10), var(--aurora-glass))',
           border: '1px solid var(--aurora-line)',
           boxShadow: 'var(--aurora-shadow-card)',
         }}>
@@ -100,7 +100,7 @@ export default function AdminDashboard() {
             </div>
           </div>
 
-          <button type="button" onClick={() => setCommunicationsOpen(true)} className="w-full py-3 rounded-xl text-white font-bold text-sm" style={{ background: 'var(--aurora-heritage-gold)' }}>Open Communications Center</button>
+          <button type="button" onClick={() => setCommunicationsOpen(true)} className="w-full py-3 rounded-xl text-[var(--dst-on-fill-ink)] font-bold text-sm" style={{ background: 'var(--aurora-heritage-gold)' }}>Open Communications Center</button>
         </div>
 
         {/* Recent Activity */}
@@ -126,7 +126,7 @@ export default function AdminDashboard() {
                     </p>
                   </div>
                   <span className="text-xs font-semibold px-2 py-1 rounded-full" style={{
-                    background: s.direction === 'right' ? 'rgba(212,168,95,0.16)' : 'var(--aurora-glass-strong)',
+                    background: s.direction === 'right' ? 'rgba(180,221,164,0.16)' : 'var(--aurora-glass-strong)',
                     color: s.direction === 'right' ? 'var(--aurora-accent-deep)' : 'var(--aurora-sub)',
                   }}>
                     {s.direction === 'right' ? 'Slate' : s.direction === 'star' ? 'Star' : 'Pass'}
@@ -173,7 +173,7 @@ export default function AdminDashboard() {
                   </td>
                   <td className="py-3 px-3" style={{ color: 'var(--aurora-sub)' }}>{u.email}</td>
                   <td className="py-3 px-3">
-                    <span className="text-xs font-semibold px-2 py-1 rounded-full capitalize" style={{ background: 'rgba(212,168,95,0.10)', color: 'var(--aurora-accent-deep)' }}>
+                    <span className="text-xs font-semibold px-2 py-1 rounded-full capitalize" style={{ background: 'rgba(180,221,164,0.10)', color: 'var(--aurora-accent-deep)' }}>
                       {u.role}
                     </span>
                   </td>

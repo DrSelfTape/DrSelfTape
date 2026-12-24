@@ -43,7 +43,7 @@ import { Lock } from 'lucide-react';
 const renderDesktopDna = values => <DesktopPerformanceDNA dna={values} />;
 
 const DNA_METRICS = [
-  { key: 'emotional_range', label: 'Emotional Range', icon: Heart, color: '#D4A85F' },
+  { key: 'emotional_range', label: 'Emotional Range', icon: Heart, color: '#B4DDA4' },
   { key: 'cold_read', label: 'Cold Read', icon: Eye, color: '#3b82f6' },
   { key: 'comedy_timing', label: 'Comedy Timing', icon: Laugh, color: '#FCE072' },
   { key: 'dramatic_depth', label: 'Dramatic Depth', icon: Theater, color: '#ef4444' },
@@ -62,7 +62,7 @@ const INSIGHT_ICONS = {
   weakness: { icon: Target, color: 'var(--dst-danger)', bg: 'rgba(239,68,68,0.1)' },
   pattern: { icon: BarChart3, color: 'var(--dst-sky)', bg: 'rgba(59,130,246,0.1)' },
   breakthrough: { icon: Zap, color: '#FCE072', bg: 'rgba(252,224,114,0.1)' },
-  recommendation: { icon: Sparkles, color: 'var(--dst-brass-ink)', bg: 'rgba(212,168,95,0.1)' },
+  recommendation: { icon: Sparkles, color: 'var(--dst-brass-ink)', bg: 'rgba(180,221,164,0.1)' },
 };
 
 const SESSION_TYPE_LABELS = {
@@ -190,7 +190,7 @@ function ReviewDetailSheet({ session, onClose }) {
     ? Number(headline) : values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
   const band = avg == null ? null : avg >= 8
     ? { label: 'Book It', color: '#22c55e' }
-    : avg >= 5.5 ? { label: 'Callback Range', color: '#D4A85F' } : { label: 'Keep Taping', color: '#FF8280' };
+    : avg >= 5.5 ? { label: 'Callback Range', color: '#B4DDA4' } : { label: 'Keep Taping', color: '#FF8280' };
   const retry = () => setAttempt((n) => n + 1);
 
   return (
@@ -263,7 +263,7 @@ function ReviewDetailSheet({ session, onClose }) {
                     // WKWebView drops synthetic clicks on overlays — call the action, don't re-click.
                     onTouchEnd={(e) => { e.preventDefault(); goUpgrade({ source: 'history_full_read', returnTo: 'jericho' }); }}
                     className="w-full text-left rounded-2xl p-4 border border-[#D4A85F]/35"
-                    style={{ ...TAP_STYLE, background: 'rgba(212,168,95,0.08)' }}>
+                    style={{ ...TAP_STYLE, background: 'rgba(180,221,164,0.08)' }}>
                     <span className="flex items-center gap-2 text-sm font-bold text-[var(--dst-ink)]">
                       <Lock size={14} className="text-[var(--dst-brass-ink)]" />Unlock the full read with any plan
                     </span>
@@ -297,7 +297,7 @@ function ReviewDetailSheet({ session, onClose }) {
                     </button>
                   ))}
                 </div>}
-                {shareError && <p role="alert" className="text-sm text-[#b91c1c]">{shareError}</p>}
+                {shareError && <p role="alert" className="text-sm text-[var(--dst-danger)]">{shareError}</p>}
                 <TapeReviewShareCard ref={shareRef} verdict={feedback.verdict} tags={tags} band={band} avg={avg} />
                 <TapeReviewShareCardStory ref={shareStoryRef} verdict={feedback.verdict} tags={tags} band={band} avg={avg} />
               </>
@@ -354,7 +354,7 @@ function DNARadar({ dna = {} }) {
         />
       ))}
       {/* Data shape */}
-      <path d={pathD} fill="rgba(212,168,95,0.15)" stroke="#FF8280" strokeWidth="2" />
+      <path d={pathD} fill="rgba(180,221,164,0.15)" stroke="#FF8280" strokeWidth="2" />
       {/* Data points */}
       {points.map((p, i) => (
         <circle key={i} cx={p.x} cy={p.y} r="4" fill={metrics[i].color} />
@@ -732,7 +732,7 @@ export default function JerichoDashboard() {
                 {/* Quick Stats */}
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    { label: 'Sessions', value: totalSessions, icon: Flame, color: '#D4A85F' },
+                    { label: 'Sessions', value: totalSessions, icon: Flame, color: '#B4DDA4' },
                     { label: 'Insights', value: insights.length, icon: Sparkles, color: '#A7ECDA' },
                     { label: 'Streak', value: memory?.current_streak || 0, icon: TrendingUp, color: '#FCE072' },
                   ].map((stat) => {

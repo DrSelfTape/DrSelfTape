@@ -206,7 +206,7 @@ export default function CompareTakes({ seed = null }) {
     return (
       <div className="space-y-4 sm:space-y-5">
         {/* Winner banner */}
-        <div className="rounded-2xl border border-[#D4A85F]/35 p-5 text-center tr-reveal" style={{ '--tr-i': 0, background: 'linear-gradient(135deg, rgba(212,168,95,0.16), rgba(122,90,24,0.05))' }}>
+        <div className="rounded-2xl border border-[#D4A85F]/35 p-5 text-center tr-reveal" style={{ '--tr-i': 0, background: 'linear-gradient(135deg, rgba(180,221,164,0.16), rgba(122,90,24,0.05))' }}>
           <div className="w-12 h-12 rounded-2xl bg-[#D4A85F]/20 flex items-center justify-center mx-auto mb-2.5">
             {isDup ? <Copy size={20} className="text-[var(--dst-brass-ink)]" /> : <Trophy size={22} className="text-[var(--dst-brass-ink)]" />}
           </div>
@@ -233,8 +233,8 @@ export default function CompareTakes({ seed = null }) {
                 style={{
                   '--tr-i': idx + 1,
                   ...SURFACE,
-                  borderColor: isWinner ? 'rgba(212,168,95,0.5)' : 'rgba(10,10,10,0.08)',
-                  boxShadow: isWinner ? '0 4px 24px rgba(212,168,95,0.18)' : 'none',
+                  borderColor: isWinner ? 'rgba(180,221,164,0.5)' : 'var(--dst-line)',
+                  boxShadow: isWinner ? '0 4px 24px rgba(180,221,164,0.18)' : 'none',
                 }}
               >
                 <div className="flex items-center gap-3">
@@ -314,7 +314,7 @@ export default function CompareTakes({ seed = null }) {
             type="button"
             onClick={goPremium}
             className="w-full text-left rounded-2xl p-4 sm:p-5 border border-[#D4A85F]/35 tr-reveal"
-            style={{ '--tr-i': order.length + 1, background: 'linear-gradient(135deg, rgba(212,168,95,0.12), rgba(122,90,24,0.04))' }}
+            style={{ '--tr-i': order.length + 1, background: 'linear-gradient(135deg, rgba(180,221,164,0.12), rgba(122,90,24,0.04))' }}
           >
             <div className="flex items-center gap-2 mb-1.5">
               <Lock size={14} className="text-[var(--dst-brass-ink)]" />

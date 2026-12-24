@@ -61,7 +61,7 @@ export default function AdminLayout() {
   return (
     <div className="flex h-screen">
       {/* Sidebar */}
-      <aside className="w-64 flex-shrink-0 hidden md:flex flex-col" style={{ backgroundColor: '#0D0D0D' }}>
+      <aside className="w-64 flex-shrink-0 hidden md:flex flex-col" style={{ backgroundColor: 'var(--dst-surface)' }}>
         {/* Logo */}
         <div className="px-6 py-6 flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#D4A85F]/10 flex items-center justify-center">

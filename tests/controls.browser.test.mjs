@@ -117,6 +117,8 @@ test('sx still applies, including a theme token and a hover override', async t =
   // repainted. Assert the painted colour in both states instead — the variable
   // being right is not the contract, the button changing colour is.
   const page = await open(t);
+  // sx names resolve to the app's theme tokens, so give this bare page one.
+  await page.evaluate(() => document.documentElement.style.setProperty('--dst-on-fill-ink', 'rgb(20, 48, 27)'));
   await page.evaluate(() => renderButton({
     sx: { backgroundColor: '#123456', color: 'primary.contrastText', '&:hover': { backgroundColor: '#abcdef' } },
   }));
@@ -132,7 +134,7 @@ test('sx still applies, including a theme token and a hover override', async t =
       // The colours travel as custom properties ONLY; inline would win over :hover.
       inlineBg: b.style.backgroundColor,
     };
-  }), { bg: 'rgb(18, 52, 86)', fg: 'rgb(255, 255, 255)', hoverVar: '#abcdef', inlineBg: '' });
+  }), { bg: 'rgb(18, 52, 86)', fg: 'rgb(20, 48, 27)', hoverVar: '#abcdef', inlineBg: '' });
 
   await page.hover('button');
   await page.waitForFunction(

@@ -39,7 +39,7 @@ export default function TapeAnalyzerTutorial({ onClose }) {
         style={{
           animation: 'tapeTutPop 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards',
           background: 'var(--aurora-surface-solid, #fff)',
-          border: '1px solid var(--aurora-glass-border, rgba(10,10,10,0.08))',
+          border: '1px solid var(--aurora-glass-border, var(--dst-line))',
           borderRadius: 26,
           boxShadow: 'var(--aurora-shadow-modal, 0 20px 60px rgba(0,0,0,0.3))',
           maxHeight: '88vh', overflowY: 'auto',
@@ -50,10 +50,10 @@ export default function TapeAnalyzerTutorial({ onClose }) {
         </span>
 
         <div className="flex items-center gap-2.5">
-          <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: 'rgba(212,168,95,0.18)' }}>
+          <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: 'rgba(180,221,164,0.18)' }}>
             <Film className="w-6 h-6" style={{ color: 'var(--dst-brass-ink)' }} />
           </div>
-          <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: 'rgba(212,168,95,0.28)' }}>
+          <div className="w-12 h-12 rounded-2xl flex items-center justify-center" style={{ background: 'rgba(180,221,164,0.28)' }}>
             <Trophy className="w-6 h-6" style={{ color: 'var(--dst-brass-ink)' }} />
           </div>
         </div>
@@ -62,7 +62,7 @@ export default function TapeAnalyzerTutorial({ onClose }) {
           <h2 className="aurora-display" style={{ fontSize: 22, color: 'var(--aurora-text, #0A0A0A)', margin: '0 0 6px', letterSpacing: '-0.4px', fontFamily: 'var(--dst-font-serif)' }}>
             Notes like a casting director
           </h2>
-          <p style={{ color: 'var(--aurora-sub, rgba(10,10,10,0.55))', fontSize: 13.5, lineHeight: 1.55, margin: 0 }}>
+          <p style={{ color: 'var(--aurora-sub, var(--dst-ink-2))', fontSize: 13.5, lineHeight: 1.55, margin: 0 }}>
             Jericho watches your tape and gives real, specific acting notes, then helps you pick the take to send.
           </p>
         </div>
@@ -70,13 +70,13 @@ export default function TapeAnalyzerTutorial({ onClose }) {
         <div className="w-full space-y-2">
           {ROWS.map((row) => (
             <div key={row.title} className="flex items-start gap-3 rounded-2xl p-3" style={{
-              background: 'var(--aurora-glass, rgba(10,10,10,0.03))',
-              border: '1px solid var(--aurora-glass-border, rgba(10,10,10,0.06))',
+              background: 'var(--aurora-glass, var(--dst-line-soft))',
+              border: '1px solid var(--aurora-glass-border, var(--dst-line))',
             }}>
               <span className="text-xl leading-none mt-0.5">{row.e}</span>
               <div>
                 <p style={{ color: 'var(--aurora-text, #0A0A0A)', fontSize: 13.5, fontWeight: 700, margin: '0 0 2px' }}>{row.title}</p>
-                <p style={{ color: 'var(--aurora-sub, rgba(10,10,10,0.6))', fontSize: 12.5, lineHeight: 1.5, margin: 0 }}>{row.body}</p>
+                <p style={{ color: 'var(--aurora-sub, var(--dst-ink-2))', fontSize: 12.5, lineHeight: 1.5, margin: 0 }}>{row.body}</p>
               </div>
             </div>
           ))}
@@ -86,7 +86,7 @@ export default function TapeAnalyzerTutorial({ onClose }) {
           onClick={dismiss}
           className="w-full py-3.5 rounded-2xl transition-all hover:shadow-lg dst-press"
           style={{
-            background: 'linear-gradient(135deg, #D4A85F, #7A5A18)',
+            background: 'linear-gradient(135deg, #B4DDA4, #C8F6B6)',
             color: '#0E0D0A', fontSize: 14, fontWeight: 800, border: 'none', cursor: 'pointer',
           }}
         >

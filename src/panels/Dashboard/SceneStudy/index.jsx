@@ -155,7 +155,7 @@ export default function SceneStudy() {
             <button
               onClick={() => { setAutoStart(false); setStep('live'); }}
               className="font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 text-sm w-full sm:w-auto"
-              style={{ background: 'linear-gradient(135deg, var(--aurora-heritage-gold-light), var(--aurora-heritage-gold), var(--aurora-accent-deep))', color: '#fff', boxShadow: 'var(--aurora-shadow-coral)' }}
+              style={{ background: 'linear-gradient(135deg, var(--aurora-heritage-gold-light), var(--aurora-heritage-gold), var(--aurora-accent-deep))', color: 'var(--dst-on-fill-ink)', boxShadow: 'var(--aurora-shadow-coral)' }}
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
@@ -174,7 +174,7 @@ export default function SceneStudy() {
             <div
               className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
                 i <= currentStepIdx
-                  ? 'text-white'
+                  ? 'text-[var(--dst-on-fill-ink)]'
                   : 'text-[rgba(10,10,10,0.4)]'
               }`}
               style={{ background: i <= currentStepIdx ? 'var(--aurora-heritage-gold)' : 'var(--aurora-glass-strong)', border: '1px solid var(--aurora-line)' }}
@@ -191,7 +191,7 @@ export default function SceneStudy() {
             {i < STEPS.length - 1 && (
               <div
                 className={`w-8 h-0.5 ${
-                  i < currentStepIdx ? 'bg-[#D4A85F]' : 'bg-[rgba(10,10,10,0.06)]'
+                  i < currentStepIdx ? 'bg-[#D4A85F]' : 'bg-[var(--dst-line)]'
                 }`}
               />
             )}

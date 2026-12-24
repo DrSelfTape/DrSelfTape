@@ -102,7 +102,13 @@ test('hover scrub is bounded and never runs on touch, playing video or reduced m
 const COLOR_VALUE = String.raw`\[(?:#[0-9a-fA-F]{3,8}|rgba?\([^\]]*\)|var\(--dst-[\w-]+\))\]|white|black`;
 const COLOR_UTILITY = new RegExp(String.raw`(^|[\s:])(text|bg|border)-(?:${COLOR_VALUE})(?=[\s/]|$)`, 'g');
 const PAINT_PROPERTY = /^(?:color|background|background-color|border-color|font-family)$/;
-const normalisePresentation = html => html
+// One dark green theme (2026-12-24): the brass literals became their mint
+// equivalents. Exactly these pairs, so any other colour change still fails.
+const themed = html => html
+  .replace(/#D4A85F/gi, '#B4DDA4').replace(/#7A5A18/gi, '#C8F6B6')
+  .replace(/#F0D097/gi, '#DDFFD0').replace(/#C09850/gi, '#9CCB8C')
+  .replace(/rgba\(212, ?168, ?95,/g, 'rgba(180,221,164,');
+const normalisePresentation = html => themed(html)
   .replace(/ class="([^"]*)"/g, (_, value) => ` class="${value.replace(COLOR_UTILITY, '$1$2-COLOR')}"`)
   .replace(/ style="([^"]*)"/g, (_, value) => {
     // Split on declaration ends, not on the ';' that closes an HTML entity.

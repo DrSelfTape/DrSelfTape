@@ -60,7 +60,7 @@ const PENDING_JOB_TTL_MS = 30 * 60 * 1000; // 30 minutes
 function FirstReviewPaywall({ onUpgrade }) {
   useEffect(() => { trackEvent(Events.FIRST_REVIEW_PAYWALL_SHOWN); }, []);
   return (
-    <div className="rounded-2xl border border-[#D4A85F]/30 p-5 text-center tr-reveal" style={{ '--tr-i': 7, background: 'linear-gradient(135deg, rgba(212,168,95,0.12), rgba(122,90,24,0.05))' }}>
+    <div className="rounded-2xl border border-[#D4A85F]/30 p-5 text-center tr-reveal" style={{ '--tr-i': 7, background: 'linear-gradient(135deg, rgba(180,221,164,0.12), rgba(122,90,24,0.05))' }}>
       <h3 className="text-base font-bold text-[var(--dst-ink)] leading-snug">You got the headline. There&apos;s a full casting read behind it.</h3>
       <p className="text-sm text-[var(--dst-ink-3)] mt-1.5 leading-relaxed">
         Unlock the rest on every tape: the full craft breakdown, every adjustment, your technical scorecard, and your Performance DNA. Any plan.
@@ -93,7 +93,7 @@ function FullReadLocked({ onUpgrade, hidden }) {
     hidden?.hasDna && 'your Performance DNA',
   ].filter(Boolean);
   return (
-    <div className="rounded-2xl border border-[#D4A85F]/30 p-5 tr-reveal" style={{ '--tr-i': 7, background: 'linear-gradient(135deg, rgba(212,168,95,0.10), rgba(122,90,24,0.04))' }}>
+    <div className="rounded-2xl border border-[#D4A85F]/30 p-5 tr-reveal" style={{ '--tr-i': 7, background: 'linear-gradient(135deg, rgba(180,221,164,0.10), rgba(122,90,24,0.04))' }}>
       <div className="flex items-center gap-2">
         <Lock size={15} className="text-[var(--dst-brass-ink)]" />
         <h3 className="text-sm font-bold text-[var(--dst-ink)]">Your full casting read is ready</h3>
@@ -126,7 +126,7 @@ function FullReadLocked({ onUpgrade, hidden }) {
  * whole tape in the language of the room, not a school grade. */
 function gradeBand(avg) {
   if (avg >= 8) return { label: 'Book It', color: '#22c55e' };
-  if (avg >= 5.5) return { label: 'Callback Range', color: '#D4A85F' };
+  if (avg >= 5.5) return { label: 'Callback Range', color: '#B4DDA4' };
   return { label: 'Keep Taping', color: '#FF8280' };
 }
 
@@ -150,7 +150,7 @@ function NotificationsNudge() {
     try { localStorage.setItem(NOTIF_NUDGE_KEY, '1'); } catch { /* private mode */ }
   };
   return (
-    <div className="rounded-2xl border border-[#D4A85F]/25 p-4 flex items-start gap-3" style={{ background: 'rgba(212,168,95,0.06)' }}>
+    <div className="rounded-2xl border border-[#D4A85F]/25 p-4 flex items-start gap-3" style={{ background: 'rgba(180,221,164,0.06)' }}>
       <Bell size={16} className="text-[var(--dst-brass-ink)] flex-shrink-0 mt-0.5" />
       <div className="flex-1 min-w-0">
         <p className="text-sm text-[var(--dst-ink)] font-medium leading-snug">
@@ -726,12 +726,12 @@ export default function TapeReview({ firstReview = false, onUpgrade, onExitFirst
         {/* Personal records — review #5 should motivate like review #1.
             Only renders when this tape actually beat a previous best. */}
         {revealStage >= 3 && newRecords.length > 0 && (
-          <div className="rounded-2xl border border-[#D4A85F]/35 p-4 tr-reveal" style={{ '--tr-i': 1, background: 'linear-gradient(135deg, rgba(212,168,95,0.14), rgba(122,90,24,0.05))' }}>
+          <div className="rounded-2xl border border-[#D4A85F]/35 p-4 tr-reveal" style={{ '--tr-i': 1, background: 'linear-gradient(135deg, rgba(180,221,164,0.14), rgba(122,90,24,0.05))' }}>
             <h3 className="text-xs font-bold text-[var(--dst-brass-ink)] mb-2 uppercase tracking-wider">New personal best{newRecords.length > 1 ? 's' : ''}</h3>
             <div className="flex flex-wrap gap-2">
               {newRecords.slice(0, 4).map((rec) => (
                 <span key={rec.key} className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full"
-                  style={{ background: 'rgba(212,168,95,0.18)', color: 'var(--dst-brass-ink)', border: '1px solid rgba(212,168,95,0.4)' }}>
+                  style={{ background: 'rgba(180,221,164,0.18)', color: 'var(--dst-brass-ink)', border: '1px solid rgba(180,221,164,0.4)' }}>
                   🏅 {rec.label} {rec.value.toFixed(1)}
                   <span style={{ opacity: 0.6, fontWeight: 400 }}>was {rec.prev.toFixed(1)}</span>
                 </span>
@@ -755,15 +755,15 @@ export default function TapeReview({ firstReview = false, onUpgrade, onExitFirst
             <div className="rounded-2xl border border-[rgba(10,10,10,0.08)] p-4 tr-reveal" style={{ '--tr-i': 2, background: 'var(--dst-glass)' }}>
               <div className="flex items-baseline justify-between mb-2">
                 <h3 className="text-xs font-bold text-[var(--dst-ink)]">Your scores over time</h3>
-                <span className="text-[11px] font-semibold" style={{ color: delta >= 0 ? '#22c55e' : 'rgba(10,10,10,0.45)' }}>
+                <span className="text-[11px] font-semibold" style={{ color: delta >= 0 ? '#22c55e' : 'var(--dst-ink-3)' }}>
                   {delta >= 0.1 ? `▲ +${delta.toFixed(1)} since your first tape here` : `${pts.length} reviews tracked`}
                 </span>
               </div>
               <svg width="100%" height={H + 8} viewBox={`0 0 ${W} ${H + 8}`} preserveAspectRatio="none" aria-hidden="true">
-                <path d={path} fill="none" stroke="#D4A85F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" transform="translate(0,4)" />
-                <circle cx={x(pts.length - 1)} cy={y(pts[pts.length - 1].avg) + 4} r="3.5" fill="#7A5A18" />
+                <path d={path} fill="none" stroke="#B4DDA4" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" transform="translate(0,4)" />
+                <circle cx={x(pts.length - 1)} cy={y(pts[pts.length - 1].avg) + 4} r="3.5" fill="#C8F6B6" />
               </svg>
-              <p className="text-[11px] mt-1" style={{ color: 'rgba(10,10,10,0.5)' }}>
+              <p className="text-[11px] mt-1" style={{ color: 'var(--dst-ink-2)' }}>
                 Every tape moves the line. Record another take to keep it climbing.
               </p>
             </div>
@@ -782,7 +782,7 @@ export default function TapeReview({ firstReview = false, onUpgrade, onExitFirst
               type="button"
               onClick={() => startNextTakeMission(focus)}
               className="w-full text-left rounded-2xl p-4 border border-[#D4A85F]/40 tr-reveal"
-              style={{ '--tr-i': 3, background: 'linear-gradient(135deg, rgba(212,168,95,0.14), rgba(122,90,24,0.05))' }}
+              style={{ '--tr-i': 3, background: 'linear-gradient(135deg, rgba(180,221,164,0.14), rgba(122,90,24,0.05))' }}
             >
               <div className="flex items-center gap-2 mb-1">
                 <Target size={15} className="text-[var(--dst-brass-ink)]" />
@@ -827,7 +827,7 @@ export default function TapeReview({ firstReview = false, onUpgrade, onExitFirst
             }}
             onTouchEnd={(e) => { e.preventDefault(); e.currentTarget.click(); }}
             className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-bold border border-[#D4A85F]/40 transition-all hover:bg-[#D4A85F]/10 tr-reveal"
-            style={{ '--tr-i': 2, color: 'var(--dst-brass-ink)', background: 'rgba(212,168,95,0.06)', touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent' }}
+            style={{ '--tr-i': 2, color: 'var(--dst-brass-ink)', background: 'rgba(180,221,164,0.06)', touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent' }}
           >
             🎬 Talk these notes through with Slate
           </button>
@@ -1057,7 +1057,7 @@ export default function TapeReview({ firstReview = false, onUpgrade, onExitFirst
         <button
           onClick={() => inputRef.current?.click()}
           className={`w-full rounded-xl border-2 border-dashed p-6 flex flex-col items-center justify-center gap-2 transition-colors ${
-            file ? 'border-[#D4A85F]/50 bg-[#D4A85F]/5' : 'border-[rgba(10,10,10,0.14)] hover:border-[#D4A85F]/40'
+            file ? 'border-[#D4A85F]/50 bg-[#D4A85F]/5' : 'border-[var(--dst-line)] hover:border-[#D4A85F]/40'
           }`}
         >
           {file ? (
@@ -1131,7 +1131,7 @@ export default function TapeReview({ firstReview = false, onUpgrade, onExitFirst
             The only action that makes sense here is "look again", never "retry"
             — a retry would risk a second paid analysis. */}
         {tapeReviewPending && (
-          <div className="rounded-xl border border-[#D4A85F]/35 mt-3 p-3 flex items-start gap-2.5" style={{ background: 'rgba(212,168,95,0.08)' }}>
+          <div className="rounded-xl border border-[#D4A85F]/35 mt-3 p-3 flex items-start gap-2.5" style={{ background: 'rgba(180,221,164,0.08)' }}>
             <Bell size={15} className="text-[var(--dst-brass-ink)] flex-shrink-0 mt-0.5" />
             <div className="min-w-0">
               <p className="text-xs text-[var(--dst-ink)] leading-relaxed">{String(tapeReviewPending)}</p>

@@ -78,7 +78,7 @@ export default function SwipeTutorial() {
     >
       <div onClick={(e) => e.stopPropagation()} style={{ width: '100%', maxWidth: 380 }}>
         <div style={{ textAlign: 'center', marginBottom: 26 }}>
-          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: '0.2em', color: '#D4A85F', marginBottom: 8 }}>
+          <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: '0.2em', color: '#B4DDA4', marginBottom: 8 }}>
             HOW TO CONNECT
           </div>
           <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 24, fontWeight: 700, color: '#FFFDF8', margin: 0, letterSpacing: '-0.4px', lineHeight: 1.2 }}>
@@ -110,9 +110,9 @@ export default function SwipeTutorial() {
           onTouchEnd={(e) => { e.preventDefault(); close(); }}
           style={{
             width: '100%', padding: '14px 0', borderRadius: 100, border: 'none',
-            background: 'linear-gradient(135deg, #D4A85F, #7A5A18)', color: '#fff',
+            background: 'linear-gradient(135deg, #B4DDA4, #C8F6B6)', color: 'var(--dst-on-fill-ink)',
             fontFamily: "'Space Grotesk', sans-serif", fontSize: 15, fontWeight: 700,
-            boxShadow: '0 8px 22px rgba(212,168,95,0.30)', cursor: 'pointer',
+            boxShadow: '0 8px 22px rgba(180,221,164,0.30)', cursor: 'pointer',
             touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent',
           }}
         >

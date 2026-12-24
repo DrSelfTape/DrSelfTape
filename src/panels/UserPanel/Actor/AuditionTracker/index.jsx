@@ -442,7 +442,7 @@ export const AuditionTracker = () => {
                       onClick={() => handleBadgeClick(milestone)}
                       className={`relative overflow-hidden transition-all duration-300 rounded-xl hover:scale-105 hover:shadow-lg !cursor-pointer dst-press ${milestone?.earned
                         ? `${[gradiant[index]]} border border-white shadow-lg`
-                        : 'bg-gradient-to-br from-gray-50 to-gray-100 border border-gray-200'
+                        : 'bg-gray-50 border border-gray-200'
                         }`}
                     >
                       {milestone?.earned && (
