@@ -115,7 +115,7 @@ const AiScenePartnerProgressHeader = ({
               variant='outlined'
               onClick={handleSwitchToReview}
               disabled={completedLines.size === 0}
-              className='!text-sm !px-4 !py-2 !h-auto border-2 border-purple-500 text-purple-700 bg-gradient-to-r from-purple-50 to-indigo-50 hover:from-purple-100 hover:to-indigo-100 hover:border-purple-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center gap-2 font-semibold shadow-sm hover:shadow-md'
+              className='!text-sm !px-4 !py-2 !h-auto border-2 hover:border-purple-600 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center gap-2 font-semibold shadow-sm hover:shadow-md'
               sx={{
                 borderColor: 'var(--dst-brass-ui)',
                 color: 'var(--dst-ink)',

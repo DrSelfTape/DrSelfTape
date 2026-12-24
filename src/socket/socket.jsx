@@ -542,7 +542,7 @@ export const SocketProvider = ({ children }) => {
           className="fixed inset-0 flex flex-col items-center justify-between"
           style={{
             zIndex: 2147483600,
-            background: 'linear-gradient(180deg, #1A1726 0%, #0A0A0F 100%)',
+            background: 'linear-gradient(180deg, #182829 0%, #0b1516 100%)',
             padding: 'calc(env(safe-area-inset-top, 0px) + 72px) 28px calc(env(safe-area-inset-bottom, 0px) + 56px)',
           }}
         >
@@ -551,13 +551,13 @@ export const SocketProvider = ({ children }) => {
             <div className="relative mb-8">
               <div
                 className="rounded-full flex items-center justify-center text-5xl"
-                style={{ width: 132, height: 132, background: 'linear-gradient(135deg, #FF8280, #7B2FBE)', boxShadow: '0 0 70px rgba(255,130,128,0.45)' }}
+                style={{ width: 132, height: 132, background: 'linear-gradient(135deg, #B4DDA4, #2F5B45)', boxShadow: '0 0 70px rgba(200,246,182,0.35)' }}
               >
                 {(incomingCall.partnerName || '🎬').trim()[0]?.toUpperCase() || '🎬'}
               </div>
-              <div className="absolute inset-0 rounded-full animate-ping" style={{ border: '2px solid rgba(255,130,128,0.45)' }} />
+              <div className="absolute inset-0 rounded-full animate-ping" style={{ border: '2px solid rgba(200,246,182,0.45)' }} />
             </div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#FF8280] mb-3">Incoming video call</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--dst-brass-ui)] mb-3">Incoming video call</p>
             <h2 className="text-white font-bold text-center" style={{ fontSize: 30, letterSpacing: '-0.5px' }}>{incomingCall.partnerName || 'Scene Partner'}</h2>
             <p className="text-white/50 mt-2 text-base">Live scene reading…</p>
           </div>

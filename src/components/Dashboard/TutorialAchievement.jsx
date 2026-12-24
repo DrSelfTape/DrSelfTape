@@ -65,8 +65,8 @@ export default function TutorialAchievement({ show, onClose }) {
 
         {/* Trophy with glow */}
         <div className="relative">
-          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#FF8280] to-[#7B2FBE] flex items-center justify-center shadow-lg">
-            <Trophy className="w-12 h-12 text-white" />
+          <div className="w-24 h-24 rounded-full bg-[var(--dst-fill-ink)] flex items-center justify-center shadow-lg">
+            <Trophy className="w-12 h-12 text-[var(--dst-on-fill-ink)]" />
           </div>
           <div className="absolute inset-0 rounded-full bg-[#D4A85F]/30 animate-ping" />
           {/* Floating stars */}
@@ -112,7 +112,7 @@ export default function TutorialAchievement({ show, onClose }) {
 
         <button
           onClick={handleCta}
-          className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#FF8280] to-[#A7ECDA] text-white font-bold text-sm transition-all hover:shadow-lg dst-press"
+          className="w-full py-3.5 rounded-xl bg-[var(--dst-fill-ink)] text-[var(--dst-on-fill-ink)] font-bold text-sm transition-all hover:shadow-lg dst-press"
         >
           Let's Go!
         </button>

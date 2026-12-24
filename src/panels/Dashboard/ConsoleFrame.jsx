@@ -55,7 +55,9 @@ export default function ConsoleFrame({ children }) {
             zIndex: 0,
             background: 'radial-gradient(55% 40% at 72% 0%, rgba(200,246,182,0.05) 0%, transparent 60%)',
           }} />
-          <div className="relative z-[1] px-8 pt-6 pb-10" style={{ maxWidth: 1240, margin: '0 auto' }}>
+          {/* No z-index here: it would trap full-screen scenes and dialogs
+              underneath the side menu. */}
+          <div className="relative px-8 pt-6 pb-10" style={{ maxWidth: 1240, margin: '0 auto' }}>
             {showAnnouncement && <AnnouncementBanner />}
             {/* The working sheet under the stage light */}
             <div className="console-paper" style={{
