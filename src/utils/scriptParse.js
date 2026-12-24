@@ -217,9 +217,7 @@ export function parseInlineCharacters(text, knownCast) {
  * aloud, and the cue matcher waits for the actor to say those words before it
  * will advance the scene.
  *
- * The BYOS/sides path already strips these at import (see SidesUpload's
- * sidesToScript). Generated scenes never went through that path, so the same
- * rule has to be applied at the point of speaking/listening.
+ * So they are removed at the point of speaking/listening.
  *
  * Display is deliberately left alone — seeing "(cutting her off)" is useful
  * direction for the actor.
@@ -230,6 +228,27 @@ export function spokenText(dialogue) {
     .replace(/\[[^\]]*\]/g, ' ')  // [beat] — some generations use brackets
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/**
+ * Parsed sides → the "CHARACTER: dialogue" text the parser expects.
+ *
+ * Action lines are dropped. The server puts a line's acting note in its
+ * `parenthetical` field; it is kept in front of the line, where it shows on
+ * screen and tells the reader how to play it. spokenText() keeps it from being
+ * read aloud.
+ */
+export function sidesToScript(scene) {
+  return (scene?.scenes || [])
+    .map((sc) => (sc.lines || [])
+      .filter((l) => l.type === 'dialogue' && l.character && l.text)
+      .map((l) => {
+        const note = String(l.parenthetical || '').replace(/[()\s]+/g, ' ').trim();
+        return `${l.character}: ${note ? `(${note}) ` : ''}${l.text}`;
+      })
+      .join('\n'))
+    .filter(Boolean)
+    .join('\n\n');
 }
 
 export function extractCharacters(parsedLinesOrText, knownCast) {

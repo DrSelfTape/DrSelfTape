@@ -8,6 +8,10 @@ import useHideMobileHeader from '../../../components/Shared/useHideMobileHeader'
 import { saveBlobUrl } from '../../../utils/saveMedia';
 import { reviewTape } from '../../../redux/features/jericho/jerichoSlice';
 import { requestAiConsent } from '../../../components/AIConsent/consentRequest';
+import useTapeReader from './useTapeReader';
+
+const NO_LINES = [];
+const DEFAULT_READER_VOLUME = 0.7;
 
 // Helper: pick a supported video mimeType (MP4 for Safari/iOS, WebM otherwise)
 function getSupportedMimeType() {
@@ -49,7 +53,7 @@ function unlockOrientation() {
   }
 }
 
-export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
+export default function SelfTapeRecorder({ lines = NO_LINES, userRole, voice, onClose }) {
   useHideMobileHeader(true);
   const dispatch = useDispatch();
   // Script-less mode ("Record a take" from the Practice tab): no teleprompter,
@@ -60,8 +64,12 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
   const chunksRef = useRef([]);
   const streamRef = useRef(null);
   const [aiVoiceEnabled, setAiVoiceEnabled] = useState(true);
-  const [currentLineIdx, setCurrentLineIdx] = useState(-1);
-  const aiPlayingRef = useRef(false);
+  const [readerVolume, setReaderVolume] = useState(DEFAULT_READER_VOLUME);
+  const [audioWarning, setAudioWarning] = useState('');
+  const [starting, setStarting] = useState(false);
+  const reader = useTapeReader({ lines, userRole, voice });
+  const { currentLineIdx } = reader;
+  const readerOn = hasLines && aiVoiceEnabled;
   const scrollRef = useRef(null);
   const cancelledRef = useRef(false);
 
@@ -115,88 +123,48 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
     };
   }, []);
 
-  // Play through lines — AI reads partner lines, pauses for user lines
-  const playThroughLines = useCallback(async (startIdx) => {
-    for (let i = startIdx; i < lines.length; i++) {
-      // Check both recorder state AND cancellation flag
-      if (cancelledRef.current) break;
-      if (!mediaRecorderRef.current || mediaRecorderRef.current.state === 'inactive') break;
-
-      const line = lines[i];
-      const isUser = line.character === userRole;
-      setCurrentLineIdx(i);
-
-      // Scroll to current line
-      if (scrollRef.current) {
-        const lineEl = scrollRef.current.querySelector(`[data-line="${i}"]`);
-        if (lineEl) lineEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-
-      if (!isUser && aiVoiceEnabled) {
-        // Skip empty dialogue
-        const text = line.dialogue?.trim();
-        if (!text) continue;
-
-        // AI reads the partner line via TTS
-        try {
-          aiPlayingRef.current = true;
-          const response = await axios.post(
-            `${baseURL}/v1/ai/tts/`,
-            { text, voice: 'partner_male' },
-            { responseType: 'arraybuffer', timeout: 15000 }
-          );
-          if (cancelledRef.current) break;
-          if (response.data && response.data.byteLength > 0) {
-            const blob = new Blob([response.data], { type: 'audio/mpeg' });
-            const url = URL.createObjectURL(blob);
-            const audio = new Audio(url);
-            await new Promise((resolve) => {
-              // Safety timeout — if audio doesn't end within 30s, move on
-              const timeout = setTimeout(() => {
-                audio.pause();
-                URL.revokeObjectURL(url);
-                resolve();
-              }, 30000);
-              audio.onended = () => { clearTimeout(timeout); URL.revokeObjectURL(url); resolve(); };
-              audio.onerror = () => {
-                clearTimeout(timeout);
-                URL.revokeObjectURL(url);
-                console.warn(`TTS audio playback error on line ${i}`);
-                resolve();
-              };
-              audio.play().catch(() => {
-                clearTimeout(timeout);
-                URL.revokeObjectURL(url);
-                console.warn(`TTS audio.play() failed on line ${i}`);
-                resolve();
-              });
-            });
-          } else {
-            // Server returned empty audio — estimate pause from word count
-            const words = text.split(' ').length;
-            await new Promise((r) => setTimeout(r, Math.max(2000, words * 400)));
-          }
-        } catch (err) {
-          console.warn(`TTS request failed for line ${i}:`, err?.message || err);
-          // Estimate pause so the scene still flows
-          const words = (text || '').split(' ').length;
-          await new Promise((r) => setTimeout(r, Math.max(2000, words * 400)));
-        }
-        aiPlayingRef.current = false;
-      } else {
-        // User's line — pause to let them deliver it
-        const words = (line.dialogue || '').split(' ').length;
-        const pauseMs = Math.max(3000, 1000 + words * 400);
-        await new Promise((r) => setTimeout(r, pauseMs));
-      }
+  // Retake mounts a new preview element, so attach the camera once it exists.
+  useEffect(() => {
+    if (!recordedUrl && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
     }
-  }, [lines, userRole, aiVoiceEnabled]);
+  }, [recordedUrl]);
+
+  // Keep the line being spoken in view.
+  useEffect(() => {
+    scrollRef.current?.querySelector(`[data-line="${currentLineIdx}"]`)
+      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, [currentLineIdx]);
 
   const startRecording = useCallback(async () => {
-    if (!streamRef.current) return;
+    if (!streamRef.current || starting) return;
     chunksRef.current = [];
     cancelledRef.current = false;
     setRecordError(null);
+    setAudioWarning('');
+
+    // With the reader on, record the mix (mic + reader) instead of the raw
+    // camera. Never start a take on a mixer that is not running: it would
+    // record a silent tape.
+    let stream = streamRef.current;
+    let mixer = null;
+    if (readerOn) {
+      setStarting(true);
+      mixer = await reader.openMixer(streamRef.current);
+      setStarting(false);
+      if (cancelledRef.current) return;
+      if (!mixer) {
+        setRecordError('The reader’s audio is blocked. Tap Retry, or turn the reader off.');
+        return;
+      }
+      mixer.setReaderVolume(readerVolume);
+      mixer.onStateChange((state) => {
+        if (state === 'running' || cancelledRef.current) return;
+        setAudioWarning('Audio was interrupted during this take. Play it back before you send it.');
+        mixer.resume();
+      });
+      stream = mixer.stream;
+    }
 
     // Lock to portrait so rotation doesn't kill the stream
     await lockOrientation();
@@ -204,7 +172,7 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
     const mimeType = mimeTypeRef.current;
     const recorderOpts = mimeType ? { mimeType } : undefined;
 
-    const recorder = new MediaRecorder(streamRef.current, recorderOpts);
+    const recorder = new MediaRecorder(stream, recorderOpts);
     recorder.ondataavailable = (e) => {
       if (e.data.size > 0) chunksRef.current.push(e.data);
     };
@@ -229,6 +197,7 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
     recorder.onerror = (e) => {
       console.error('MediaRecorder runtime error', e?.error || e);
       cancelledRef.current = true;
+      reader.stop();
       unlockOrientation();
       if (timerRef.current) {
         clearInterval(timerRef.current);
@@ -247,26 +216,27 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
     setTimer(0);
     timerRef.current = setInterval(() => setTimer((t) => t + 1), 1000);
 
-    // Play through lines with AI voice for partner lines
     if (!hasLines) {
       // Script-less take — nothing to prompt or read.
-    } else if (aiVoiceEnabled) {
-      playThroughLines(0);
+    } else if (readerOn) {
+      reader.run();
     } else {
       // Just auto-scroll
       if (scrollRef.current) {
         const el = scrollRef.current;
         const scroll = () => {
+          if (cancelledRef.current) return;
           el.scrollTop += 0.8;
           if (el.scrollTop < el.scrollHeight - el.clientHeight) requestAnimationFrame(scroll);
         };
         requestAnimationFrame(scroll);
       }
     }
-  }, [aiVoiceEnabled, hasLines, playThroughLines]);
+  }, [hasLines, reader, readerOn, readerVolume, starting]);
 
   const stopRecording = useCallback(() => {
     cancelledRef.current = true;
+    reader.stop();
     unlockOrientation();
     if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
       mediaRecorderRef.current.stop();
@@ -276,7 +246,7 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
       clearInterval(timerRef.current);
       timerRef.current = null;
     }
-  }, []);
+  }, [reader]);
 
   const handleRetake = () => {
     if (recordedUrl) URL.revokeObjectURL(recordedUrl);
@@ -289,10 +259,8 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
     setTimer(0);
     setSaved(false);
     setSaveError('');
-    // Restart camera preview
-    if (videoRef.current && streamRef.current) {
-      videoRef.current.srcObject = streamRef.current;
-    }
+    setAudioWarning('');
+    reader.reset();
   };
 
   const handleSave = async () => {
@@ -445,9 +413,9 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
                     borderLeft: isCurrent ? '3px solid #FF8280' : '3px solid transparent',
                     transition: 'all 0.3s',
                   }}>
-                    <span className={`text-xs font-bold uppercase tracking-[2px] ${isUser ? 'text-[#7A5A18]' : 'text-[#A7ECDA]'}`}>
+                    <span className={`text-xs font-bold uppercase tracking-[2px] ${isUser ? 'text-[#D4A85F]' : 'text-[#A7ECDA]'}`}>
                       {line.character}
-                      {!isUser && isCurrent && aiVoiceEnabled && <span className="ml-2 text-[10px] normal-case tracking-normal">🔊 speaking...</span>}
+                      {!isUser && isCurrent && reader.turn === 'reader' && <span className="ml-2 text-[10px] normal-case tracking-normal">🔊 speaking...</span>}
                     </span>
                     <p className={`text-lg leading-relaxed mt-1 ${
                       isUser
@@ -472,6 +440,7 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
         {!recordedUrl && hasLines && (
           <button
             onClick={() => setAiVoiceEnabled(!aiVoiceEnabled)}
+            disabled={recording}
             className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors"
             style={{
               background: aiVoiceEnabled ? 'rgba(167,236,218,0.15)' : 'rgba(255,255,255,0.1)',
@@ -480,8 +449,58 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
             }}
           >
             <Volume2 className="w-3.5 h-3.5" />
-            {aiVoiceEnabled ? 'AI Voice: ON' : 'AI Voice: OFF'}
+            {aiVoiceEnabled ? 'Reader: ON' : 'Reader: OFF'}
           </button>
+        )}
+
+        {!recordedUrl && readerOn && !recording && reader.status !== 'ready' && (
+          <div className="flex flex-col items-center gap-2 text-center">
+            {reader.error && <p role="alert" className="text-[13px] text-red-300 font-medium">{reader.error}</p>}
+            <button
+              type="button"
+              onClick={() => reader.load(streamRef.current)}
+              disabled={!cameraReady || reader.status === 'loading'}
+              className="min-h-[44px] px-5 rounded-full bg-[#D4A85F] text-[#0A0A0A] text-sm font-bold disabled:opacity-60"
+            >
+              {reader.status === 'loading'
+                ? `Loading reader ${reader.loaded}/${reader.total}`
+                : reader.status === 'error' ? 'Try again' : 'Load the reader'}
+            </button>
+            <p className="text-[12px] text-white/60 max-w-xs">
+              {`Up to ${reader.total} AI ${reader.total === 1 ? 'token' : 'tokens'}, one per reader line. Lines you just rehearsed and retakes are free.`}
+            </p>
+          </div>
+        )}
+
+        {!recordedUrl && readerOn && !recording && reader.status === 'ready' && (
+          <div className="flex items-center gap-3 text-white text-[12px]">
+            <label className="flex items-center gap-2">
+              Reader in tape
+              <input
+                type="range" min="0.2" max="1.2" step="0.1" value={readerVolume}
+                onChange={(e) => setReaderVolume(Number(e.target.value))}
+                className="w-28 min-h-[44px]"
+              />
+            </label>
+            <button type="button" onClick={reader.preview} className="min-h-[44px] px-4 rounded-full bg-white/10 font-semibold">
+              Hear reader
+            </button>
+          </div>
+        )}
+
+        {recording && readerOn && (
+          <button
+            type="button"
+            onClick={reader.cue}
+            disabled={reader.turn !== 'actor'}
+            className="min-h-[44px] px-5 rounded-full bg-white/10 text-white text-sm font-semibold disabled:opacity-40"
+          >
+            {reader.turn === 'actor' ? 'Your line · tap to cue reader' : reader.turn === 'reader' ? 'Reader speaking' : 'End of scene'}
+          </button>
+        )}
+
+        {recordedUrl && audioWarning && (
+          <p role="alert" className="text-center text-[13px] text-amber-300 font-medium px-4">{audioWarning}</p>
         )}
 
         {recordedUrl && saveError && (
@@ -505,7 +524,7 @@ export default function SelfTapeRecorder({ lines = [], userRole, onClose }) {
             {!recording ? (
               <button
                 onClick={startRecording}
-                disabled={!cameraReady}
+                disabled={!cameraReady || starting || (readerOn && reader.status !== 'ready')}
                 className="flex flex-col items-center gap-1.5 disabled:opacity-30"
               >
                 <div className="w-20 h-20 rounded-full border-4 border-white flex items-center justify-center">

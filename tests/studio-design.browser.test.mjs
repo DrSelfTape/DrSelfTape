@@ -92,7 +92,7 @@ test('Studio design preserves mobile review actions and rehearsal controls acros
       if (width === 393) await page.screenshot({ path: '/private/tmp/dst-studio-rehearsal.png' });
     }
     await page.setViewport({ width: 393, height: 852 });
-    await page.click('.studio-session-toolbar button:first-child');
+    await page.click('.studio-session-toolbar button:nth-child(2)');
     await page.waitForFunction(() => document.querySelector('.studio-listening h2').textContent === 'Scene paused');
     await page.click('.studio-primary');
     await page.waitForFunction(() => document.querySelector('.studio-listening h2').textContent === 'Your turn');
@@ -104,13 +104,13 @@ test('Studio design preserves mobile review actions and rehearsal controls acros
     await page.click('.studio-session-toolbar button:last-child');
     assert.equal(await page.evaluate(() => window.__ended), true);
     // Last line done: on phones the stage/quote area is hidden, so completion
-    // must surface in the controls with an enabled Finish action.
+    // must surface in the controls: run it again first, or finish.
     await page.evaluate(() => { window.__ended = false; window.mountComplete(); });
     await page.waitForFunction(() => document.querySelector('.studio-listening h2')?.textContent === 'Scene complete');
     assert.equal(await page.$eval('.studio-primary', n => n.disabled), false);
-    assert.ok((await page.$eval('.studio-primary', n => n.textContent)).includes('Finish scene'));
+    assert.ok((await page.$eval('.studio-primary', n => n.textContent)).includes('Run it again'));
     assert.equal(await page.$('.studio-text-button'), null);
-    await page.click('.studio-primary');
+    await page.click('.studio-session-toolbar button:last-child');
     assert.equal(await page.evaluate(() => window.__ended), true);
     // Preview URLs must not keep an actor's local recording alive after exit.
     await page.evaluate(() => {

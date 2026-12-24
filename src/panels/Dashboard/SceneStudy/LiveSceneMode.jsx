@@ -12,8 +12,13 @@ import PermissionsModal from '../../../components/PermissionsModal';
 import useHideMobileHeader from '../../../components/Shared/useHideMobileHeader';
 import { isNativeIOS } from '../../../utils/purchases';
 import { SpeechRecognition as NativeSpeech } from '@capgo/capacitor-speech-recognition';
-import { cueProgress, tok as cueTokens } from '../../../utils/cueMatch';
+import { cueProgress, tok as cueTokens, quietMsToEnd } from '../../../utils/cueMatch';
 import { spokenText } from '../../../utils/scriptParse';
+import { ttsBody as buildTtsBody } from '../../../utils/lineDelivery';
+import { DIRECTIONS_ENABLED, sceneDirections } from './sceneDirections';
+import { lineAudio } from '../../../utils/lineAudio';
+import { unlockAudio } from '../../../utils/unlockAudio';
+import { readerPrefs, saveReaderPrefs } from './readerPrefs';
 import { resetAudioToPlayback } from '../../../utils/audioSession';
 import { logSession } from '../../../redux/features/jericho/jerichoSlice';
 import { completeCraftNode, fetchCraftJourney } from '../../../redux/features/craftJourney/craftJourneySlice';
@@ -25,16 +30,14 @@ import {
   voiceLabel,
 } from './partnerVoices';
 
-const SILENCE_TIMEOUT = 1500;
-
 // Partner lines rendered ahead of the actor's cue.
 //
 // For a scene played to the end this adds no requests — it moves the same one
 // off the critical path. But a scene ABANDONED mid-way has already fetched the
 // lines beyond where the actor stopped, and /ai/tts charges a token per line
 // (apps/ai/views.TTSView -> _spend_token), so every unplayed prefetch is a
-// token the actor paid for audio they never heard. Replays are free because
-// the Idempotency-Key is a digest of {text, voice}, but a first fetch is not.
+// token the actor paid for audio they never heard. Replays come from lineAudio
+// and are free; a first fetch is not.
 //
 // Hence ONE line of lookahead, not two: the next line is the only one that
 // removes the pause, and a deeper queue just doubles what an abandoned scene
@@ -43,6 +46,16 @@ const TTS_LOOKAHEAD = 1;
 // Whole MP3s live in this cache; a long scene would otherwise hold every line of
 // audio for the session.
 const TTS_CACHE_MAX = 8;
+
+// Skip our own mic explainer when the device has already said yes.
+async function micAlreadyAllowed() {
+  try {
+    if (isNativeIOS()) return (await NativeSpeech.checkPermissions())?.speechRecognition === 'granted';
+    return (await navigator.permissions.query({ name: 'microphone' })).state === 'granted';
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Voice picker modal shown before starting a live scene. One row per character
@@ -196,7 +209,7 @@ const STATUS_MESSAGES = {
   error: 'Something went wrong',
 };
 
-export default function LiveSceneMode({ lines, userRole, characters, initialVoice, craftSkill, onExit }) {
+export default function LiveSceneMode({ lines, userRole, characters, initialVoice, craftSkill, autoStart = false, audioContextRef: sharedAudioRef, onTape, onExit }) {
   // Live Study Mode owns its own Pause / End Scene controls in the top
   // banner — the persistent MobileApp top bar + bottom tab pill just
   // crowd the script and the mic. Slide them both away.
@@ -208,7 +221,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
   const [showModePicker, setShowModePicker] = useState(false);
   const [readerMode, setReaderMode] = useState(null); // 'pretimed' | 'voice'
   const [pendingVoice, setPendingVoice] = useState(null);
-  const [prePauseSeconds, setPrePauseSeconds] = useState(3); // pause after AI line before next
+  const [prePauseSeconds, setPrePauseSeconds] = useState(() => readerPrefs().pauseSeconds); // pause after AI line before next
   // `voice` is the LEAD partner's voice. Everyone else in the scene is cast from
   // the rest of the roster — see partnerVoices.assignPartnerVoices.
   const [voice, setVoice] = useState(initialVoice || DEFAULT_PARTNER_VOICE);
@@ -243,7 +256,8 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
   // Web cue-match confirm timer (the native path has its own, nativeConfirmRef).
   const cueConfirmRef = useRef(null);
   const audioRef = useRef(null);
-  const audioContextRef = useRef(null);
+  const ownAudioRef = useRef(null);
+  const audioContextRef = sharedAudioRef || ownAudioRef;
   const hasInterimRef = useRef(false);
   const isActiveRef = useRef(false);
   const isProcessingRef = useRef(false);
@@ -286,13 +300,15 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     conversationHistoryRef.current = conversationHistory;
   }, [conversationHistory]);
 
+  const craftDoneRef = useRef(false);
   // Craft Journey completion — when the scene naturally finishes and the
   // session was launched from a Craft Journey node, mark that node done
   // on the BE and unlock the next one. Fires once per session. Also
   // re-fetches the journey map so any other open mount (Home widget,
   // Craft Journey panel) sees the new state without a navigate cycle.
   useEffect(() => {
-    if (sceneComplete && craftSkill) {
+    if (sceneComplete && craftSkill && !craftDoneRef.current) {
+      craftDoneRef.current = true; // running it again must not complete it twice
       dispatch(completeCraftNode({ node: craftSkill, stars: 2 }))
         .then(() => dispatch(fetchCraftJourney()));
     }
@@ -319,30 +335,14 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
         audioContextRef.current = null;
       }
     };
-  }, []);
+  }, [audioContextRef]);
 
   // Must be called synchronously inside a user-gesture handler (e.g. Begin tap).
   // Creates the AudioContext if needed and resumes it; on iOS this is the only
   // way to unlock audio playback for the rest of the session.
   const primeAudio = useCallback(() => {
-    try {
-      if (!audioContextRef.current) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        audioContextRef.current = new AC();
-      }
-      const ctx = audioContextRef.current;
-      if (ctx.state === 'suspended') {
-        ctx.resume();
-      }
-      // Play a 1-sample silent buffer to fully unlock the context on iOS
-      const buf = ctx.createBuffer(1, 1, 22050);
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.connect(ctx.destination);
-      src.start(0);
-    } catch { /* swallow */ }
-  }, []);
+    audioContextRef.current = unlockAudio(audioContextRef.current);
+  }, [audioContextRef]);
 
   // Determine partner character name
   const partnerName = characters.find((c) => c !== userRole) || 'Scene Partner';
@@ -402,33 +402,50 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
   // different key, so it can never be served stale audio. Entries hold the
   // ArrayBuffer promise plus the AbortController that cancels it.
   const ttsCacheRef = useRef(new Map());
-  const ttsCacheKey = (text, voiceId) => `${voiceId}\u0000${text}`;
+  // With directions on, the same words can be played two ways in one scene, so
+  // the line's position is part of the key too.
+  const ttsCacheKey = (text, voiceId, idx) => `${voiceId}\u0000${text}\u0000${DIRECTIONS_ENABLED ? idx : ''}`;
+
+  // Ask for the scene's directions on arrival, while the actor is still
+  // choosing a voice, so they are ready before the first line is requested.
+  useEffect(() => { if (lines?.length) sceneDirections(lines); }, [lines]);
 
   /**
    * Fetch — or reuse — the audio for one line. Prefetch and playback both come
    * through here, so a line the actor's own turn already warmed plays with no
    * network round trip.
    */
-  const requestTTS = useCallback((text, voiceId) => {
+  const requestTTS = useCallback((text, voiceId, idx) => {
     const cache = ttsCacheRef.current;
-    const key = ttsCacheKey(text, voiceId);
+    const key = ttsCacheKey(text, voiceId, idx);
     const hit = cache.get(key);
     if (hit) return hit.promise;
 
     const controller = new AbortController();
-    const ttsBody = { text, voice: voiceId };
-    const promise = axios.post(
-      endPoints.tts,
-      ttsBody,
-      // Keyed on the line + voice: re-hearing the same line during a rehearsal
-      // dedupes to one charge instead of billing every replay — and a prefetch
-      // the play path later re-requests is still that same one charge.
-      aiIdempotencyHeaders('tts', ttsBody, {
-        responseType: 'arraybuffer',
-        timeout: 25000,
-        signal: controller.signal,
-      }),
-    ).then((res) => res.data).catch((err) => {
+    const send = async (ttsBody) => {
+      const kept = lineAudio.get(ttsBody);
+      if (kept) return kept;
+      const { data } = await axios.post(
+        endPoints.tts,
+        ttsBody,
+        // Keyed on the line + voice, so a double request is one charge.
+        aiIdempotencyHeaders('tts', ttsBody, {
+          responseType: 'arraybuffer',
+          timeout: 25000,
+          signal: controller.signal,
+        }),
+      );
+      lineAudio.keep(ttsBody, data);
+      return data;
+    };
+    const request = DIRECTIONS_ENABLED
+      ? sceneDirections(lines).then((directions) => {
+        // Cancelled while waiting: never send, so it is never charged.
+        if (controller.signal.aborted) throw new Error('cancelled');
+        return send(buildTtsBody(text, voiceId, directions[idx]));
+      })
+      : send(buildTtsBody(text, voiceId));
+    const promise = request.catch((err) => {
       // A failed fetch must never poison the cache: drop it so the play path
       // retries live and surfaces the real error.
       if (cache.get(key)?.promise === promise) cache.delete(key);
@@ -453,7 +470,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       }
     }
     return promise;
-  }, []);
+  }, [lines]);
 
   /**
    * Warm the next few partner lines so the reader speaks the instant the cue
@@ -469,7 +486,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       const text = readerText(line.dialogue || '').trim();
       if (!text) continue;
       warmed += 1;
-      requestTTS(text, voiceFor(line.character));
+      requestTTS(text, voiceFor(line.character), i);
     }
   }, [lines, userRole, requestTTS, voiceFor, readerText]);
 
@@ -478,10 +495,10 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
   // so cancel it and free the buffer.
   useEffect(() => {
     const live = new Set();
-    (lines || []).forEach((l) => {
+    (lines || []).forEach((l, i) => {
       if (!l || l.character === userRole) return;
       const text = readerText(l.dialogue || '').trim();
-      if (text) live.add(ttsCacheKey(text, voiceFor(l.character)));
+      if (text) live.add(ttsCacheKey(text, voiceFor(l.character), i));
     });
     ttsCacheRef.current.forEach((entry, key) => {
       if (live.has(key)) return;
@@ -508,7 +525,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
   /**
    * Play TTS audio for the AI response.
    */
-  const playPremiumTTS = useCallback(async (text, selectedVoice) => {
+  const playPremiumTTS = useCallback(async (text, selectedVoice, idx) => {
     // Each line starts with a clean slate — a failure banner from a previous
     // line disappears as soon as a new line attempts playback.
     setErrorMsg('');
@@ -541,7 +558,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     try {
       // Served from the prefetch cache when the actor's own turn already warmed
       // this line — that's the whole point: no dead air on the beat.
-      arrayBuf = await requestTTS(text, selectedVoice);
+      arrayBuf = await requestTTS(text, selectedVoice, idx);
     } catch (err) {
       // Try to decode error response body as JSON for a better message
       let errMsg = err.message;
@@ -652,9 +669,9 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       }, watchdogMs);
       try { source.start(0); } catch (error) { finish(error); }
     });
-  }, [requestTTS]);
+  }, [requestTTS, audioContextRef]);
 
-  const playTTS = useCallback(async (text, selectedVoice) => {
+  const playTTS = useCallback(async (text, selectedVoice, idx) => {
     const generation = playGenRef.current;
     setErrorMsg('');
     if (!text?.trim()) return;
@@ -665,7 +682,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
         await playback.promise;
         if (audioRef.current === playback) audioRef.current = null;
       } else {
-        await playPremiumTTS(text, selectedVoice);
+        await playPremiumTTS(text, selectedVoice, idx);
       }
     } catch (error) {
       if (generation !== playGenRef.current || !isActiveRef.current) return;
@@ -733,7 +750,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       setStatus('playing');
 
       // Same rule as the pre-timed path: speak the words, not the direction.
-      await playTTS(readerText(aiText), voiceFor(scriptLine.character));
+      await playTTS(readerText(aiText), voiceFor(scriptLine.character), idx);
 
       if (stopped()) return;
       setConversationHistory((prev) => {
@@ -849,9 +866,9 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     recognitionRef.current = recognition;
 
     // Content endpointing, same as the native path: the actor's line is KNOWN,
-    // so reaching its ending phrase is the cue — not 1.5s of silence, which
-    // steps on every dramatic pause. SILENCE_TIMEOUT stays as the fallback for
-    // a line the recognizer mangles badly enough to never hit the anchor.
+    // so reaching its ending phrase is the cue — not silence, which steps on
+    // every dramatic pause. quietMsToEnd is the fallback for a line the
+    // recognizer mangles badly enough to never hit the anchor.
     const expected = expectedActorTurn();
     const hasCue = cueTokens(expected).length > 0;
     let finalSoFar = '';
@@ -907,14 +924,14 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
           if (isActiveRef.current) {
             fire(finalSoFar || final);
           }
-        }, SILENCE_TIMEOUT);
+        }, quietMsToEnd(expected, heard));
       } else if (hasInterimRef.current) {
         // Still getting interim results — set longer timeout
         silenceTimerRef.current = setTimeout(() => {
           if (isActiveRef.current && displayText) {
             fire(heard || displayText);
           }
-        }, SILENCE_TIMEOUT);
+        }, quietMsToEnd(expected, heard));
       }
     };
 
@@ -1095,7 +1112,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       // Native recognition failed → fall back to pre-timed so the scene works.
       switchToPretimedRef.current?.();
     }
-  }, [expectedActorTurn, stopNativeListen, handleActorLineComplete, primeAudio]);
+  }, [expectedActorTurn, stopNativeListen, handleActorLineComplete, primeAudio, audioContextRef]);
 
   // Route "now listen for the actor" to the right engine for the current mode.
   const beginListening = useCallback(() => {
@@ -1148,7 +1165,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     // primaryVoiceRef, not `voice` — this can fire in the same tick the scene
     // started (native recognition unavailable), when the state is still stale.
     startPreTimedSceneRef.current?.(primaryVoiceRef.current, prePauseSeconds, currentLineIdxRef.current);
-  }, [stopNativeListen, prePauseSeconds, primeAudio]);
+  }, [stopNativeListen, prePauseSeconds, primeAudio, audioContextRef]);
   useEffect(() => { switchToPretimedRef.current = switchToPretimed; }, [switchToPretimed]);
 
   /**
@@ -1274,7 +1291,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
           // her off" out loud.
           setAiCurrentLine(line.dialogue);
           setAiCurrentCharacter(line.character || '');
-          await playTTS(readerText(line.dialogue), voiceFor(line.character));
+          await playTTS(readerText(line.dialogue), voiceFor(line.character), idx);
           if (stopped()) return;
           // Pause for actor to absorb / react
           setStatus('idle');
@@ -1360,21 +1377,23 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     }
   }, [stopNativeListen, expectedActorTurn, handleActorLineComplete, advanceLine]);
 
-  const pauseScene = useCallback(() => {
-    isPausedRef.current = true;
-    setIsPaused(true);
+  // Stop whatever this moment is doing: listening, speaking or waiting.
+  // Resolves once the microphone has let go.
+  const haltTurn = useCallback(() => {
     isActiveRef.current = false;
-    if (recognitionRef.current) {
-      try { recognitionRef.current.stop(); } catch { /* Optional operation failed; continue with the existing fallback. */ }
+    const recognition = recognitionRef.current;
+    if (recognition) {
+      // Detached first, or its onend restarts it for a line we have left.
+      recognition.onresult = null;
+      recognition.onerror = null;
+      recognition.onend = null;
+      try { recognition.stop(); } catch { /* already stopped */ }
     }
-    stopNativeListen();
+    const micReleased = stopNativeListen();
     if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
     if (cueConfirmRef.current) { clearTimeout(cueConfirmRef.current); cueConfirmRef.current = null; }
     playGenRef.current += 1;
     stopCurrentAudio();
-    if (audioContextRef.current?.state === 'running') {
-      audioContextRef.current.suspend();
-    }
     // Resolve any pending actor-line wait so the pre-timed Promise
     // doesn't dangle forever. runPreTimed's post-await `isActiveRef`
     // check will then bail cleanly.
@@ -1384,7 +1403,17 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       resolve();
     }
     setStatus('idle');
+    return micReleased;
   }, [stopNativeListen, stopCurrentAudio]);
+
+  const pauseScene = useCallback(() => {
+    isPausedRef.current = true;
+    setIsPaused(true);
+    haltTurn();
+    if (audioContextRef.current?.state === 'running') {
+      audioContextRef.current.suspend();
+    }
+  }, [haltTurn, audioContextRef]);
 
   /**
    * Resume from pause — restart recognition and audio context.
@@ -1412,12 +1441,70 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     } else if (currentLine && currentLine.character !== userRole) {
       playAiLinesFrom(currentLineIdxRef.current, conversationHistoryRef.current);
     }
-  }, [lines, userRole, playAiLinesFrom, readerMode, voice, prePauseSeconds]);
+  }, [lines, userRole, playAiLinesFrom, readerMode, voice, prePauseSeconds, audioContextRef]);
+
+  // Play the scene from any line: go back a beat, start here, or run it again.
+  const jumpSeqRef = useRef(0);
+  const playFrom = useCallback(async (idx) => {
+    const seq = (jumpSeqRef.current += 1);
+    primeAudio(); // still inside the tap
+    const micReleased = haltTurn();
+    setErrorMsg('');
+    setSceneComplete(false);
+    setLiveTranscript('');
+    setAiCurrentLine('');
+    setAiCurrentCharacter('');
+    if (idx === 0) {
+      setConversationHistory([]);
+      conversationHistoryRef.current = [];
+    }
+    setCurrentLine(idx);
+    scrollToLine(idx);
+    await micReleased;
+    // A second tap, or leaving the scene, while the mic was letting go.
+    if (seq !== jumpSeqRef.current) return;
+    isProcessingRef.current = false;
+    resumeScene();
+  }, [haltTurn, primeAudio, resumeScene, scrollToLine, setCurrentLine]);
+
+  // Back to the cue before this line: the actor hears it again, then answers.
+  const goBack = useCallback(() => {
+    let idx = currentLineIdxRef.current - 1;
+    while (idx > 0 && lines[idx].character === userRole) idx -= 1;
+    playFrom(Math.max(0, idx));
+  }, [lines, userRole, playFrom]);
+
+  const startHandsFree = () => {
+    setShowMicPermission(false);
+    setSceneStarted(true);
+    // iOS WKWebView has no working webkitSpeechRecognition; it listens natively.
+    if (isNativeIOS()) startListenSceneRef.current?.(voice);
+    else startScene(voice);
+  };
+
+  // Straight into the scene, the way the actor ran the last one. Runs after the
+  // effects above have filled the start refs.
+  useEffect(() => {
+    if (!autoStart) return undefined;
+    if (!canListen || (!SpeechRecognition && !isNativeIOS()) || readerPrefs().timed) {
+      startPreTimedSceneRef.current?.(voice, prePauseSeconds);
+      return undefined;
+    }
+    let left = false;
+    micAlreadyAllowed().then((allowed) => {
+      if (left) return;
+      if (allowed) startHandsFree();
+      else setShowMicPermission(true);
+    });
+    return () => { left = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   /**
    * End the scene and clean up.
    */
-  const endScene = useCallback(() => {
+  const endScene = useCallback((next = onExit) => {
+    jumpSeqRef.current += 1;
     isActiveRef.current = false;
     isPausedRef.current = false;
     // Resolve any pending actor-line wait so runPreTimed bails cleanly.
@@ -1468,18 +1555,19 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     // Not when the scene ran to its last line, though: the sceneComplete
     // effect already dispatched, and a second response (already_done) would
     // overwrite lastResult and swallow the Craft Journey celebration.
-    if (craftSkill && duration >= 15 && !sceneComplete) {
+    if (craftSkill && duration >= 15 && !craftDoneRef.current) {
       dispatch(completeCraftNode({ node: craftSkill, stars: 2 }))
         .then(() => dispatch(fetchCraftJourney()));
     }
-    onExit();
-  }, [onExit, dispatch, lines, userRole, craftSkill, sceneComplete, stopNativeListen, stopCurrentAudio]);
+    next();
+  }, [onExit, dispatch, lines, userRole, craftSkill, stopNativeListen, stopCurrentAudio, audioContextRef]);
 
   // Cleanup on unmount
   useEffect(() => {
     // The cache Map is mutated in place as lines are prefetched after mount.
     const ttsCache = ttsCacheRef.current;
     return () => {
+      jumpSeqRef.current += 1;
       isActiveRef.current = false;
       playGenRef.current += 1;
       if (recognitionRef.current) {
@@ -1543,9 +1631,9 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       <ModePicker
         prePauseSeconds={prePauseSeconds}
         setPrePauseSeconds={setPrePauseSeconds}
-        onPreTimed={() => { primeAudio(); startPreTimedScene(pendingVoice || voice, prePauseSeconds); }}
+        onPreTimed={() => { primeAudio(); saveReaderPrefs({ timed: true, pauseSeconds: prePauseSeconds }); startPreTimedScene(pendingVoice || voice, prePauseSeconds); }}
         // Only the voice reader needs the mic, so this is where it is asked for.
-        onVoice={() => { primeAudio(); setShowModePicker(false); setShowMicPermission(true); }}
+        onVoice={() => { primeAudio(); saveReaderPrefs({ timed: false }); setShowModePicker(false); setShowMicPermission(true); }}
         onBack={() => setShowModePicker(false)}
       />
     );
@@ -1569,6 +1657,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       className="dst-rehearsal fixed inset-0 z-[60] flex flex-col overflow-hidden"
       data-started={sceneStarted}
       data-paused={isPaused}
+      data-running={sceneStarted && !isPaused && !sceneComplete}
       style={{
         background: 'var(--aurora-bg, #FAFAF7)',
         // Full-screen takeover: keep the top bar out of the notch and the
@@ -1588,17 +1677,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
           // Belt + suspenders: prime audio again inside this gesture in case
           // iOS suspended the context between Begin and Allow.
           primeAudio();
-          setShowMicPermission(false);
-          setSceneStarted(true);
-          // iOS WKWebView doesn't have a functional webkitSpeechRecognition,
-          // so voice-listening mode strands users on "Your turn" forever.
-          // Force pre-timed mode on iOS — same logic that runs from the
-          // VoicePicker iOS branch (onVoiceSelected at line 580).
-          if (isNativeIOS()) {
-            startListenSceneRef.current?.(voice);
-          } else {
-            startScene(voice);
-          }
+          startHandsFree();
         }}
         onDenied={() => {
           setShowMicPermission(false);
@@ -1607,9 +1686,9 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
         }}
       />
       {/* Top Bar */}
-      <StudioRehearsalHeader role={userRole} lineIndex={currentLineIdx} lineCount={lines.length} onEnd={endScene} />
+      <StudioRehearsalHeader role={userRole} lineIndex={currentLineIdx} lineCount={lines.length} onEnd={() => endScene()} />
       {errorMsg && <div role="alert" className="mx-4 my-2 p-3 rounded-xl bg-red-50 text-red-800 text-sm shrink-0">{errorMsg}</div>}
-      {(!sceneStarted || isPaused) && <div className="px-4 overflow-y-auto max-h-[40vh] shrink-0"><ReaderSettings value={readerSettings} onChange={updateReaderSettings}/></div>}
+      {(sceneStarted ? isPaused : !autoStart) && <div className="px-4 overflow-y-auto max-h-[40vh] shrink-0"><ReaderSettings value={readerSettings} onChange={updateReaderSettings}/></div>}
       <div className="dst-rehearsal-header flex items-center justify-between px-6 py-4 border-b border-[#1a1a2e]">
         <div className="flex items-center gap-3">
           <div className="w-2 h-2 rounded-full bg-[#D4A85F] animate-pulse" />
@@ -1631,7 +1710,16 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
           )}
         </div>
         <div className="flex items-center gap-2">
-          {sceneStarted && (
+          {sceneStarted && !sceneComplete && (
+            <button
+              type="button"
+              onClick={goBack}
+              className="min-h-[44px] px-4 py-2 rounded-lg border border-[#D4A85F]/40 text-[#7A5A18] hover:bg-[#D4A85F]/10 text-sm font-medium cursor-pointer"
+            >
+              ↺ Go back
+            </button>
+          )}
+          {sceneStarted && !sceneComplete && (
             <button
               onClick={isPaused ? resumeScene : pauseScene}
               className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
@@ -1644,7 +1732,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
             </button>
           )}
           <button
-            onClick={endScene}
+            onClick={() => endScene()}
             className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-4 py-2 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 text-sm font-medium transition-colors cursor-pointer"
           >
             End Scene
@@ -1687,13 +1775,14 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
             )}
           </div>
         )}
-        <StudioScript lines={lines} userRole={userRole} currentLineIdx={currentLineIdx} panelRef={scriptPanelRef} hideActor={readerSettings.hideActor} showDirections={readerSettings.showDirections}/>
+        <StudioScript lines={lines} userRole={userRole} currentLineIdx={currentLineIdx} panelRef={scriptPanelRef} hideActor={readerSettings.hideActor} showDirections={readerSettings.showDirections}
+          onPick={sceneStarted && (isPaused || sceneComplete) ? playFrom : undefined}/>
 
         {/* Main Stage */}
         <div className="dst-rehearsal-stage flex-1 flex flex-col items-center justify-center px-4 lg:px-6 min-h-0 overflow-y-auto relative z-10 bg-[var(--aurora-bg,#FAFAF7)]">
 
           {/* START SCREEN — shown before scene begins */}
-          {status === 'idle' && !sceneStarted && (
+          {status === 'idle' && !sceneStarted && !autoStart && (
             <div className="text-center max-w-sm w-full">
               <div className="w-14 h-14 rounded-full bg-[#D4A85F]/15 flex items-center justify-center mx-auto mb-7">
                 <svg className="w-7 h-7 text-[#7A5A18]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -1771,7 +1860,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
                   <span>▶</span> Resume Scene
                 </button>
                 <button
-                  onClick={endScene}
+                  onClick={() => endScene()}
                   className="border border-red-500/40 text-red-400 hover:bg-red-500/10 px-6 py-3 rounded-xl font-semibold transition-colors cursor-pointer"
                 >
                   End Scene
@@ -1809,11 +1898,33 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
           </div>
           )}
 
+          {/* Wide screens; phones get these from StudioRehearsalControls. */}
+          {sceneStarted && !isPaused && (sceneComplete || (status === 'listening' && lines[currentLineIdx]?.character === userRole)) && (
+            <div className="hidden lg:flex items-center gap-3 mt-4">
+              <button
+                type="button"
+                onClick={sceneComplete ? () => playFrom(0) : forceAdvanceActor}
+                className="min-h-[48px] px-7 rounded-xl bg-[#D4A85F] hover:bg-[#C09850] text-[#0A0A0A] font-semibold cursor-pointer"
+              >
+                {sceneComplete ? 'Run it again' : 'Next line'}
+              </button>
+              {sceneComplete && onTape && (
+                <button
+                  type="button"
+                  onClick={() => endScene(onTape)}
+                  className="min-h-[48px] px-6 rounded-xl border-2 border-[#D4A85F] text-[#7A5A18] font-semibold cursor-pointer"
+                >
+                  Record self-tape
+                </button>
+              )}
+            </div>
+          )}
+
           {/* Status Indicator */}
-          <>
+          {!sceneComplete && <>
             <span className="hidden lg:block"><StatusIndicator status={status} /></span>
             <span className="dst-rehearsal-mic lg:hidden"><StatusIndicator status={status} compact={true} /></span>
-          </>
+          </>}
 
           {/* Status Label */}
           <div className="dst-rehearsal-status mt-2 mb-3 lg:mb-6">
@@ -1830,7 +1941,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
                   : 'text-[rgba(10,10,10,0.62)]'
               }`}
             >
-              {statusLabel}
+              {sceneComplete ? 'Go again while it’s fresh, or put it on tape.' : statusLabel}
             </span>
           </div>
 
@@ -1868,7 +1979,8 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       {sceneStarted && <StudioRehearsalControls status={status} paused={isPaused} complete={sceneComplete}
         actorTurn={status === 'listening' && lines[currentLineIdx]?.character === userRole}
         readerMode={readerMode} transcript={liveTranscript} onNext={forceAdvanceActor}
-        onPause={pauseScene} onResume={resumeScene} onEnd={endScene} onTimed={() => switchToPretimedRef.current?.()} />}
+        onPause={pauseScene} onResume={resumeScene} onEnd={() => endScene()} onTimed={() => switchToPretimedRef.current?.()}
+        onBack={goBack} onAgain={() => playFrom(0)} onTape={onTape && (() => endScene(onTape))} />}
       <div className="dst-rehearsal-footer px-4 sm:px-6 py-3 border-t border-[#1a1a2e] flex items-center justify-between">
         <div className="flex items-center gap-3 sm:gap-4 text-xs text-[rgba(10,10,10,0.62)]">
           <span>
@@ -1892,7 +2004,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
                 {isPaused ? 'Resume' : 'Pause'}
               </button>
               <button
-                onClick={endScene}
+                onClick={() => endScene()}
                 className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center px-3 rounded-lg border border-red-500/40 text-red-400 text-xs font-semibold transition-colors cursor-pointer"
               >
                 End

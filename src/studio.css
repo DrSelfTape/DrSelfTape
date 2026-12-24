@@ -87,6 +87,9 @@
   .dst-rehearsal-script [data-line-idx] > span { font-size: 9px; line-height: 1.4; font-weight: 500; letter-spacing: var(--dst-tracking-eyebrow); margin-bottom: 7px; color: var(--dst-ink); }
   .dst-rehearsal-script [data-line-idx] > p { font: 400 19px/1.4 var(--dst-font-serif); color: var(--dst-ink); }
   .dst-rehearsal-script [data-current="true"] { background: var(--dst-brass-tint); border-color: var(--dst-brass-tint-line); }
+  /* One line in focus while the scene runs; the whole script is back on pause. */
+  .dst-rehearsal[data-running="true"] [data-line-idx]:not([data-current="true"]) { opacity: .5; }
+  .dst-rehearsal[data-running="true"] [data-current="true"] > p { font-size: 25px; }
   .dst-rehearsal-script [data-current="true"]::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; background: var(--dst-brass-ui); border-radius: 3px; }
   .dst-rehearsal[data-started="true"] .dst-rehearsal-stage { flex: 0 0 auto; max-height: 25%; padding: 0 20px; }
   .dst-rehearsal[data-started="true"] .dst-rehearsal-stage:not(:has(.studio-rehearsal-error)) { display: none; }

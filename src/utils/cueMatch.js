@@ -92,3 +92,13 @@ export function cueProgress(expected, transcript) {
     anchorReached: subseqMatch(endPhrase, win),
   };
 }
+
+/**
+ * How long a quiet moment must last before it ends the actor's turn, when the
+ * line's ending was never recognized. Once most of the line has been heard the
+ * recognizer probably garbled the end; before that it is a beat, so wait it out.
+ */
+export function quietMsToEnd(expected, heard) {
+  const { covered, total } = cueProgress(expected, heard);
+  return covered >= total * 0.6 ? 1500 : 4000;
+}
