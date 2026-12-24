@@ -1,6 +1,6 @@
 import ReaderDialogue from './ReaderDialogue';
 
-export default function StudioScript({ lines, userRole, currentLineIdx, panelRef, hideActor = false, showDirections = true }) {
+export default function StudioScript({ lines, userRole, currentLineIdx, panelRef, hideActor = false, showDirections = true, onPick }) {
   return (
 <div
           ref={panelRef}
@@ -31,6 +31,7 @@ export default function StudioScript({ lines, userRole, currentLineIdx, panelRef
                         : 'opacity-85'
                   }`}
                 >
+                  {onPick && <button type="button" onClick={() => onPick(i)} className="float-right min-h-[44px] -mt-2 px-2 text-xs font-medium text-[#7A5A18] underline cursor-pointer" aria-label={`Start from line ${i + 1}`}>Start here</button>}
                   <span
                     className={`text-[10px] font-bold uppercase tracking-wider block mb-0.5 ${
                       isUser ? 'text-[#7A5A18]' : 'text-[rgba(10,10,10,0.78)]'

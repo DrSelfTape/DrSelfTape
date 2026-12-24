@@ -1,13 +1,16 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import ScriptUpload from './ScriptUpload';
 import SidesUpload from './SidesUpload';
 import RolePicker from './RolePicker';
 import LiveSceneMode from './LiveSceneMode';
+import SelfTapeRecorder from './SelfTapeRecorder';
 import PostSessionJournal from '../../../components/Shared/PostSessionJournal';
 import { markStep } from '../../../components/Dashboard/tutorialProgress';
 import useAIGate from '../../../components/AIConsent/useAIGate';
 import { parseScript, extractCharacters } from '../../../utils/scriptParse';
+import { unlockAudio } from '../../../utils/unlockAudio';
+import { readerPrefs, saveReaderPrefs } from './readerPrefs';
 
 // Picking a role lands straight in the AI Reader. The silent teleprompter
 // used to sit between them as its own step with a Practice / AI Reader toggle,
@@ -29,7 +32,11 @@ export default function SceneStudy() {
   const [scriptText, setScriptText] = useState('');
   const [cachedCharacters, setCachedCharacters] = useState(null);
   const [selectedRole, setSelectedRole] = useState('');
-  const [selectedVoice, setSelectedVoice] = useState('partner_male');
+  const [selectedVoice, setSelectedVoice] = useState(() => readerPrefs().voice);
+  // False only when the actor asked for the reader's full setup first.
+  const [autoStart, setAutoStart] = useState(true);
+  // Unlocked by the tap that starts the scene, then owned by LiveSceneMode.
+  const audioContextRef = useRef(null);
   const [showJournal, setShowJournal] = useState(null); // null or session type string
   // Set when entering from Craft Journey — passed to LiveSceneMode so the
   // session-complete handler can dispatch completeCraftNode and unlock
@@ -101,6 +108,16 @@ export default function SceneStudy() {
   // Focus mode — breathing exercise before recording
 
   // Self-tape recording mode — full screen camera overlay
+  if (step === 'tape') {
+    return (
+      <SelfTapeRecorder
+        lines={parsedLines}
+        userRole={selectedRole}
+        voice={selectedVoice}
+        onClose={() => setStep('pick-role')}
+      />
+    );
+  }
 
   // Live scene mode — full screen overlay
   if (step === 'live') {
@@ -111,6 +128,9 @@ export default function SceneStudy() {
         characters={characters}
         initialVoice={selectedVoice}
         craftSkill={craftSkill}
+        autoStart={autoStart}
+        audioContextRef={audioContextRef}
+        onTape={() => setStep('tape')}
         onExit={() => { setShowJournal('live-scene'); setStep('pick-role'); }}
       />
     );
@@ -133,7 +153,7 @@ export default function SceneStudy() {
               </p>
             </div>
             <button
-              onClick={() => setStep('live')}
+              onClick={() => { setAutoStart(false); setStep('live'); }}
               className="font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 text-sm w-full sm:w-auto"
               style={{ background: 'linear-gradient(135deg, var(--aurora-heritage-gold-light), var(--aurora-heritage-gold), var(--aurora-accent-deep))', color: '#fff', boxShadow: 'var(--aurora-shadow-coral)' }}
             >
@@ -210,8 +230,14 @@ export default function SceneStudy() {
           selectedRole={selectedRole}
           onSelectRole={setSelectedRole}
           selectedVoice={selectedVoice}
-          onSelectVoice={setSelectedVoice}
-          onStart={() => setStep('live')}
+          onSelectVoice={(v) => { setSelectedVoice(v); saveReaderPrefs({ voice: v }); }}
+          onStart={() => {
+            audioContextRef.current = unlockAudio(audioContextRef.current);
+            setAutoStart(true);
+            setStep('live');
+          }}
+          onOptions={() => { setAutoStart(false); setStep('live'); }}
+          onTape={parsedLines.length > 0 ? () => setStep('tape') : undefined}
           onBack={() => setStep('upload')}
         />
       )}

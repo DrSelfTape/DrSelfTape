@@ -4,6 +4,7 @@ import axiosInstance from '../../../redux/http';
 import endPoints from '../../../redux/constant';
 import { requestAiConsent } from '../../../components/AIConsent/consentRequest';
 import { trackEvent, Events } from '../../../utils/analytics';
+import { sidesToScript } from '../../../utils/scriptParse';
 import { aiIdempotencyHeaders } from '../../../utils/aiIdempotency';
 
 /**
@@ -24,21 +25,6 @@ import { aiIdempotencyHeaders } from '../../../utils/aiIdempotency';
  */
 
 const GOLD = '#b4dda4';
-
-// Scene → the CHARACTER: dialogue string the existing parser/reader expects.
-// Drop action + parentheticals — the AI reader only speaks dialogue, and a
-// stray "(off her silence)" must never be read aloud.
-function sidesToScript(scene) {
-  return (scene.scenes || [])
-    .map((sc) =>
-      (sc.lines || [])
-        .filter((l) => l.type === 'dialogue' && l.character && l.text)
-        .map((l) => `${l.character}: ${l.text}`)
-        .join('\n'),
-    )
-    .filter(Boolean)
-    .join('\n\n');
-}
 
 export default function SidesUpload({ onReady }) {
   const [loading, setLoading] = useState(false);
