@@ -77,7 +77,7 @@ export default function PermissionsModal({
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm">
       <div className="bg-[#F4F4EE] rounded-2xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
         {/* Header */}
-        <div className="bg-gradient-to-br from-[#FF8280] to-[#A040C8] p-6 text-[#0A0A0A]">
+        <div className="bg-gradient-to-br from-[var(--dst-brass-tint)] to-[var(--dst-surface)] p-6 text-[#0A0A0A]">
           <div className="flex items-center gap-3 mb-2">
             <Shield className="w-6 h-6" />
             <span className="font-semibold text-lg">Permissions Required</span>

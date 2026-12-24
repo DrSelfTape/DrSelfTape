@@ -60,8 +60,8 @@ export default function ProfileCompleteBadge({ show, onClose }) {
 
         {/* Badge icon */}
         <div className="relative">
-          <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#FF8280] to-[#7B2FBE] flex items-center justify-center shadow-lg shadow-[#FF8280]/30">
-            <CheckCircle className="w-12 h-12 text-[#0A0A0A]" strokeWidth={1.5} />
+          <div className="w-24 h-24 rounded-full bg-[var(--dst-fill-ink)] flex items-center justify-center shadow-lg shadow-[#C8F6B6]/30">
+            <CheckCircle className="w-12 h-12 text-[var(--dst-on-fill-ink)]" strokeWidth={1.5} />
           </div>
           {/* Glow ring */}
           <div className="absolute inset-0 rounded-full bg-[#D4A85F]/20 animate-ping" />

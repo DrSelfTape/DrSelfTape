@@ -156,7 +156,7 @@ const AiScenePartnerMainPanel = ({
             onClick={handleTeleprompterToggle}
             className={`!text-xs !px-4 !py-2 !h-auto border transition-all duration-200 flex items-center gap-2 font-medium ${
               teleprompterMode
-                ? 'border-orange-500 text-orange-700 bg-gradient-to-r from-orange-50 to-orange-100 hover:from-orange-100 hover:to-orange-200 shadow-sm'
+                ? 'shadow-sm'
                 : 'border-gray-300 text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-400'
             }`}
             sx={{
@@ -168,7 +168,7 @@ const AiScenePartnerMainPanel = ({
           >
             <span className='font-semibold'>{teleprompterMode ? 'Teleprompter: On' : 'Teleprompter: Off'}</span>
             {teleprompterMode && (
-              <span className='inline-flex items-center justify-center w-2 h-2 bg-orange-500 rounded-full animate-pulse'></span>
+              <span className='inline-flex items-center justify-center w-2 h-2 bg-[var(--dst-brass-ui)] rounded-full animate-pulse'></span>
             )}
           </CustomButton>
         </div>

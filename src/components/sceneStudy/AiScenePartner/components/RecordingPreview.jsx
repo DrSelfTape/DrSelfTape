@@ -128,8 +128,8 @@ const RecordingPreview = ({
           }}
           className={`flex-shrink-0 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-200 shadow-md hover:shadow-lg dst-press ${
             isPlayingIndex === index
-              ? 'bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg'
-              : 'bg-gradient-to-br from-gray-100 to-gray-200 text-gray-700 hover:from-blue-50 hover:to-indigo-50 hover:text-blue-600'
+              ? 'bg-[var(--dst-fill-ink)] text-[var(--dst-on-fill-ink)] shadow-lg'
+              : 'bg-[var(--dst-surface-sunken)] text-[var(--dst-ink)] hover:bg-[var(--dst-brass-tint)]'
           }`}
         >
           {(() => {
