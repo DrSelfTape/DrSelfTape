@@ -69,7 +69,9 @@ export default function SelfTapeRecorder({ lines = NO_LINES, userRole, voice, on
   const [starting, setStarting] = useState(false);
   const reader = useTapeReader({ lines, userRole, voice });
   const { currentLineIdx } = reader;
-  const readerOn = hasLines && aiVoiceEnabled;
+  // A monologue has nobody to read with, so there is no reader to load.
+  const hasPartner = hasLines && lines.some((l) => l.character !== userRole);
+  const readerOn = hasPartner && aiVoiceEnabled;
   const scrollRef = useRef(null);
   const cancelledRef = useRef(false);
 
@@ -437,7 +439,7 @@ export default function SelfTapeRecorder({ lines = NO_LINES, userRole, voice, on
       {/* Bottom controls */}
       <div className="px-6 py-5 flex flex-col items-center gap-4" style={{ background: 'rgba(0,0,0,0.95)', paddingBottom: 'calc(env(safe-area-inset-bottom, 8px) + 20px)' }}>
         {/* AI Voice toggle — only meaningful when there's a script to read */}
-        {!recordedUrl && hasLines && (
+        {!recordedUrl && hasPartner && (
           <button
             onClick={() => setAiVoiceEnabled(!aiVoiceEnabled)}
             disabled={recording}

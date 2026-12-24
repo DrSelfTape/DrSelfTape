@@ -9,6 +9,7 @@ const chip = (selected) => `min-h-[44px] rounded-xl border-2 transition-colors c
 /** The one screen between a script and hearing it: who you are, who reads with you, go. */
 export default function RolePicker({
   characters,
+  solo = false,
   selectedRole,
   onSelectRole,
   selectedVoice,
@@ -30,7 +31,7 @@ export default function RolePicker({
         ← Change script
       </button>
 
-      <h2 className="text-2xl font-bold text-[#0A0A0A] mt-1 mb-4">Who are you playing?</h2>
+      <h2 className="text-2xl font-bold text-[#0A0A0A] mt-1 mb-4">{solo ? 'Your monologue' : 'Who are you playing?'}</h2>
       {characters.length === 0 ? (
         <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 px-4 py-3 rounded-lg text-sm">
           No characters detected. Make sure your script uses the format{' '}
@@ -52,6 +53,12 @@ export default function RolePicker({
         </div>
       )}
 
+      {solo && (
+        <p className="mt-4 text-sm text-[rgba(10,10,10,0.72)]">
+          It’s just you, so no reader and no tokens. The speech moves on beat by beat as you say it.
+        </p>
+      )}
+      {!solo && <>
       <h3 className="text-base font-bold text-[#0A0A0A] mt-8 mb-3">Your reader’s voice</h3>
       <div className="grid grid-cols-2 gap-2 mb-3" role="group" aria-label="Voice quality">
         {[
@@ -99,6 +106,7 @@ export default function RolePicker({
           </button>
         ))}
       </div>}
+      </>}
 
       <button
         type="button"

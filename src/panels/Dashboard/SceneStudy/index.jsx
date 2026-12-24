@@ -242,6 +242,7 @@ export default function SceneStudy() {
       {step === 'pick-role' && (
         <RolePicker
           characters={characters}
+          solo={parsedLines.length > 0 && parsedCharacters.length === 1 && characters.length === 1}
           selectedRole={selectedRole}
           onSelectRole={setSelectedRole}
           selectedVoice={selectedVoice}
@@ -266,7 +267,7 @@ export default function SceneStudy() {
       {showJournal && (
         <PostSessionJournal
           sessionType={showJournal}
-          scriptTitle={selectedRole ? `${selectedRole}'s scene` : ''}
+          scriptTitle={selectedRole ? `${selectedRole}'s ${parsedCharacters.length === 1 ? 'monologue' : 'scene'}` : ''}
           onClose={() => setShowJournal(null)}
         />
       )}

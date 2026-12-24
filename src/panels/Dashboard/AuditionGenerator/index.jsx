@@ -6,6 +6,9 @@ import { useIsMobile } from '../../../hooks/useIsMobile';
 import useAIGate from '../../../components/AIConsent/useAIGate';
 import { openExternal } from '../../../utils/openExternal';
 import { aiIdempotencyHeaders } from '../../../utils/aiIdempotency';
+import { monologueScript, readMonologue } from '../../../utils/monologue';
+import MonologueLibrary from './MonologueLibrary';
+import Chip from './Chip';
 
 /* ═══════════════════════════════════════════════════
    DESIGN TOKENS — Aurora light
@@ -20,8 +23,6 @@ const TEXT        = 'var(--aurora-text)';
 const TEXT2       = 'var(--aurora-sub)';
 const LABEL_COLOR = 'var(--aurora-accent-deep)';   // deep gold — section labels
 const SELECTED    = 'var(--aurora-accent-deep)';   // deep gold — selected chip text/border
-const SELECTED_BG = 'var(--dst-brass-tint)';
-const SELECTED_BD = 'var(--dst-brass-tint-line)';
 const MINT        = 'var(--aurora-mint)';
 const MINT_BG     = 'rgba(159,230,180,0.18)';
 const MINT_BD     = 'rgba(159,230,180,0.45)';
@@ -37,9 +38,21 @@ const GENRES       = ['Drama', 'Comedy', 'Thriller', 'Sci-Fi', 'Romance', 'Horro
 const TONES        = ['Intense', 'Tender', 'Dark', 'Playful', 'Urgent', 'Dry'];
 const DIFFICULTIES = ['Cold read', 'Intermediate', 'Advanced'];
 
+const MODES = [
+  { id: 'scene', label: 'Scene' },
+  { id: 'monologue', label: 'Monologue' },
+  { id: 'famous', label: 'Famous monologues' },
+];
+const LENGTHS = ['30 seconds', '1 minute', '2 minutes'];
+const INTRO = {
+  scene: 'Generate a custom practice scene with AI',
+  monologue: 'Have an original monologue written for you',
+  famous: 'Pick a well-known speech and start working on it',
+};
+
 const LOADING_MSGS = [
-  'Writing your scene…',
-  'Crafting the dialogue…',
+  'Writing it now…',
+  'Finding the voice…',
   'Adding dramatic tension…',
   'Almost there…',
 ];
@@ -58,37 +71,15 @@ function SectionLabel({ text }) {
   );
 }
 
-function Chip({ label, active, onClick, wide }) {
-  return (
-    <button
-      onClick={onClick}
-      style={{
-        padding: wide ? '10px 0' : '8px 14px',
-        flex: wide ? 1 : undefined,
-        borderRadius: 20,
-        cursor: 'pointer',
-        fontSize: 13,
-        fontWeight: 500,
-        transition: 'all 0.15s',
-        background: active ? SELECTED_BG : BG_CHIP,
-        color: active ? SELECTED : TEXT2,
-        border: active ? `1px solid ${SELECTED_BD}` : `1px solid ${BORDER}`,
-        textAlign: 'center',
-        whiteSpace: 'nowrap',
-      }}
-    >
-      {label}
-    </button>
-  );
-}
-
 /* Difficulty chips use MINT (white-ish) when selected per screenshot */
 function DifficultyChip({ label, active, onClick }) {
   return (
     <button
+      type="button"
+      aria-pressed={active}
       onClick={onClick}
       style={{
-        flex: 1, padding: '10px 0', textAlign: 'center',
+        minHeight: 44, flex: 1, padding: '10px 0', textAlign: 'center',
         borderRadius: 20, cursor: 'pointer', fontSize: 13, fontWeight: 500,
         transition: 'all 0.15s',
         background: active ? MINT_BG : BG_CHIP,
@@ -130,6 +121,12 @@ export default function AuditionGenerator() {
   const [scene,      setScene]      = useState('');
   const [error,      setError]      = useState('');
   const [generated,  setGenerated]  = useState(false);
+  const [mode,       setMode]       = useState('scene');
+  const [length,     setLength]     = useState('1 minute');
+  const [about,      setAbout]      = useState('');
+  // The monologue on screen: { character, text } plus play and writer for a famous one.
+  const [piece,      setPiece]      = useState(null);
+  const famous = !!piece?.play;
 
   const handleGenerate = async () => {
     setLoading(true);
@@ -140,7 +137,13 @@ export default function AuditionGenerator() {
       setLoadingIdx((i) => (i + 1) % LOADING_MSGS.length), 2200);
 
     try {
-      const body = {
+      const body = mode === 'monologue' ? {
+        format: 'monologue',
+        genre: genre.toLowerCase(),
+        tone: tone.toLowerCase(),
+        length,
+        about: about.trim(),
+      } : {
         genre: genre.toLowerCase(),
         tone: tone.toLowerCase(),
         difficulty,
@@ -157,11 +160,19 @@ export default function AuditionGenerator() {
         data?.data?.feedback || data?.feedback || '';
 
       if (!text) throw new Error('No scene returned');
-      setScene(text);
+      if (mode === 'monologue') {
+        const written = readMonologue(text);
+        if (!written.text) throw new Error('No monologue returned');
+        setPiece(written);
+        setScene(written.text);
+      } else {
+        setPiece(null);
+        setScene(text);
+      }
       setGenerated(true);
       // Track + tutorial
       try { const { markStep } = await import('../../../components/Dashboard/TutorialChecklist'); markStep('generate_scene'); } catch { /* Optional operation failed; continue with the existing fallback. */ }
-      try { const { trackEvent, Events } = await import('../../../utils/analytics'); trackEvent(Events.GENERATE_SCENE, { genre, tone, difficulty }); } catch { /* Optional operation failed; continue with the existing fallback. */ }
+      try { const { trackEvent, Events } = await import('../../../utils/analytics'); trackEvent(Events.GENERATE_SCENE, mode === 'monologue' ? { genre, tone, format: 'monologue', length } : { genre, tone, difficulty }); } catch { /* Optional operation failed; continue with the existing fallback. */ }
     } catch (err) {
       setError(err?.response?.data?.message || 'Failed to generate. Try again.');
     } finally {
@@ -172,23 +183,32 @@ export default function AuditionGenerator() {
 
   const isMobile = useIsMobile();
 
+  // A monologue goes out as beats with its one role already picked.
+  const launch = piece
+    ? { scriptContent: monologueScript(piece), scriptTitle: piece.play ? `${piece.character}, ${piece.play}` : 'Monologue' }
+    : { scriptContent: scene };
+  if (piece) launch.role = launch.scriptContent.split(':')[0];
+
+  const showPiece = (picked) => { setPiece(picked); setScene(picked.text); setError(''); setGenerated(true); };
+  const writeLike = (modern) => { setMode('monologue'); setAbout(modern.themes); setError(''); };
+
   const launchCDSim = () => {
     if (!scene) return;
-    sessionStorage.setItem('preloadedScript', JSON.stringify({ scriptContent: scene }));
+    sessionStorage.setItem('preloadedScript', JSON.stringify(launch));
     if (isMobile) {
       window.dispatchEvent(new CustomEvent('drst-navigate', { detail: { panel: 'cd-sim' } }));
     } else {
-      navigate('/dashboard/cd-sim', { state: { scriptContent: scene } });
+      navigate('/dashboard/cd-sim', { state: launch });
     }
   };
 
   const launchSceneStudy = () => {
     if (!scene) return;
-    sessionStorage.setItem('preloadedScript', JSON.stringify({ scriptContent: scene }));
+    sessionStorage.setItem('preloadedScript', JSON.stringify(launch));
     if (isMobile) {
       window.dispatchEvent(new CustomEvent('drst-navigate', { detail: { tab: 'live' } }));
     } else {
-      navigate('/dashboard/scene-study', { state: { scriptContent: scene } });
+      navigate('/dashboard/scene-study', { state: launch });
     }
   };
 
@@ -197,8 +217,14 @@ export default function AuditionGenerator() {
     // win.document.write threw and the export silently failed. Build the HTML
     // into a Blob and hand the object URL to openExternal — which uses the
     // in-app browser on iOS and a plain new tab on web/desktop.
+    const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const title = famous ? `${piece.character} · ${piece.play}` : piece ? `${genre} Monologue` : `${genre} Scene`;
+    const details = famous
+      ? `${escape(piece.play)}<br/>${escape(piece.writer)}${piece.translator ? `, translated by ${escape(piece.translator)}` : ''}`
+      : `Genre: ${genre.toUpperCase()} &nbsp;·&nbsp; Tone: ${tone.toUpperCase()}<br/>
+          ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}`;
     const html = `<!DOCTYPE html><html><head>
-      <title>Dr Self Tape · ${genre} Scene</title>
+      <title>Dr Self Tape · ${escape(title)}</title>
       <style>
         @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
         * { margin:0; padding:0; box-sizing:border-box; }
@@ -212,11 +238,10 @@ export default function AuditionGenerator() {
       </style></head><body>
       <div class="header">
         <div class="brand">DR. SELF TAPE</div>
-        <div class="meta">Genre: ${genre.toUpperCase()} &nbsp;·&nbsp; Tone: ${tone.toUpperCase()}<br/>
-          ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</div>
+        <div class="meta">${details}</div>
       </div>
-      <div class="scene">${scene.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
-      <div class="footer">Generated by Dr. Self Tape · drselftape.app</div>
+      <div class="scene">${piece ? `<b>${escape(piece.character)}</b>\n\n` : ''}${escape(scene)}</div>
+      <div class="footer">${famous ? 'Printed from' : 'Generated by'} Dr. Self Tape · drselftape.app</div>
       <script>window.onload=()=>{window.print();}</script>
     </body></html>`;
     const blob = new Blob([html], { type: 'text/html' });
@@ -242,11 +267,21 @@ export default function AuditionGenerator() {
         {/* ── Subtitle (panel header is shown by PanelScreen wrapper) ── */}
         <div style={{ padding: '4px 0 24px' }}>
           <p style={{ fontSize: 14, color: TEXT2, margin: 0 }}>
-            Generate a custom practice scene with AI
+            {INTRO[mode]}
           </p>
         </div>
 
-        {!generated ? (
+        {!generated && (
+          <div role="group" aria-label="What to work on" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 24 }}>
+            {MODES.map((m) => (
+              <Chip key={m.id} label={m.label} active={mode === m.id} onClick={() => { if (!loading) { setMode(m.id); setError(''); } }} />
+            ))}
+          </div>
+        )}
+
+        {!generated && mode === 'famous' ? (
+          <MonologueLibrary onPick={showPiece} onWriteLike={writeLike} />
+        ) : !generated ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 24, animation: 'fadeIn 0.25s ease both' }}>
 
             {/* ── Genre ── */}
@@ -269,15 +304,40 @@ export default function AuditionGenerator() {
               </div>
             </div>
 
+            {mode === 'monologue' && <>
+              <div>
+                <SectionLabel text="Length" />
+                <div style={{ display: 'flex', gap: 10 }}>
+                  {LENGTHS.map((l) => (
+                    <DifficultyChip key={l} label={l} active={length === l} onClick={() => setLength(l)} />
+                  ))}
+                </div>
+              </div>
+              <label style={{ display: 'block' }}>
+                <SectionLabel text="What’s it about? (optional)" />
+                <textarea
+                  value={about}
+                  onChange={(e) => setAbout(e.target.value)}
+                  maxLength={300}
+                  rows={3}
+                  placeholder="A nurse in her 40s finally tells her brother the truth"
+                  style={{
+                    width: '100%', boxSizing: 'border-box', padding: '12px 14px', borderRadius: 12, resize: 'vertical',
+                    background: BG_CHIP, border: `1px solid ${BORDER}`, color: TEXT, fontSize: 16, lineHeight: 1.5, fontFamily: 'inherit',
+                  }}
+                />
+              </label>
+            </>}
+
             {/* ── Difficulty ── */}
-            <div>
+            {mode === 'scene' && <div>
               <SectionLabel text="Difficulty" />
               <div style={{ display: 'flex', gap: 10 }}>
                 {DIFFICULTIES.map((d) => (
                   <DifficultyChip key={d} label={d} active={difficulty === d} onClick={() => setDifficulty(d)} />
                 ))}
               </div>
-            </div>
+            </div>}
 
             {/* ── Error ── */}
             {error && (
@@ -313,7 +373,7 @@ export default function AuditionGenerator() {
                   {LOADING_MSGS[loadingIdx]}
                 </>
               ) : (
-                'Generate scene'
+                mode === 'monologue' ? 'Write my monologue' : 'Generate scene'
               )}
             </button>
 
@@ -324,10 +384,23 @@ export default function AuditionGenerator() {
 
             {/* Badges */}
             <div style={{ display: 'flex', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>
-              <Badge text={genre} color={SELECTED} />
-              <Badge text={tone} color={SELECTED} />
-              <Badge text={difficulty} color={MINT} />
+              {famous ? <Badge text={piece.mood} color={SELECTED} /> : <>
+                <Badge text={genre} color={SELECTED} />
+                <Badge text={tone} color={SELECTED} />
+                <Badge text={piece ? length : difficulty} color={MINT} />
+              </>}
             </div>
+
+            {piece && (
+              <div style={{ marginBottom: 12 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 700, margin: 0, color: TEXT }}>{piece.character}</h2>
+                {famous && (
+                  <p style={{ fontSize: 14, lineHeight: 1.5, color: TEXT2, margin: '2px 0 0' }}>
+                    {piece.play} · {piece.writer}{piece.translator && `, translated by ${piece.translator}`}<br />{piece.about}
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* Scene */}
             <div style={{
@@ -361,16 +434,16 @@ export default function AuditionGenerator() {
 
               <div style={{ display: 'flex', gap: 10 }}>
                 <button
-                  onClick={() => { setGenerated(false); setScene(''); setError(''); }}
+                  onClick={() => { setGenerated(false); setScene(''); setPiece(null); setError(''); }}
                   style={{
                     flex: 1, padding: '13px', borderRadius: 12, cursor: 'pointer',
                     border: `1px solid ${BORDER_ACT}`, background: BG_ELEVATED,
                     color: TEXT, fontSize: 13, fontWeight: 600,
                   }}
                 >
-                  New options
+                  {famous ? 'Back to the list' : 'New options'}
                 </button>
-                <button
+                {!famous && <button
                   onClick={handleGenerate}
                   disabled={loading}
                   style={{
@@ -389,7 +462,7 @@ export default function AuditionGenerator() {
                       animation: 'spin 0.8s linear infinite', display: 'inline-block',
                     }} />
                   ) : 'Regenerate'}
-                </button>
+                </button>}
               </div>
 
               <button
