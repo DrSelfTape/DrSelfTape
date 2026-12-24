@@ -17,6 +17,16 @@ test('every famous speech reaches Scene Study whole, in beats short enough to ho
   }
 });
 
+test('a beat never runs across a paragraph, and a lone direction stays with what follows it', () => {
+  assert.deepEqual(speechBeats('Not garage sale. New. I did that.\n\nAnd I am proud of you. God, so proud.\n\n(beat)\n\nYou think I owe you my silence?\n\nNo.\n\nI owe you the truth.\n\n(She goes.)'), [
+    'Not garage sale. New. I did that.',
+    'And I am proud of you. God, so proud.',
+    '(beat) You think I owe you my silence?',
+    'No. I owe you the truth. (She goes.)',
+  ]);
+  assert.deepEqual(speechBeats('(beat)'), ['(beat)']);
+});
+
 test('verse run together reads as sentences', () => {
   const script = monologueScript({ character: 'HAMLET', verse: true, text: 'Whether nobler to suffer\nThe slings of fortune,\nAnd I say no.\nTo die, before\nNature and\nI agree' });
   assert.equal(script, 'HAMLET: Whether nobler to suffer the slings of fortune, and I say no. To die, before Nature and I agree');

@@ -28,9 +28,26 @@ function splitAfter(text, ends) {
   return out;
 }
 
-/** Whole sentences where possible, clauses when a sentence runs on (verse does). */
+/** Paragraphs, with one too short to stand alone ("(beat)", "No.") kept beside its neighbour. */
+function paragraphs(text) {
+  const out = [];
+  let held = '';
+  for (const part of String(text || '').split(/\n\s*\n/)) {
+    held = `${held} ${part}`.trim();
+    if (count(held.replace(/\([^)]*\)/g, ' ')) >= 4) { out.push(held); held = ''; }
+  }
+  if (held) out.push(`${out.pop() || ''} ${held}`.trim());
+  return out;
+}
+
+/** A new paragraph is a new thought, so no beat runs across two. */
 export function speechBeats(text) {
-  const units = splitAfter(String(text || ''), /[.!?…][”’"')—]*$/).flatMap((s) => (
+  return paragraphs(text).flatMap(paragraphBeats);
+}
+
+/** Whole sentences where possible, clauses when a sentence runs on (verse does). */
+function paragraphBeats(text) {
+  const units = splitAfter(text, /[.!?…][”’"')—]*$/).flatMap((s) => (
     count(s) <= MAX_WORDS ? [s] : group(splitAfter(s, /[,;:—][”’"')]*$/), MAX_WORDS)
   ));
   const beats = group(units, MAX_WORDS);
