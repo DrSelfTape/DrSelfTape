@@ -133,6 +133,7 @@ async function extractPdfText(file) {
 const CDSim = lazy(() => import("../Dashboard/CDSim"));
 const Jericho = lazy(() => import("../Dashboard/Jericho"));
 const CraftJourney = lazy(() => import("../Dashboard/CraftJourney"));
+const Progress = lazy(() => import("../Dashboard/Progress"));
 const Leaderboard = lazy(() => import("../Dashboard/Leaderboard"));
 const TapeReview = lazy(() => import("../Dashboard/Jericho/TapeReview"));
 
@@ -543,7 +544,7 @@ function AuroraHeroRing({ stats, auditions }) {
 /* ── Aurora practice strip ── 7-day chart of actual practice minutes
    plus today / soft-goal headline and an honest server-computed streak
    chip. Logged by LiveSceneMode on session end. */
-function AuroraPracticeStrip() {
+function AuroraPracticeStrip({ onOpen }) {
   const [week, setWeek] = useState([]);  // [{ date, seconds }, ...] oldest → newest
   const [goal, setGoal] = useState(600); // 10 min default
   // Server-computed consecutive practice days (BE derives it from the same
@@ -632,6 +633,10 @@ function AuroraPracticeStrip() {
           You're past today's goal — feel free to keep going, or rest the voice.
         </p>
       )}
+      <button type="button" onClick={onOpen} style={{
+        width: '100%', minHeight: 44, marginTop: 8, background: 'none', border: 'none', cursor: 'pointer',
+        color: 'var(--aurora-text)', fontSize: 'var(--type-base)', fontWeight: 600,
+      }}>See your progress</button>
     </div>
   );
 }
@@ -991,6 +996,7 @@ const MORE_FEATURES = [
   { id: "generator", label: "Scene Generator", desc: "AI-written sides on demand", emoji: "✨", color: "#FF8280", section: "AI Studio" },
   { id: "scripts", label: "Scripts", desc: "Your personal script library", emoji: "📝", color: "#FFB49A", section: "Practice" },
   { id: "self-tapes", label: "Self-Tapes", desc: "Record and submit auditions", emoji: "📹", color: "#FFB49A", section: "Practice" },
+  { id: "progress", label: "Progress", desc: "Your practice week and lines to work on", emoji: "📈", color: "#A7ECDA", section: "Practice" },
   // Green Room / Who Wants to Read / Favorites used to be duplicated here as
   // a "Connect" section while the Connect TAB owned the same surfaces. Two
   // doors to one room is how More grew to 19 tiles. They now live only in
@@ -1031,6 +1037,7 @@ const PANEL_COMPONENTS = {
   "favorites": Favorites,
   "referral": Referral,
   "self-tapes": SelfTapesPanel,
+  "progress": Progress,
   // reader-profile mounts as a bare mobile panel (deep-linked from the Green
   // Room chat header's "View Profile"). It needs a readerId from the
   // drst-navigate detail, which PanelScreen threads in and renders via
@@ -1634,7 +1641,7 @@ export function HomeScreen({ setTab, setCurrentPanel }) {
       </>)}
 
       {/* ── Practice strip ── (renders only with real data) */}
-      <AuroraPracticeStrip />
+      <AuroraPracticeStrip onOpen={() => setCurrentPanel('progress')} />
 
       {/* ── First-session Explore grid — compact 2×2 flat teaser tiles in
            place of the full-width card stack. Deliberately flat: the hero
@@ -2910,13 +2917,15 @@ export function ScenesScreen({ setTab }) {
     try {
       const raw = sessionStorage.getItem('preloadedScript');
       if (!raw) return;
-      const { scriptContent, scriptTitle, craft_skill } = JSON.parse(raw);
+      const { scriptContent, scriptTitle, craft_skill, role, characters } = JSON.parse(raw);
       if (scriptContent) {
         launchScript({
           id: `virtual-${Date.now()}`,
           title: scriptTitle || 'Practice Scene',
           content: scriptContent,
           craft_skill,
+          role,
+          characters,
         });
       }
       // launchScript re-writes the entry; SceneStudy/index.jsx reads +
@@ -3653,7 +3662,7 @@ const DARK_PANELS = new Set(["find-a-reader", "green-room", "who-wants-to-read",
 // the card instead of edge-to-edge ingrained chrome.
 // my-studio owns its own px-4/pb-24 page padding and max-width — wrapping it
 // in the card would double the inset on every session row.
-const FULL_BLEED_PANELS = new Set(["membership", "my-studio"]);
+const FULL_BLEED_PANELS = new Set(["membership", "my-studio", "progress"]);
 
 // Wrapper to inject matchId into GreenRoomChat without React Router params.
 // onBack lets the mobile sub-panel intercept the back action instead of the
@@ -3706,7 +3715,7 @@ function ItsASceneWrapper({ matchId, onGoToGreenRoom, onKeepBrowsing }) {
 // them so the name doesn't appear twice stacked.
 const SELF_TITLED_PANELS = new Set([
   'who-wants-to-read', 'favorites', 'submissions',
-  'leaderboard', 'scripts', 'self-tapes', 'my-studio',
+  'leaderboard', 'scripts', 'self-tapes', 'my-studio', 'progress',
 ]);
 
 export function PanelScreen({ panelId, onBack, initialSubPanel, readerId }) {

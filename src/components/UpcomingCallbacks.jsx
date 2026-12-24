@@ -89,7 +89,7 @@ export default function UpcomingCallbacks() {
           </CardTitle>
           <button
             onClick={() => navigate('/dashboard/auditions')}
-            className="text-xs text-[#7A5A18] hover:text-[#A040C8] font-medium flex items-center gap-0.5 transition-colors"
+            className="text-xs text-[#7A5A18] hover:text-[var(--dst-brass-ink)] font-medium flex items-center gap-0.5 transition-colors"
           >
             View all <ChevronRight size={12} />
           </button>

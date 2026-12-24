@@ -48,6 +48,7 @@ export default function DashboardLayout() {
         // only; now that the mobile shell links it, the iPad bridge needs the
         // route too or the tap drops.
         'my-studio': '/dashboard/my-studio',
+        progress: '/dashboard/progress',
       };
       return PANELS[panel] || CAMPAIGN_ROUTES[tab] || null;
     };

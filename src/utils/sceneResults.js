@@ -1,5 +1,5 @@
 import { cueProgress, tok } from './cueMatch';
-import { spokenText } from './scriptParse';
+import { parseScript, spokenText } from './scriptParse';
 
 /**
  * How each of the actor's lines went, for the end-of-scene screen.
@@ -59,5 +59,26 @@ export function sceneClock(now = Date.now) {
     stop() { if (since !== null) { total += now() - since; since = null; } },
     reset() { total = 0; since = null; },
     seconds() { return Math.round((total + (since === null ? 0 : now() - since)) / 1000); },
+  };
+}
+
+// Keeps one saved session small; a longer script still saves its results.
+const MAX_SAVED_SCRIPT = 12000;
+
+/** What is stored with the session, and read back by the Progress page. */
+export function savedResult(lines, userRole, results) {
+  const { ran, mine, byVoice, revisit } = summarize(lines, userRole, results);
+  if (!ran) return null;
+  const characters = [...new Set(lines.map((line) => line.character).filter(Boolean))];
+  const script = lines.map((line) => `${line.character}: ${String(line.dialogue || '').replace(/\s+/g, ' ')}`).join('\n');
+  // Reopening must give back the same scene, or the line numbers are wrong.
+  const reopens = script.length <= MAX_SAVED_SCRIPT && parseScript(script, characters).length === lines.length;
+  return {
+    lines_by_voice: byVoice,
+    lines_ran: ran,
+    lines_total: mine,
+    lines_to_revisit: revisit.map((line) => line.index + 1),
+    revisit_text: revisit.map((line) => line.text.slice(0, 200)),
+    ...(reopens && { script, characters }),
   };
 }

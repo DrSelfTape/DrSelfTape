@@ -15,7 +15,7 @@ import { isNativeIOS } from '../../../utils/purchases';
 import { SpeechRecognition as NativeSpeech } from '@capgo/capacitor-speech-recognition';
 import { cueProgress, tok as cueTokens, quietMsToEnd } from '../../../utils/cueMatch';
 import { spokenText } from '../../../utils/scriptParse';
-import { lineResult, sceneClock, summarize } from '../../../utils/sceneResults';
+import { lineResult, savedResult, sceneClock, summarize } from '../../../utils/sceneResults';
 import { ttsBody as buildTtsBody } from '../../../utils/lineDelivery';
 import { DIRECTIONS_ENABLED, sceneDirections } from './sceneDirections';
 import { lineAudio } from '../../../utils/lineAudio';
@@ -1587,7 +1587,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       audioContextRef.current = null;
     }
     // Log session to Jericho (fire and forget)
-    const ran = summarize(lines, userRole, resultsRef.current);
+    const saved = savedResult(lines, userRole, resultsRef.current);
     const duration = sceneStartTimeRef.current ? Math.round((Date.now() - sceneStartTimeRef.current) / 1000) : 0;
     dispatch(logSession({
       session_type: 'live_scene',
@@ -1595,10 +1595,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       role_played: userRole,
       ai_feedback: {
         conversation_history: conversationHistoryRef.current?.slice(-20) || [],
-        ...(ran.ran > 0 && { scene_result: {
-          lines_by_voice: ran.byVoice, lines_ran: ran.ran, lines_total: ran.mine,
-          lines_to_revisit: ran.revisit.map((line) => line.index + 1),
-        } }),
+        ...(saved && { scene_result: saved }),
       },
       duration_seconds: duration,
     }));
