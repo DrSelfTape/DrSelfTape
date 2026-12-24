@@ -67,6 +67,30 @@
 .studio-primary:focus-visible, .studio-text-button:focus-visible, .studio-mobile-shell button:focus-visible, .dst-rehearsal button:focus-visible { outline: 2px solid var(--dst-brass-ui); outline-offset: 3px; }
 .studio-rehearsal-header, .studio-rehearsal-controls { display: none; }
 .dst-rehearsal-script { height: 100%; }
+/* End of scene: how it went, then the lines worth another go. */
+.studio-results { width: 100%; max-width: 460px; text-align: center; padding: 24px 0 8px; margin-inline: auto; color: var(--dst-ink); }
+.studio-results p { margin: 0; }
+.studio-results h2 { font: 400 26px/1.25 var(--dst-font-serif); margin: 6px 0 14px; }
+.studio-results-eyebrow { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dst-ink-3); }
+.studio-results-score strong { font-size: 60px; line-height: 1; font-weight: 600; }
+.studio-results-score span { font-size: 24px; color: var(--dst-ink-3); }
+.studio-results-note { font-size: 14px; line-height: 1.5; color: var(--dst-ink-3); }
+.studio-results b { color: var(--dst-ink); font-weight: 600; }
+.studio-results-bar { height: 5px; margin: 12px auto; max-width: 280px; background: var(--dst-line); border-radius: 3px; overflow: hidden; }
+.studio-results-bar > span { display: block; height: 100%; background: var(--dst-brass-ui); }
+.studio-results-facts { display: flex; justify-content: center; gap: 8px; padding: 10px 0; font-size: 13px; color: var(--dst-ink-3); }
+.studio-results-facts span { padding: 5px 12px; border: 1px solid var(--dst-line); border-radius: 99px; }
+.studio-results-revisit { margin-top: 18px; padding: 16px; text-align: left; background: var(--dst-paper-raised); border: 1px solid var(--dst-line); border-radius: var(--dst-radius-lg); }
+.studio-results-revisit h3 { font-size: 15px; font-weight: 600; margin: 0; }
+.studio-results-revisit ul { list-style: none; margin: 0; padding: 0; }
+.studio-results-revisit li { padding: 12px 0; border-bottom: 1px solid var(--dst-line); }
+.studio-results-revisit li p { font-size: 15px; line-height: 1.45; }
+.studio-results small, .studio-line-result { display: block; margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--dst-ink-3); }
+.studio-line-result[data-clear="true"] { color: var(--dst-brass-ui); }
+.studio-results-revisit > button { width: 100%; min-height: 48px; margin: 14px 0 6px; border: 1px solid var(--dst-brass-ui); border-radius: 12px; background: none; color: var(--dst-ink); font-weight: 600; cursor: pointer; }
+.dst-rehearsal[data-complete="true"] [data-line-idx] { opacity: 1; }
+/* Taller than the stage: start at the top rather than centring off-screen. */
+.dst-rehearsal[data-complete="true"] .dst-rehearsal-stage { justify-content: safe center; }
 
 @media (max-width: 1023px) {
   .dst-rehearsal { background: var(--dst-paper); }
@@ -93,6 +117,10 @@
   .dst-rehearsal-script [data-current="true"]::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px; background: var(--dst-brass-ui); border-radius: 3px; }
   .dst-rehearsal[data-started="true"] .dst-rehearsal-stage { flex: 0 0 auto; max-height: 25%; padding: 0 20px; }
   .dst-rehearsal[data-started="true"] .dst-rehearsal-stage:not(:has(.studio-rehearsal-error)) { display: none; }
+  /* Results first, then the whole script beneath, in one scroll. */
+  .dst-rehearsal[data-complete="true"] > div:has(> .dst-rehearsal-stage) { overflow-y: auto; }
+  .dst-rehearsal[data-complete="true"] > div:has(> .dst-rehearsal-stage) > .dst-rehearsal-script { height: auto; flex: none; overflow: visible; }
+  .dst-rehearsal[data-complete="true"] .dst-rehearsal-stage.dst-rehearsal-stage { display: block; order: -1; max-height: none; overflow: visible; }
   .dst-rehearsal-quote, .dst-rehearsal-mic, .dst-rehearsal-history, .dst-rehearsal-transcript, .studio-paused-overlay, .dst-rehearsal-status { display: none; }
   .studio-rehearsal-error { margin: 0 0 8px; padding: 10px; }
   .studio-rehearsal-error p { color: var(--dst-danger); }
