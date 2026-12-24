@@ -87,7 +87,7 @@ const ActorProfileCard = ({ actor, onSlate, onStar, onPass }) => {
 
           {/* What they're prepping right now */}
           {String(actor?.working_on || '').trim() && (
-            <p className="text-xs font-semibold" style={{ color: 'var(--aurora-heritage-gold-deep, #D4A85F)' }}>
+            <p className="text-xs font-semibold" style={{ color: 'var(--aurora-heritage-gold-deep, #B4DDA4)' }}>
               🎬 Working on: <span className="font-normal" style={{ color: 'var(--text-secondary)' }}>{String(actor.working_on).trim()}</span>
             </p>
           )}

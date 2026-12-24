@@ -98,8 +98,8 @@ export default function ForceUpdateGate({ children }) {
         position: 'fixed',
         inset: 0,
         zIndex: 99999,
-        background: 'linear-gradient(160deg, #FBF6EC 0%, #F4E7CB 52%, #E7D3A6 100%)',
-        color: '#2A2418',
+        background: 'linear-gradient(160deg, #182829 0%, #0b1516 100%)',
+        color: 'var(--dst-ink)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -117,7 +117,7 @@ export default function ForceUpdateGate({ children }) {
         style={{
           width: 184,
           height: 245,
-          background: '#FBF6EC',
+          background: 'var(--dst-surface)',
           borderRadius: 28,
           marginBottom: 30,
           overflow: 'hidden',
@@ -157,7 +157,7 @@ export default function ForceUpdateGate({ children }) {
           lineHeight: 1.15,
           margin: 0,
           marginBottom: 14,
-          color: '#231E12',
+          color: 'var(--dst-ink)',
         }}
       >
         Time for an update
@@ -166,7 +166,7 @@ export default function ForceUpdateGate({ children }) {
         style={{
           fontSize: 15.5,
           lineHeight: 1.55,
-          color: '#6B5E42',
+          color: 'var(--dst-ink-2)',
           margin: 0,
           marginBottom: 32,
           maxWidth: 300,
@@ -181,15 +181,15 @@ export default function ForceUpdateGate({ children }) {
         onTouchEnd={(e) => { e.preventDefault(); handleUpdate(); }}
         disabled={opening}
         style={{
-          background: 'linear-gradient(135deg, #E9C879 0%, #C9A24E 100%)',
-          color: '#2A2114',
+          background: 'var(--dst-fill-ink)',
+          color: 'var(--dst-on-fill-ink)',
           border: 'none',
           borderRadius: 999,
           padding: '16px 36px',
           fontSize: 16,
           fontWeight: 700,
           letterSpacing: '0.01em',
-          boxShadow: '0 10px 26px rgba(201,162,78,0.42)',
+          boxShadow: '0 10px 26px rgba(0,0,0,0.35)',
           touchAction: 'manipulation',
           WebkitTapHighlightColor: 'transparent',
           cursor: 'pointer',

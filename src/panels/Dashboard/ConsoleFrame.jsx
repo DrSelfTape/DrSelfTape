@@ -40,10 +40,8 @@ function ConsoleNoTokens() {
 export default function ConsoleFrame({ children }) {
   const { pathname } = useLocation();
   const showAnnouncement = ['/dashboard', '/dashboard/profile', '/notifications', '/settings'].includes(pathname.replace(/\/$/, ''));
-  // Aurora Noir Ring 2: the studio console. Noir stage + one light source;
-  // the shared feature panels render on a light "script page" island
-  // (.console-paper resets the tokens back to light) floating over it, so
-  // nothing inside the panels needs to know about the console at all.
+  // The studio console: dark green stage, one light source, and the feature
+  // panels on a slightly raised sheet over it. Same colours as the phone app.
   if (consoleSurfaceEnabled()) {
     return (
       <div className="flex h-screen">
@@ -52,18 +50,18 @@ export default function ConsoleFrame({ children }) {
         <ConsoleNoTokens />
         <HelpSlideOver />
         <main className="relative flex-1 ml-64 overflow-auto" style={{ background: 'var(--aurora-bg)' }}>
-          {/* The one light source — upper region, ~5% gold, per the spec */}
+          {/* The one light source — upper region, ~5% mint */}
           <div aria-hidden="true" className="pointer-events-none fixed inset-0 ml-64" style={{
             zIndex: 0,
-            background: 'radial-gradient(55% 40% at 72% 0%, rgba(252,224,114,0.05) 0%, transparent 60%)',
+            background: 'radial-gradient(55% 40% at 72% 0%, rgba(200,246,182,0.05) 0%, transparent 60%)',
           }} />
           <div className="relative z-[1] px-8 pt-6 pb-10" style={{ maxWidth: 1240, margin: '0 auto' }}>
             {showAnnouncement && <AnnouncementBanner />}
-            {/* The script page under the stage light */}
+            {/* The working sheet under the stage light */}
             <div className="console-paper" style={{
-              borderRadius: 22, background: 'var(--dst-paper)', padding: 32, minHeight: 'calc(100vh - 120px)',
+              borderRadius: 22, background: 'var(--dst-paper-raised)', padding: 32, minHeight: 'calc(100vh - 120px)',
               boxShadow: '0 1px 2px rgba(0,0,0,0.5), 0 24px 60px rgba(0,0,0,0.45)',
-              border: '1px solid rgba(245,237,220,0.06)',
+              border: '1px solid var(--dst-line)',
             }}>
               <Suspense fallback={<Spinner />}>{children}</Suspense>
             </div>

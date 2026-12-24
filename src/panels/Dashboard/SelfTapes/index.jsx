@@ -458,7 +458,7 @@ function SyncChip({ syncState, progress, onRetry }) {
     return (
       <span
         className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full"
-        style={{ background: 'rgba(212,168,95,0.18)', color: 'var(--aurora-heritage-gold)' }}
+        style={{ background: 'rgba(180,221,164,0.18)', color: 'var(--aurora-heritage-gold)' }}
       >
         <Loader2 className="w-3 h-3 animate-spin" />
         Uploading… {Number.isFinite(progress) ? `${progress}%` : ''}

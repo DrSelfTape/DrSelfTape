@@ -28,7 +28,7 @@ function hashStr(s) {
   return Math.abs(h);
 }
 
-const BG_COLORS = ['#D4A85F', '#A7D6FF', '#9FE6B4', '#FFC9A3', '#FFB3C1', '#D8C5F2'];
+const BG_COLORS = ['#B4DDA4', '#A7D6FF', '#9FE6B4', '#FFC9A3', '#FFB3C1', '#D8C5F2'];
 
 // The figure is authored ONCE in this coordinate space and scaled to cover
 // whatever box it is placed in. Previously the background and shoulders scaled
@@ -205,8 +205,8 @@ export default function ReaderPortrait({ reader: readerProp, showBackground = tr
         )}
         {preset.extras === 'earrings' && (
           <g>
-            <circle cx="-32" cy="14" r="2.5" fill="#D4A85F" />
-            <circle cx="32" cy="14" r="2.5" fill="#D4A85F" />
+            <circle cx="-32" cy="14" r="2.5" fill="#B4DDA4" />
+            <circle cx="32" cy="14" r="2.5" fill="#B4DDA4" />
           </g>
         )}
         {preset.extras === 'grin' && (
@@ -225,8 +225,8 @@ export default function ReaderPortrait({ reader: readerProp, showBackground = tr
         )}
         {preset.extras === 'hoops' && (
           <g>
-            <circle cx="-32" cy="14" r="4.5" stroke="#D4A85F" strokeWidth="2" fill="none" />
-            <circle cx="32" cy="14" r="4.5" stroke="#D4A85F" strokeWidth="2" fill="none" />
+            <circle cx="-32" cy="14" r="4.5" stroke="#B4DDA4" strokeWidth="2" fill="none" />
+            <circle cx="32" cy="14" r="4.5" stroke="#B4DDA4" strokeWidth="2" fill="none" />
           </g>
         )}
       </g>

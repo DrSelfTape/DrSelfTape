@@ -106,7 +106,7 @@ export default function SessionRecap({ swipes, pendingLikes = 0, onSeeLikes, onR
         type="button"
         onClick={onRefresh}
         onTouchEnd={(e) => { e.preventDefault(); onRefresh(); }}
-        className="aurora-mono mx-auto px-7 py-3 rounded-full text-white transition-transform active:scale-95"
+        className="aurora-mono mx-auto px-7 py-3 rounded-full text-[var(--dst-on-fill-ink)] transition-transform active:scale-95"
         style={{
           background: 'linear-gradient(135deg, var(--aurora-accent), var(--aurora-accent-deep))',
           fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase',

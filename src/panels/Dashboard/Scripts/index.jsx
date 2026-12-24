@@ -129,7 +129,7 @@ const inputStyle = {
 const goldGradient = {
   background: 'var(--dst-fill-ink)',
   color: 'var(--dst-on-fill-ink)',
-  boxShadow: '0 8px 20px rgba(212,168,95,0.25)',
+  boxShadow: '0 8px 20px rgba(180,221,164,0.25)',
 };
 
 // ─── Add Script Modal ────────────────────────────────────────────
@@ -209,7 +209,7 @@ function AddScriptModal({ onClose, onSubmit, loading }) {
 
   const dropzoneStyle = {
     border: dragActive ? '2px dashed var(--aurora-heritage-gold)' : '2px dashed var(--aurora-line)',
-    background: dragActive ? 'rgba(212,168,95,0.06)' : 'transparent',
+    background: dragActive ? 'rgba(180,221,164,0.06)' : 'transparent',
     borderRadius: 14,
   };
 
@@ -258,7 +258,7 @@ function AddScriptModal({ onClose, onSubmit, loading }) {
                 className="px-3 py-1.5 text-xs rounded-full font-semibold transition"
                 style={active
                   ? { background: 'var(--aurora-heritage-gold)', color: 'var(--dst-on-fill-ink)' }
-                  : { background: 'rgba(10,10,10,0.04)', color: 'var(--aurora-sub)' }
+                  : { background: 'var(--dst-line-soft)', color: 'var(--aurora-sub)' }
                 }
               >
                 {t.label}
@@ -451,7 +451,7 @@ function EmptyState({ onAdd }) {
     <div className="flex flex-col items-center justify-center py-20 text-center">
       <div
         className="w-24 h-24 mb-6 rounded-full flex items-center justify-center"
-        style={{ background: 'rgba(212,168,95,0.12)' }}
+        style={{ background: 'rgba(180,221,164,0.12)' }}
       >
         <FileText size={36} style={{ color: 'var(--aurora-heritage-gold-deep)' }} />
       </div>
@@ -575,7 +575,7 @@ export default function Scripts() {
             <div
               key={i}
               className="animate-pulse rounded-xl h-40"
-              style={{ background: 'rgba(10,10,10,0.04)' }}
+              style={{ background: 'var(--dst-line-soft)' }}
             />
           ))}
         </div>

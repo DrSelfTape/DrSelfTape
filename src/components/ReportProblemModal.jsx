@@ -13,7 +13,7 @@ import { Bug, X, CheckCircle2 } from 'lucide-react';
 import axiosInstance from '../redux/http';
 import endPoints from '../redux/constant';
 
-const GOLD = '#D4A85F';
+const GOLD = '#B4DDA4';
 
 function collectContext() {
   let platform = 'web';
@@ -92,7 +92,7 @@ export default function ReportProblemModal({ onClose }) {
             <h3 className="aurora-display" style={{ fontSize: 20, color: 'var(--aurora-text, #0A0A0A)', margin: '0 0 6px', fontFamily: "'Playfair Display', serif" }}>
               Got it, thank you
             </h3>
-            <p style={{ fontSize: 13.5, color: 'var(--aurora-sub, rgba(10,10,10,0.6))', margin: '0 0 18px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: 13.5, color: 'var(--aurora-sub, var(--dst-ink-2))', margin: '0 0 18px', lineHeight: 1.5 }}>
               This went straight to the team. If it needs a follow-up, we'll reach out.
             </p>
             <button onClick={onClose} style={{
@@ -108,7 +108,7 @@ export default function ReportProblemModal({ onClose }) {
               </span>
               <button onClick={onClose} aria-label="Close" style={{
                 width: 30, height: 30, borderRadius: 9, border: 'none', cursor: 'pointer',
-                background: 'var(--aurora-glass, rgba(10,10,10,0.04))', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                background: 'var(--aurora-glass, var(--dst-line-soft))', display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
                 <X size={16} color="var(--aurora-sub, rgba(10,10,10,0.5))" />
               </button>
@@ -117,7 +117,7 @@ export default function ReportProblemModal({ onClose }) {
             <h3 className="aurora-display" style={{ fontSize: 21, color: 'var(--aurora-text, #0A0A0A)', margin: '0 0 6px', letterSpacing: '-0.4px', fontFamily: "'Playfair Display', serif" }}>
               Something not working?
             </h3>
-            <p style={{ fontSize: 13, color: 'var(--aurora-sub, rgba(10,10,10,0.6))', margin: '0 0 14px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: 13, color: 'var(--aurora-sub, var(--dst-ink-2))', margin: '0 0 14px', lineHeight: 1.5 }}>
               Tell us what happened. The more detail the better. It goes straight to the team.
             </p>
 
@@ -129,7 +129,7 @@ export default function ReportProblemModal({ onClose }) {
               placeholder="What were you doing, and what went wrong?"
               style={{
                 width: '100%', padding: '12px 14px', borderRadius: 14, fontSize: 15,
-                border: '1px solid var(--aurora-line, rgba(10,10,10,0.12))',
+                border: '1px solid var(--aurora-line, var(--dst-line))',
                 background: 'var(--aurora-glass, #F4F4EE)', color: 'var(--aurora-text, #0A0A0A)',
                 outline: 'none', resize: 'none', lineHeight: 1.5,
               }}
@@ -149,7 +149,7 @@ export default function ReportProblemModal({ onClose }) {
             >
               {sending ? 'Sending…' : 'Send report'}
             </button>
-            <p style={{ fontSize: 10.5, color: 'var(--aurora-dim, rgba(10,10,10,0.4))', textAlign: 'center', margin: '8px 0 0' }}>
+            <p style={{ fontSize: 10.5, color: 'var(--aurora-dim, var(--dst-ink-3))', textAlign: 'center', margin: '8px 0 0' }}>
               We attach your screen + device info to help us fix it faster.
             </p>
           </>

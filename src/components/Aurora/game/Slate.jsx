@@ -29,7 +29,7 @@ export function SlateAurora({ size = 72, mood = 'steady', accent, className = ''
             <stop offset="1" stopColor="#efe0be" />
           </linearGradient>
           <linearGradient id="slateGold" x1="16" x2="96" y1="0" y2="56">
-            <stop stopColor="var(--aurora-heritage-gold-light, #F0D097)" />
+            <stop stopColor="var(--aurora-heritage-gold-light, #DDFFD0)" />
             <stop offset="1" stopColor="var(--aurora-heritage-gold)" />
           </linearGradient>
         </defs>
@@ -37,7 +37,7 @@ export function SlateAurora({ size = 72, mood = 'steady', accent, className = ''
         <rect x="12" y="24" width="88" height="76" rx="20" fill="none" stroke="rgba(122,90,24,.34)" />
         <path d="M20 36h72v16H20z" fill="url(#slateGold)" />
         <path d="M30 24h22l-16 28H14zM58 24h22L64 52H42zM86 24h14v18L94 52H72z" fill={stripeFill} />
-        <path d="M28 70c6-7 16-7 22 0M62 70c6-7 16-7 22 0" stroke="#7A5A18" strokeWidth="5" strokeLinecap="round" />
+        <path d="M28 70c6-7 16-7 22 0M62 70c6-7 16-7 22 0" stroke="#1D3D2D" strokeWidth="5" strokeLinecap="round" />
         <g className={reducedMotion ? '' : 'aurora-slate-eyes'}>
           <circle cx="40" cy="68" r="4" fill="#0A0A0A" />
           {wink ? (
@@ -48,7 +48,7 @@ export function SlateAurora({ size = 72, mood = 'steady', accent, className = ''
         </g>
         <path
           d={mood === 'proud' ? 'M44 83c8 7 18 7 26 0' : 'M46 84c7 4 15 4 22 0'}
-          stroke="#7A5A18"
+          stroke="#1D3D2D"
           strokeWidth="4"
           strokeLinecap="round"
           fill="none"
@@ -62,7 +62,7 @@ export function SlateAurora({ size = 72, mood = 'steady', accent, className = ''
           display: inline-grid;
           place-items: center;
           flex: 0 0 auto;
-          filter: drop-shadow(0 14px 24px rgba(212,168,95,.22));
+          filter: drop-shadow(0 14px 24px rgba(180,221,164,.22));
           transform-origin: 50% 90%;
         }
         .aurora-slate svg { width: 100%; height: 100%; display: block; }
@@ -74,7 +74,7 @@ export function SlateAurora({ size = 72, mood = 'steady', accent, className = ''
           bottom: -5%;
           height: 12%;
           border-radius: 999px;
-          background: rgba(10,10,10,.12);
+          background: var(--dst-line-soft);
           filter: blur(6px);
         }
         @keyframes aurora-slate-idle {

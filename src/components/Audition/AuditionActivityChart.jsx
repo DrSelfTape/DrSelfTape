@@ -19,7 +19,7 @@ const AuditionActivityChart = ({ total = 50, completed = 35 }) => {
               cy="50"
               r={radius}
               fill="none"
-              stroke="#E2E8F0"
+              stroke="var(--dst-line)"
               strokeWidth="10"
             />
           </svg>
@@ -48,7 +48,7 @@ const AuditionActivityChart = ({ total = 50, completed = 35 }) => {
             cy="50"
             r={radius}
             fill="none"
-            stroke="#E2E8F0"
+            stroke="var(--dst-line)"
             strokeWidth="10"
           />
           <circle

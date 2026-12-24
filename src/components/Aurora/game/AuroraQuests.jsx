@@ -132,7 +132,7 @@ export function AuroraQuestRow({ quest, completed = false }) {
           top: 8px;
           color: var(--aurora-heritage-gold);
           font: 800 12px/1 "JetBrains Mono", monospace;
-          text-shadow: 0 0 18px rgba(212,168,95,.5);
+          text-shadow: 0 0 18px rgba(180,221,164,.5);
           animation: aurora-quest-xp 1000ms ease-out forwards;
         }
         @keyframes aurora-quest-bounce {

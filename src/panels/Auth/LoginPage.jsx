@@ -13,8 +13,8 @@ import { useIdleReady } from "../../hooks/useIdleReady";
 const COOLDOWN_AFTER = 5;
 const COOLDOWN_SECONDS = 30;
 
-const ACCENT = "#D4A85F";
-// DEEP was #7A5A18 — too washed-out over the bright aurora background. Darkened
+const ACCENT = "#B4DDA4";
+// DEEP was #C8F6B6 — too washed-out over the bright aurora background. Darkened
 // for legibility of eyebrow text, forgot-password / signup links, and error copy.
 const DEEP = "var(--dst-brass-ink)";
 const BG = "var(--dst-paper)";
@@ -181,7 +181,7 @@ export default function LoginPage() {
               {/* Email field */}
               <div style={{
                 display: "flex", alignItems: "center", gap: 10,
-                background: 'var(--dst-glass)', border: "1px solid rgba(10,10,10,0.08)",
+                background: 'var(--dst-glass)', border: "1px solid var(--dst-line)",
                 borderRadius: 14, padding: "13px 14px", marginBottom: 10,
               }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={DIM} strokeWidth="1.7" style={{ flexShrink: 0 }}>
@@ -201,7 +201,7 @@ export default function LoginPage() {
               {/* Password field */}
               <div style={{
                 display: "flex", alignItems: "center", gap: 10,
-                background: 'var(--dst-glass)', border: "1px solid rgba(10,10,10,0.08)",
+                background: 'var(--dst-glass)', border: "1px solid var(--dst-line)",
                 borderRadius: 14, padding: "13px 14px", marginBottom: capsLockOn ? 4 : 10,
               }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={DIM} strokeWidth="1.7" style={{ flexShrink: 0 }}>
@@ -279,9 +279,9 @@ export default function LoginPage() {
                   position: "relative", overflow: "hidden",
                   background: (authLoading || cooldownLeft > 0)
                     ? `${ACCENT}80`
-                    : "linear-gradient(135deg, #C99A4E 0%, #D4A85F 45%, #F0D097 100%)",
+                    : "linear-gradient(135deg, #9CCB8C 0%, #B4DDA4 45%, #DDFFD0 100%)",
                   color: "#1A1408", fontFamily: "inherit", fontSize: 15, fontWeight: 600, letterSpacing: "-0.2px", marginTop: 4,
-                  boxShadow: "0 2px 4px rgba(122,90,24,0.25), 0 14px 30px rgba(212,168,95,0.4), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 0 0 1px rgba(212,168,95,0.3)",
+                  boxShadow: "0 2px 4px rgba(122,90,24,0.25), 0 14px 30px rgba(180,221,164,0.4), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 0 0 1px rgba(180,221,164,0.3)",
                   display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
                 }}
               >
@@ -305,7 +305,7 @@ export default function LoginPage() {
                 style={{
                   display: "flex", alignItems: "center", justifyContent: "center",
                   width: "100%", padding: 15, borderRadius: 100, marginTop: 10,
-                  background: "rgba(26,20,8,0.92)", color: "#F0D097",
+                  background: "var(--dst-surface-sunken)", color: "#DDFFD0",
                   fontFamily: "inherit", fontSize: 15, fontWeight: 600, letterSpacing: "-0.2px",
                   textDecoration: "none", cursor: "pointer",
                   boxShadow: "0 10px 26px rgba(20,16,8,0.28), inset 0 1px 0 rgba(255,255,255,0.08)",
@@ -319,12 +319,12 @@ export default function LoginPage() {
               {Capacitor.getPlatform() !== 'android' && (
                 <>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '16px 0' }}>
-                    <div style={{ flex: 1, height: 1, background: 'rgba(10,10,10,0.08)' }} />
+                    <div style={{ flex: 1, height: 1, background: 'var(--dst-line-soft)' }} />
                     <span style={{
                       fontFamily: "'JetBrains Mono', monospace", fontSize: 10,
                       color: DIM, letterSpacing: '0.15em',
                     }}>OR</span>
-                    <div style={{ flex: 1, height: 1, background: 'rgba(10,10,10,0.08)' }} />
+                    <div style={{ flex: 1, height: 1, background: 'var(--dst-line-soft)' }} />
                   </div>
 
                   <AppleSignInButton onError={(msg) => setError(msg)} />
@@ -382,25 +382,25 @@ export default function LoginPage() {
   // web fall through to the original layout below.
   if (desktopWeb) {
     return (
-      <div style={{ minHeight: "100dvh", display: "flex", background: "#0B0A08", color: "#F5EDDC", fontFamily: "'Space Grotesk', system-ui, sans-serif" }}>
+      <div style={{ minHeight: "100dvh", display: "flex", background: "#0B1516", color: "var(--dst-ink)", fontFamily: "var(--dst-font-sans)" }}>
         {/* Form rail */}
-        <div style={{ width: 470, flexShrink: 0, position: "relative", zIndex: 10, display: "flex", flexDirection: "column", padding: "44px 48px 30px", background: "#141210", borderRight: "1px solid rgba(245,237,220,0.08)", overflowY: "auto" }}>
+        <div style={{ width: 470, flexShrink: 0, position: "relative", zIndex: 10, display: "flex", flexDirection: "column", padding: "44px 48px 30px", background: "#102021", borderRight: "1px solid var(--dst-line)", overflowY: "auto" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 44, height: 44, borderRadius: 12, background: "#1B1815", border: "1px solid rgba(245,237,220,0.10)", boxShadow: "inset 0 1px 0 rgba(245,237,220,0.06), 0 6px 18px rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+            <div style={{ width: 44, height: 44, borderRadius: 12, background: "#213432", border: "1px solid var(--dst-line)", boxShadow: "inset 0 1px 0 rgba(245,237,220,0.06), 0 6px 18px rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
               <img src={`${import.meta.env.BASE_URL}logo-black.png`} alt="Dr Self Tape" style={{ width: 30, height: "auto", filter: "invert(0.92)" }} />
             </div>
-            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.22em", color: "rgba(245,237,220,0.55)" }}>DR · SELF · TAPE</span>
+            <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, letterSpacing: "0.22em", color: "var(--dst-ink-2)" }}>DR · SELF · TAPE</span>
           </div>
           <div style={{ marginTop: "auto", paddingTop: 28 }}>
-            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: ACCENT }}>FOR ACTORS WHO BOOK</div>
-            <h1 style={{ fontFamily: "'Instrument Serif', serif", fontSize: 44, lineHeight: 1.0, letterSpacing: "-0.8px", color: "#F5EDDC", margin: "14px 0 0", fontWeight: 500 }}>
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: "0.2em", textTransform: "uppercase", color: DEEP }}>FOR ACTORS WHO BOOK</div>
+            <h1 style={{ fontFamily: "var(--dst-font-sans)", fontSize: 44, lineHeight: 1.0, letterSpacing: "-0.8px", color: "var(--dst-ink)", margin: "14px 0 0", fontWeight: 500 }}>
               Sign in to<br /><em>the studio.</em>
             </h1>
-            <p style={{ fontSize: 14, color: "#A69C89", lineHeight: 1.55, marginTop: 14, maxWidth: 330 }}>
+            <p style={{ fontSize: 14, color: "var(--dst-ink-2)", lineHeight: 1.55, marginTop: 14, maxWidth: 330 }}>
               Run sides with an AI reader, tape in the app, and get casting-grade notes on every take.
             </p>
             {authCard}
-            <div style={{ marginTop: 18, display: "flex", gap: 10, flexWrap: "wrap", fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: "0.1em", color: "rgba(245,237,220,0.40)" }}>
+            <div style={{ marginTop: 18, display: "flex", gap: 10, flexWrap: "wrap", fontFamily: "'JetBrains Mono', monospace", fontSize: 9, letterSpacing: "0.1em", color: "var(--dst-ink-3)" }}>
               <span>BUILT BY WORKING ACTORS</span>
               <span>·</span>
               <span>AI NOTES ON EVERY TAKE</span>
@@ -411,21 +411,21 @@ export default function LoginPage() {
           </div>
         </div>
         {/* The plate */}
-        <div aria-hidden="true" style={{ flex: 1, position: "relative", overflow: "hidden", background: "#0B0A08" }}>
+        <div aria-hidden="true" style={{ flex: 1, position: "relative", overflow: "hidden", background: "#0B1516" }}>
           {!reducedMotion && idleReady && (
             <video
               src={BG_VIDEO} autoPlay loop muted playsInline preload="metadata"
-              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "sepia(0.28) saturate(1.05) brightness(0.66) contrast(1.06)" }}
+              style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", filter: "saturate(0.85) brightness(0.66) contrast(1.06)" }}
             />
           )}
           {/* Blend into the rail + floor vignette */}
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #0B0A08 0%, rgba(11,10,8,0.35) 16%, transparent 44%), linear-gradient(180deg, rgba(11,10,8,0.15) 0%, transparent 30%, rgba(11,10,8,0.55) 100%)" }} />
+          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, #0B1516 0%, rgba(11,21,22,0.35) 16%, transparent 44%), linear-gradient(180deg, rgba(11,21,22,0.15) 0%, transparent 30%, rgba(11,21,22,0.55) 100%)" }} />
           {/* The one light source */}
-          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(60% 50% at 78% 0%, rgba(252,224,114,0.05) 0%, transparent 60%)" }} />
+          <div style={{ position: "absolute", inset: 0, background: "radial-gradient(60% 50% at 78% 0%, rgba(200,246,182,0.07) 0%, transparent 60%)" }} />
           {/* Grain */}
           <div style={{ position: "absolute", inset: 0, opacity: 0.35, mixBlendMode: "soft-light", backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")` }} />
           {/* Slate credit */}
-          <div style={{ position: "absolute", right: 22, bottom: 18, fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: "0.14em", color: "rgba(245,237,220,0.45)" }}>
+          <div style={{ position: "absolute", right: 22, bottom: 18, fontFamily: "'JetBrains Mono', monospace", fontSize: 10, letterSpacing: "0.14em", color: "var(--dst-ink-3)" }}>
             INT. AUDITION ROOM · DAY · TAKE 3
           </div>
         </div>
@@ -471,7 +471,7 @@ export default function LoginPage() {
         position: "absolute", inset: 0, pointerEvents: "none",
         background: `
           linear-gradient(180deg, rgba(250,250,247,0.55) 0%, rgba(250,250,247,0.30) 32%, rgba(250,250,247,0.62) 70%, rgba(250,250,247,0.96) 100%),
-          radial-gradient(70% 45% at 80% 12%, rgba(212,168,95,0.30) 0%, transparent 55%),
+          radial-gradient(70% 45% at 80% 12%, rgba(180,221,164,0.30) 0%, transparent 55%),
           radial-gradient(60% 40% at 0% 38%, rgba(167,214,255,0.30) 0%, transparent 55%),
           radial-gradient(60% 45% at 60% 90%, rgba(159,230,180,0.28) 0%, transparent 55%)
         `,

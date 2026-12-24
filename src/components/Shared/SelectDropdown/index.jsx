@@ -75,7 +75,7 @@ export const SelectDropdown = ({
               position: 'absolute',
               top: required ? '-8px' : '-6px',
               left: '12px',
-              backgroundColor: 'white',
+              backgroundColor: 'var(--dst-surface)',
               padding: '0 4px',
               zIndex: 1,
               transform: 'none',
@@ -208,7 +208,7 @@ export const SelectDropdown = ({
                 fontStyle: 'normal',
                 '&.Mui-selected': {
                   color: 'var(--color-secondary-dark)',
-                  backgroundColor: 'var(--color-white)',
+                  backgroundColor: 'var(--dst-surface)',
                   fontStyle: 'normal',
                 },
                 '&:hover': {

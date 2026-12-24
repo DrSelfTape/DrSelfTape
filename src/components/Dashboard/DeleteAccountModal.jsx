@@ -70,7 +70,7 @@ const DeleteAccountModal = ({ open, onClose }) => {
       <div
         style={{
           background: 'var(--aurora-surface-solid, #FFFFFF)',
-          border: '1px solid var(--aurora-line, rgba(10,10,10,0.08))',
+          border: '1px solid var(--aurora-line, var(--dst-line))',
           borderRadius: 20,
           padding: 28,
           maxWidth: 440,
@@ -114,7 +114,7 @@ const DeleteAccountModal = ({ open, onClose }) => {
           autoComplete="off"
           style={{
             width: '100%', height: 44, padding: '0 14px',
-            border: '1px solid var(--aurora-line, rgba(10,10,10,0.12))',
+            border: '1px solid var(--aurora-line, var(--dst-line))',
             borderRadius: 10, fontSize: 14, color: 'var(--aurora-text)',
             background: 'var(--dst-surface)', outline: 'none', marginBottom: 12,
           }}
@@ -131,7 +131,7 @@ const DeleteAccountModal = ({ open, onClose }) => {
           autoComplete="current-password"
           style={{
             width: '100%', height: 44, padding: '0 14px',
-            border: '1px solid var(--aurora-line, rgba(10,10,10,0.12))',
+            border: '1px solid var(--aurora-line, var(--dst-line))',
             borderRadius: 10, fontSize: 14, color: 'var(--aurora-text)',
             background: 'var(--dst-surface)', outline: 'none', marginBottom: 16,
           }}
@@ -139,7 +139,7 @@ const DeleteAccountModal = ({ open, onClose }) => {
 
         {error && (
           <div style={{
-            fontSize: 12, color: '#B0001B', marginBottom: 12,
+            fontSize: 12, color: 'var(--dst-danger)', marginBottom: 12,
             background: 'rgba(255,40,40,0.07)', padding: '8px 12px', borderRadius: 8,
           }}>
             {error}
@@ -152,7 +152,7 @@ const DeleteAccountModal = ({ open, onClose }) => {
             disabled={loading}
             style={{
               flex: 1, height: 44, borderRadius: 22,
-              border: '1px solid var(--aurora-line, rgba(10,10,10,0.12))',
+              border: '1px solid var(--aurora-line, var(--dst-line))',
               background: 'var(--dst-surface)',
               color: 'var(--aurora-text)',
               fontWeight: 600, fontSize: 14,
@@ -166,7 +166,7 @@ const DeleteAccountModal = ({ open, onClose }) => {
             disabled={!canSubmit}
             style={{
               flex: 1, height: 44, borderRadius: 22, border: 'none',
-              background: canSubmit ? '#B0001B' : 'rgba(176,0,27,0.35)',
+              background: canSubmit ? 'var(--dst-danger)' : 'rgba(176,0,27,0.35)',
               color: '#FFFFFF',
               fontWeight: 600, fontSize: 14,
               cursor: canSubmit ? 'pointer' : 'not-allowed',

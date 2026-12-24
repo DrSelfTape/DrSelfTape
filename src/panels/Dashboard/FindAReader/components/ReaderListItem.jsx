@@ -53,7 +53,7 @@ const ReaderListItem = ({ match, onClick }) => {
           style={{
             // subtle persistent gold ring tells users the avatar is its
             // own tap target distinct from the chat-opening row click
-            boxShadow: 'inset 0 0 0 2px rgba(212,168,95,0.40)',
+            boxShadow: 'inset 0 0 0 2px rgba(180,221,164,0.40)',
             padding: 2,
             borderRadius: '9999px',
           }}
@@ -107,7 +107,7 @@ const ReaderListItem = ({ match, onClick }) => {
               <span
                 className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold tracking-wider uppercase"
                 style={{
-                  background: 'rgba(212,168,95,0.15)',
+                  background: 'rgba(180,221,164,0.15)',
                   color: 'var(--dst-brass-ink)',
                   letterSpacing: '0.05em',
                 }}
@@ -138,7 +138,7 @@ const ReaderListItem = ({ match, onClick }) => {
               <span aria-hidden style={{ color: 'var(--aurora-line)' }}>·</span>
             )}
             {other?.rating > 0 && (
-              <span style={{ color: '#C09850' }}>
+              <span style={{ color: '#9CCB8C' }}>
                 ★ {other.rating.toFixed(1)}
               </span>
             )}

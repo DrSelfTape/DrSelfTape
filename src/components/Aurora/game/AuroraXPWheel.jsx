@@ -93,7 +93,7 @@ export function AuroraXPWheel({ size = 164, stroke = 14, className = '', style =
           fill: none;
           stroke: var(--aurora-heritage-gold);
           stroke-linecap: round;
-          filter: drop-shadow(0 0 10px rgba(212,168,95,.55));
+          filter: drop-shadow(0 0 10px rgba(180,221,164,.55));
         }
         .aurora-xp-wheel__center {
           position: relative;

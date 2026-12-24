@@ -28,14 +28,14 @@ export default function CameraPresell({ onReady, onDismiss }) {
         <div style={{
           width: 118, height: 176, margin: '0 auto', borderRadius: 16,
           background: 'linear-gradient(160deg, #2A2118, #1A1408)',
-          border: '1px solid rgba(212,168,95,0.45)', position: 'relative', overflow: 'hidden',
+          border: '1px solid rgba(180,221,164,0.45)', position: 'relative', overflow: 'hidden',
         }}>
           <div style={{
             position: 'absolute', left: '50%', top: 34, transform: 'translateX(-50%)',
             width: 52, height: 66, borderRadius: '50%',
-            border: '2px dashed rgba(212,168,95,0.8)',
+            border: '2px dashed rgba(180,221,164,0.8)',
           }} />
-          <div style={{ position: 'absolute', left: 10, right: 10, top: 118, height: 1, background: 'rgba(212,168,95,0.35)' }} />
+          <div style={{ position: 'absolute', left: 10, right: 10, top: 118, height: 1, background: 'rgba(180,221,164,0.35)' }} />
           <span style={{ position: 'absolute', left: 0, right: 0, bottom: 8, fontSize: 9, color: 'rgba(244,244,238,0.55)', letterSpacing: '0.08em' }}>
             EYES HERE · CHIN ON THE LINE
           </span>
@@ -50,15 +50,15 @@ export default function CameraPresell({ onReady, onDismiss }) {
             <div key={k} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0' }}>
               <span style={{ fontSize: 15 }}>{e}</span>
               <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary, #0A0A0A)' }}>{k}</span>
-              <span style={{ fontSize: 12.5, color: 'var(--text-secondary, rgba(10,10,10,0.5))' }}>— {v}</span>
-              <span style={{ marginLeft: 'auto', color: '#D4A85F', fontWeight: 700 }}>✓</span>
+              <span style={{ fontSize: 12.5, color: 'var(--text-secondary, var(--dst-ink-2))' }}>— {v}</span>
+              <span style={{ marginLeft: 'auto', color: '#B4DDA4', fontWeight: 700 }}>✓</span>
             </div>
           ))}
         </div>
-        <p style={{ fontSize: 13.5, color: 'var(--text-secondary, rgba(10,10,10,0.55))', margin: '10px 0 0', lineHeight: 1.5 }}>
+        <p style={{ fontSize: 13.5, color: 'var(--text-secondary, var(--dst-ink-2))', margin: '10px 0 0', lineHeight: 1.5 }}>
           Next screen, tap <strong>Allow</strong> twice and you're rolling.
         </p>
-        <p style={{ fontSize: 11.5, color: 'var(--text-secondary, rgba(10,10,10,0.42))', margin: '8px 0 0', lineHeight: 1.45 }}>
+        <p style={{ fontSize: 11.5, color: 'var(--text-secondary, var(--dst-ink-3))', margin: '8px 0 0', lineHeight: 1.45 }}>
           Your tapes are yours. AI only sees a tape when you submit it for review.
         </p>
         <button
@@ -67,9 +67,9 @@ export default function CameraPresell({ onReady, onDismiss }) {
           onTouchEnd={(e) => { e.preventDefault(); onReady(); }}
           style={{
             width: '100%', marginTop: 18, padding: '14px', borderRadius: 14,
-            border: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 700, color: '#fff',
-            background: 'linear-gradient(135deg, #D4A85F, #7A5A18)',
-            boxShadow: '0 6px 18px rgba(212,168,95,0.35)',
+            border: 'none', cursor: 'pointer', fontSize: 14, fontWeight: 700, color: 'var(--dst-on-fill-ink)',
+            background: 'linear-gradient(135deg, #B4DDA4, #C8F6B6)',
+            boxShadow: '0 6px 18px rgba(180,221,164,0.35)',
             touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent',
           }}
         >
@@ -81,7 +81,7 @@ export default function CameraPresell({ onReady, onDismiss }) {
           style={{
             display: 'block', margin: '12px auto 0', padding: 6, background: 'none',
             border: 'none', cursor: 'pointer', fontSize: 12.5,
-            color: 'var(--text-secondary, rgba(10,10,10,0.45))',
+            color: 'var(--text-secondary, var(--dst-ink-3))',
           }}
         >
           Not now

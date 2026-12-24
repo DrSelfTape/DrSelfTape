@@ -342,11 +342,16 @@ btest('flag-off markup, draft, writes, and event payloads match the pre-ticket m
   // decision is simply written two ways. Map the baseline's literals onto the
   // tokens — applied to both sides, so a chip that genuinely changed colour
   // still fails. Nothing else in the flow uses this pairing.
+  //
+  // Fourth: the progress track and locked button were near-black washes, which
+  // vanish on the dark green theme. They now use the hairline tokens.
   const normalise = (cap) => ({
     ...cap,
     snapshots: cap.snapshots.map((html) =>
       html.replace(/opacity: 0\.65;?\s*/g, '').replace(/;\s+"/g, ';"')
         .replace(/ · OPTIONAL/g, '')
+        .replace(/background: rgba\(10, 10, 10, 0\.07\)/g, 'background: var(--dst-line-soft)')
+        .replace(/background: rgba\(10, 10, 10, 0\.06\)/g, 'background: var(--dst-line)')
         .replace(/background: rgba\(255, 255, 255, 0\.6\)/g, 'background: var(--dst-surface)')
         .replace(/background: var\(--aurora-text\)/g, 'background: var(--dst-fill-ink)')
         .replace(/color: var\(--aurora-text\)/g, 'color: var(--dst-ink)')

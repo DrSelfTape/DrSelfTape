@@ -46,22 +46,24 @@ export const CustomButton = ({
   // Colours travel as custom properties because :hover and :disabled cannot be
   // expressed inline, and callers pass both through sx.
   const vars = {};
+  // Mint and coral fills need dark ink; a caller with its own fill keeps white.
+  const filledInk = sxStyle.color || (sxStyle.backgroundColor ? '#fff' : 'var(--dst-on-fill-ink)');
   if (isOutlined) {
     vars['--dst-btn-bg'] = sxStyle.backgroundColor || 'transparent';
     vars['--dst-btn-fg'] = sxStyle.color || baseColor;
     vars['--dst-btn-border'] = sxStyle.borderColor || baseColor;
     vars['--dst-btn-bg-hover'] = isDelete
       ? 'var(--dst-danger-tint, rgba(198,40,40,0.10))'
-      : 'rgba(0, 0, 0, 0.04)';
+      : 'var(--dst-line-soft)';
     vars['--dst-btn-fg-hover'] = sxStyle.color || baseColor;
     vars['--dst-btn-border-hover'] = sxStyle.borderColor || baseColor;
   } else {
     // A caller that set its own background/colour via sx owns both states,
     // exactly as it did when sx was spread last into MUI's styles.
     vars['--dst-btn-bg'] = sxStyle.backgroundColor || baseColor;
-    vars['--dst-btn-fg'] = sxStyle.color || '#fff';
+    vars['--dst-btn-fg'] = filledInk;
     vars['--dst-btn-bg-hover'] = sxStyle.backgroundColor || hoverColor;
-    vars['--dst-btn-fg-hover'] = sxStyle.color || '#fff';
+    vars['--dst-btn-fg-hover'] = filledInk;
     if (sxStyle.borderColor) {
       vars['--dst-btn-border'] = sxStyle.borderColor;
       vars['--dst-btn-border-hover'] = sxStyle.borderColor;

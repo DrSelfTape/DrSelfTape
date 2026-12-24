@@ -188,8 +188,8 @@ const SwipeCard = ({ actor, onSwipeLeft, onSwipeRight, onStar, isTop }) => {
     background: '#0a0a0f',
     touchAction: 'none',
     boxShadow: flyDir === 'right'
-      ? '0 18px 64px rgba(212,168,95,0.7), 0 0 0 2px rgba(252,224,114,0.55)'
-      : '0 16px 50px rgba(10,10,10,0.18)',
+      ? '0 18px 64px rgba(180,221,164,0.7), 0 0 0 2px rgba(252,224,114,0.55)'
+      : '0 16px 50px var(--dst-line)',
   } : {
     // Desktop card style
     position: 'relative',
@@ -232,7 +232,7 @@ const SwipeCard = ({ actor, onSwipeLeft, onSwipeRight, onStar, isTop }) => {
               alt={cleanName}
               style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top' }}
               draggable={false}
-              onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling && (e.target.parentElement.innerHTML = `<div style="width:100%;height:100%;background:linear-gradient(160deg,#1A1308 0%,#2E2415 45%,#0F0E0A 100%);display:flex;align-items:center;justify-content:center"><span style="font-size:${isMobile ? 120 : 80}px;font-weight:800;color:rgba(212,168,95,0.35);user-select:none">${initials}</span></div>`); }}
+              onError={(e) => { e.target.style.display = 'none'; e.target.nextSibling && (e.target.parentElement.innerHTML = `<div style="width:100%;height:100%;background:linear-gradient(160deg,#1A1308 0%,#2E2415 45%,#0F0E0A 100%);display:flex;align-items:center;justify-content:center"><span style="font-size:${isMobile ? 120 : 80}px;font-weight:800;color:rgba(180,221,164,0.35);user-select:none">${initials}</span></div>`); }}
             />
             {/* Brand gradient overlay */}
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(255, 130, 128,0.12) 0%, transparent 50%, rgba(167,236,218,0.08) 100%)', pointerEvents: 'none' }} />
@@ -260,7 +260,7 @@ const SwipeCard = ({ actor, onSwipeLeft, onSwipeRight, onStar, isTop }) => {
       <div className="aurora-mono" style={{
         position: 'absolute', top: isMobile ? 60 : 16, right: 16,
         padding: '6px 14px', borderRadius: 100, zIndex: 5,
-        background: actor?.is_paid_reader ? 'rgba(212,168,95,0.95)' : 'rgba(159,230,180,0.95)',
+        background: actor?.is_paid_reader ? 'rgba(180,221,164,0.95)' : 'rgba(159,230,180,0.95)',
         color: '#0E0D0A',
         fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase',
         boxShadow: '0 4px 12px rgba(0,0,0,0.25)',
@@ -315,7 +315,7 @@ const SwipeCard = ({ actor, onSwipeLeft, onSwipeRight, onStar, isTop }) => {
               margin: 0, lineHeight: 1.1,
               cursor: actor?.id ? 'pointer' : 'default',
               textDecoration: actor?.id ? 'underline' : 'none',
-              textDecorationColor: 'rgba(212,168,95,0.5)',
+              textDecorationColor: 'rgba(180,221,164,0.5)',
               textUnderlineOffset: 4,
               textDecorationThickness: 1,
             }}

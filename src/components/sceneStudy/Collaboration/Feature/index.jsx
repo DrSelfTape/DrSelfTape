@@ -59,7 +59,7 @@ const Feature = () => {
           ))}
         </div>
         <CustomButton 
-          className='!w-full sm:!w-auto !min-w-[200px] !h-10 !bg-primary !text-white hover:!bg-primary-dark !font-medium !rounded-lg !shadow-sm hover:!shadow-md !transition-all !duration-200 !px-5 !py-2 !self-start group !text-sm'
+          className='!w-full sm:!w-auto !min-w-[200px] !h-10 !bg-primary !text-[var(--dst-on-fill-ink)] hover:!bg-primary-dark !font-medium !rounded-lg !shadow-sm hover:!shadow-md !transition-all !duration-200 !px-5 !py-2 !self-start group !text-sm'
           onClick={() => navigate('/scene-study/live-rehearsal')}
         >
           <div className='flex items-center justify-center gap-2'>

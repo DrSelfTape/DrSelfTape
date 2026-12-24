@@ -58,7 +58,7 @@ const ItsAScene = (props = {}) => {
     <div
       className="aurora-orbs min-h-screen flex flex-col items-center justify-center px-6 py-12"
       style={{
-        background: 'linear-gradient(160deg, #F0D097 0%, #D4A85F 50%, #7A5A18 100%)',
+        background: 'linear-gradient(160deg, #DDFFD0 0%, #B4DDA4 50%, #C8F6B6 100%)',
       }}
     >
       {/* Headshots — with sparkle burst on mount */}
@@ -79,7 +79,7 @@ const ItsAScene = (props = {}) => {
           aria-label={`View ${theirName}'s profile`}
           className="w-32 h-32 rounded-full border-4 border-white shadow-2xl flex items-center justify-center -ml-6"
           style={{
-            background: 'linear-gradient(135deg, #7A5A18, #4A3A10)',
+            background: 'linear-gradient(135deg, #C8F6B6, #4A3A10)',
             cursor: 'pointer',
             padding: 0,
           }}
@@ -137,7 +137,7 @@ const ItsAScene = (props = {}) => {
           ))}
         </div>
         <div className="w-full flex items-center gap-2 rounded-full pl-5 pr-1.5 py-1.5"
-          style={{ background: 'white', boxShadow: '0 14px 30px rgba(10,10,10,0.18)' }}>
+          style={{ background: 'var(--dst-surface)', boxShadow: '0 14px 30px rgba(10,10,10,0.18)' }}>
           <input
             type="text"
             value={draft}
@@ -146,7 +146,7 @@ const ItsAScene = (props = {}) => {
             placeholder={`Say hi to ${theirFirst}…`}
             disabled={sending}
             className="flex-1 bg-transparent outline-none text-sm"
-            style={{ color: '#3A2E10', minHeight: 40 }}
+            style={{ color: 'var(--dst-ink)', minHeight: 40 }}
           />
           <button
             type="button"
@@ -157,7 +157,7 @@ const ItsAScene = (props = {}) => {
             className="rounded-full flex items-center justify-center transition active:scale-95"
             style={{
               width: 40, height: 40,
-              background: draft.trim() ? '#7A5A18' : 'rgba(122,90,24,0.35)',
+              background: draft.trim() ? '#C8F6B6' : 'rgba(122,90,24,0.35)',
               cursor: sending || !draft.trim() ? 'default' : 'pointer',
               touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent',
             }}

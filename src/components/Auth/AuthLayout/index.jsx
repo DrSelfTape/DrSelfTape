@@ -74,13 +74,13 @@ export const AuthLayout = ({ children }) => {
             {/* Glowing pill badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6"
               style={{
-                background: 'rgba(212,168,95,0.20)',
-                border: '1px solid rgba(212,168,95,0.45)',
+                background: 'rgba(180,221,164,0.20)',
+                border: '1px solid rgba(180,221,164,0.45)',
                 backdropFilter: 'blur(12px)',
               }}
             >
-              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#D4A85F' }} />
-              <span className="aurora-mono text-xs" style={{ color: '#F0D097', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#B4DDA4' }} />
+              <span className="aurora-mono text-xs" style={{ color: '#DDFFD0', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                 Professional Studio
               </span>
             </div>
@@ -89,7 +89,7 @@ export const AuthLayout = ({ children }) => {
               {headline}
             </h2>
 
-            <p className="text-lg mt-4 font-medium max-w-sm leading-relaxed" style={{ color: '#F0D097' }}>
+            <p className="text-lg mt-4 font-medium max-w-sm leading-relaxed" style={{ color: '#DDFFD0' }}>
               The self-tape studio built for actors who are serious about booking.
             </p>
 

@@ -82,7 +82,7 @@ function SectionCard({ label, data, isPlayingKey, onPlayToggle, playingSection }
             if (!value) return null;
             const fieldLabel = key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
             return (
-              <div key={key} style={{ borderLeft: '2px solid rgba(212,168,95,0.30)', paddingLeft: 14 }}>
+              <div key={key} style={{ borderLeft: '2px solid rgba(180,221,164,0.30)', paddingLeft: 14 }}>
                 <p className="aurora-eyebrow mb-2.5" style={{ color: 'var(--aurora-heritage-gold-deep)' }}>
                   {fieldLabel}
                 </p>
@@ -283,7 +283,7 @@ export default function CDReport({ report, onRunAgain, selectedVoice }) {
             style={{
               background: 'var(--dst-fill-ink)',
               color: 'var(--dst-on-fill-ink)',
-              boxShadow: '0 4px 15px rgba(212,168,95,0.35)',
+              boxShadow: '0 4px 15px rgba(180,221,164,0.35)',
               touchAction: 'manipulation',
               WebkitTapHighlightColor: 'transparent',
             }}

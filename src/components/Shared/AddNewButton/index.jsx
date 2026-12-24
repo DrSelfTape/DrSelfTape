@@ -16,8 +16,8 @@ export const AddNewButton = ({ onClick, text, isSearchOpen }) => {
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring 
         focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 
         [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 
-        py-2 h-10 px-3 sm:h-9 sm:px-4 gap-2 bg-[#3b82f6] text-white
-        hover:bg-[#3b82f6]/80 !min-w-fit !w-fit cursor-pointer select-none
+        py-2 h-10 px-3 sm:h-9 sm:px-4 gap-2 bg-[var(--dst-fill-ink)] text-[var(--dst-on-fill-ink)]
+        hover:bg-[var(--dst-fill-ink-press)] !min-w-fit !w-fit cursor-pointer select-none
       `}
     >
       <AddIcon height={16} width={16} />

@@ -84,7 +84,7 @@ function SessionCard({ booking, upcoming }) {
         {upcoming && (
           <span
             className="flex-shrink-0 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full"
-            style={{ color: 'var(--dst-ink)', background: 'rgba(212,168,95,0.22)' }}
+            style={{ color: 'var(--dst-ink)', background: 'rgba(180,221,164,0.22)' }}
           >
             Upcoming
           </span>

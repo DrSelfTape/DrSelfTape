@@ -216,7 +216,7 @@ export default function ScriptUpload({ onSubmit }) {
             className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors cursor-pointer mb-4 ${
               dragActive
                 ? 'border-[#D4A85F] bg-[#D4A85F]/10'
-                : 'border-[rgba(10,10,10,0.14)] hover:border-[#D4A85F] bg-white'
+                : 'border-[var(--dst-line)] hover:border-[#D4A85F] bg-white'
             }`}
             onDrop={handleDrop}
             onDragOver={handleDragOver}

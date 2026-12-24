@@ -121,7 +121,7 @@ export default function JoinPage() {
         <div className="space-y-2.5 pt-2">
           <button
             onClick={() => { window.location.href = '/login?redirect=/join/' + id; }}
-            className="w-full bg-[#D4A85F] hover:bg-[#e06e6c] text-white font-semibold py-3 rounded-xl transition-colors text-sm"
+            className="w-full bg-[#D4A85F] hover:bg-[#C09850] text-white font-semibold py-3 rounded-xl transition-colors text-sm"
           >
             Join with Account
           </button>

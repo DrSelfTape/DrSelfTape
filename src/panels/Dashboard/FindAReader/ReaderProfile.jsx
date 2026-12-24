@@ -40,8 +40,8 @@ function useReader(readerId) {
 
 const goldGradient = {
   background: 'linear-gradient(135deg, var(--aurora-heritage-gold-light) 0%, var(--aurora-heritage-gold) 55%, var(--aurora-heritage-gold-deep) 100%)',
-  color: '#FFF',
-  boxShadow: '0 8px 22px rgba(212,168,95,0.30)',
+  color: 'var(--dst-on-fill-ink)',
+  boxShadow: '0 8px 22px rgba(180,221,164,0.30)',
 };
 
 const ReaderProfile = (props) => {
@@ -189,7 +189,7 @@ const ReaderProfile = (props) => {
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center">
-              <span style={{ fontSize: 80, fontWeight: 800, color: 'rgba(212,168,95,0.35)' }}>{initials}</span>
+              <span style={{ fontSize: 80, fontWeight: 800, color: 'rgba(180,221,164,0.35)' }}>{initials}</span>
             </div>
           )}
           {/* gold-tint scrim */}
@@ -277,7 +277,7 @@ const ReaderProfile = (props) => {
             disabled={isFavorited}
             className="flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all"
             style={isFavorited
-              ? { background: 'rgba(212,168,95,0.12)', border: '1px solid rgba(212,168,95,0.45)', color: 'var(--aurora-heritage-gold-deep)' }
+              ? { background: 'rgba(180,221,164,0.12)', border: '1px solid rgba(180,221,164,0.45)', color: 'var(--aurora-heritage-gold-deep)' }
               : { background: 'var(--aurora-surface-solid)', border: '1px solid var(--aurora-line)', color: 'var(--aurora-text)' }
             }
           >

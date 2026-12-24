@@ -153,7 +153,7 @@ export default function MeetingRoom() {
         // call room reads as OUR studio, not Daily's default navy.
         theme: {
           colors: {
-            accent: '#D4A85F',
+            accent: '#B4DDA4',
             accentText: '#0A0A0A',
             background: 'var(--dst-paper)',
             backgroundAccent: '#161A24',
@@ -337,7 +337,7 @@ export default function MeetingRoom() {
               marginTop: 20,
               padding: '12px 24px',
               borderRadius: 100,
-              background: '#D4A85F',
+              background: '#B4DDA4',
               color: '#0E0D0A',
               fontWeight: 700,
               border: 'none',
@@ -383,8 +383,8 @@ export default function MeetingRoom() {
         >
           <div style={{
             width: 56, height: 56, borderRadius: '50%',
-            border: '3px solid rgba(212,168,95,0.25)',
-            borderTopColor: '#D4A85F',
+            border: '3px solid rgba(180,221,164,0.25)',
+            borderTopColor: '#B4DDA4',
             animation: 'meetingSpin 0.9s linear infinite',
           }} />
           <div style={{
@@ -430,7 +430,7 @@ export default function MeetingRoom() {
         >
           <div style={{
             width: 80, height: 80, borderRadius: '50%',
-            background: ringPhase === 'declined' ? 'rgba(255,59,48,0.18)' : 'rgba(212,168,95,0.18)',
+            background: ringPhase === 'declined' ? 'rgba(255,59,48,0.18)' : 'rgba(180,221,164,0.18)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: 34,
             animation: ringPhase === 'ringing' || !ringPhase ? 'waitPulse 1.6s ease-in-out infinite' : 'none',
@@ -476,7 +476,7 @@ export default function MeetingRoom() {
               onTouchEnd={(e) => { e.preventDefault(); hangUp(); }}
               style={{
                 marginTop: 8, padding: '13px 30px', borderRadius: 100,
-                background: '#D4A85F', color: '#0E0D0A', fontWeight: 700,
+                background: '#B4DDA4', color: '#0E0D0A', fontWeight: 700,
                 border: 'none', cursor: 'pointer', fontSize: 14,
                 touchAction: 'manipulation', WebkitTapHighlightColor: 'transparent',
               }}

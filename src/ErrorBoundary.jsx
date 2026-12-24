@@ -84,14 +84,14 @@ export class ErrorBoundary extends Component {
               window.location.replace(u.toString());
             }}
             style={{
-              // The brass gradient put white on #D4A85F — 2.1:1, and this
+              // The brass gradient put white on #B4DDA4 — 2.1:1, and this
               // is the only button on a screen the user is stuck behind.
               // Ink fill, brass shadow: same warmth, 15:1.
               background: 'var(--dst-fill-ink, #242722)', color: 'var(--dst-on-fill-ink, #FFFEFB)',
               border: 'none', padding: '14px 32px', minHeight: 'var(--dst-tap-min, 44px)',
               borderRadius: 100, fontSize: 11, fontWeight: 700, cursor: 'pointer',
               letterSpacing: '0.12em', textTransform: 'uppercase', touchAction: 'manipulation',
-              boxShadow: 'var(--dst-shadow-brass, 0 8px 22px rgba(212,168,95,0.30))',
+              boxShadow: 'var(--dst-shadow-brass, 0 8px 22px rgba(180,221,164,0.30))',
             }}
           >
             Refresh App

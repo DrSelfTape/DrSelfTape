@@ -43,7 +43,7 @@ const PROVIDERS = [
   },
 ];
 
-const PRIMARY_GOLD = '#D4A85F';
+const PRIMARY_GOLD = '#B4DDA4';
 // Ink and brass come from the theme so the card reads on light and dark
 // --dst-paper alike. brass-deep is the text-safe rung in every theme.
 const DEEP_GOLD = 'var(--dst-brass-deep)';
@@ -53,8 +53,8 @@ function ProviderRow({ p }) {
     <div style={{
       padding: '12px 14px',
       borderRadius: 12,
-      background: 'rgba(212, 168, 95, 0.08)',
-      border: '1px solid rgba(212, 168, 95, 0.2)',
+      background: 'rgba(180,221,164,0.08)',
+      border: '1px solid rgba(180,221,164,0.2)',
     }}>
       <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, fontWeight: 700, color: 'var(--dst-ink)' }}>
         {p.name}
@@ -149,7 +149,7 @@ export default function AIConsentModal() {
         maxHeight: 'calc(100dvh - 40px)',
         background: 'var(--dst-paper)',
         borderRadius: 20,
-        border: '1px solid rgba(212, 168, 95, 0.35)',
+        border: '1px solid rgba(180,221,164,0.35)',
         boxShadow: '0 20px 60px rgba(0,0,0,0.35)',
         display: 'flex', flexDirection: 'column',
         overflow: 'hidden',
@@ -215,7 +215,7 @@ export default function AIConsentModal() {
           padding: '14px 22px 22px',
           display: 'flex', gap: 10,
           background: 'var(--dst-paper)',
-          borderTop: '1px solid rgba(212, 168, 95, 0.18)',
+          borderTop: '1px solid rgba(180,221,164,0.18)',
         }}>
           <button
             type="button"

@@ -135,7 +135,7 @@ export function AuroraCelebrate() {
           place-items: start center;
           padding: max(18px, env(safe-area-inset-top)) 16px 16px;
           background:
-            radial-gradient(circle at 50% 12%, rgba(212,168,95,.14), transparent 34%),
+            radial-gradient(circle at 50% 12%, rgba(180,221,164,.14), transparent 34%),
             radial-gradient(circle at 18% 18%, rgba(167,214,255,.13), transparent 28%);
         }
         .aurora-celebrate-toast {
@@ -170,8 +170,8 @@ export function AuroraCelebrate() {
           height: 52px;
           border-radius: 18px;
           color: #0A0A0A;
-          background: linear-gradient(145deg, var(--aurora-heritage-gold-light, #F0D097), var(--aurora-heritage-gold));
-          box-shadow: 0 12px 28px rgba(212,168,95,.32), inset 0 1px 0 rgba(255,255,255,.5);
+          background: linear-gradient(145deg, var(--aurora-heritage-gold-light, #DDFFD0), var(--aurora-heritage-gold));
+          box-shadow: 0 12px 28px rgba(180,221,164,.32), inset 0 1px 0 rgba(255,255,255,.5);
           flex: 0 0 auto;
         }
         .aurora-celebrate-star {
@@ -201,7 +201,7 @@ export function AuroraCelebrate() {
           position: absolute;
           border-radius: 999px;
           background: var(--aurora-heritage-gold);
-          box-shadow: 0 0 16px rgba(212,168,95,.8);
+          box-shadow: 0 0 16px rgba(180,221,164,.8);
           animation: aurora-celebrate-spark 900ms cubic-bezier(.2,.8,.2,1) forwards;
         }
         @keyframes aurora-celebrate-in {

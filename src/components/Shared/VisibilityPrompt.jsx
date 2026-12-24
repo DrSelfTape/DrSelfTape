@@ -156,7 +156,7 @@ export default function VisibilityPrompt({ onDismiss, compact = false }) {
             flex: '1 1 150px', display: 'flex', alignItems: 'center', justifyContent: 'center',
             gap: 8, padding: '13px 16px', borderRadius: 14, cursor: busy ? 'default' : 'pointer',
             background: 'linear-gradient(135deg, var(--aurora-accent), var(--aurora-accent-deep))',
-            color: '#fff', fontWeight: 700, fontSize: 14, opacity: busy ? 0.6 : 1,
+            color: 'var(--dst-on-fill-ink)', fontWeight: 700, fontSize: 14, opacity: busy ? 0.6 : 1,
             boxShadow: 'var(--aurora-shadow-coral)', minHeight: 48,
           }}
         >

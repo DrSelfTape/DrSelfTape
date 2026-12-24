@@ -13,20 +13,17 @@
  * reaching back for MUI.
  */
 
-// MUI was never themed — there is no createTheme or palette anywhere in the
-// app, so these tokens were resolving to MUI's DEFAULT palette all along.
-// They are reproduced verbatim so the swap changes no pixels. That the
-// default button is Material blue rather than a brand colour is a real design
-// question, but it is a SEPARATE one from this refactor.
+// MUI was never themed, so these names used to resolve to its default blue
+// palette. They now point at the app's own dark green tokens.
 const TOKENS = {
-  'primary.main': '#1976d2',
-  'primary.dark': '#1565c0',
-  'primary.light': '#42a5f5',
-  'primary.gray': '#6b7280',
-  'primary.contrastText': '#fff',
-  'error.main': '#d32f2f',
-  'text.primary': 'rgba(0, 0, 0, 0.87)',
-  'text.secondary': 'rgba(0, 0, 0, 0.6)',
+  'primary.main': 'var(--dst-brass-ui)',
+  'primary.dark': 'var(--dst-fill-ink-press)',
+  'primary.light': 'var(--dst-brass-tint)',
+  'primary.gray': 'var(--dst-ink-2)',
+  'primary.contrastText': 'var(--dst-on-fill-ink)',
+  'error.main': 'var(--dst-danger)',
+  'text.primary': 'var(--dst-ink)',
+  'text.secondary': 'var(--dst-ink-2)',
 };
 
 /** Resolve a single value: a theme token becomes its colour, anything else passes through. */

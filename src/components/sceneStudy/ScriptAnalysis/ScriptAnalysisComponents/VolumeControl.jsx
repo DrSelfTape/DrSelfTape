@@ -25,7 +25,7 @@ export const VolumeControl = ({ selectedVolume, setSelectedVolume }) => {
         width: 16px;
         height: 16px;
         border-radius: 50%;
-        background: #3b82f6;
+        background: var(--dst-brass-ui);
         cursor: pointer;
         border: 2px solid #fff;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -34,7 +34,7 @@ export const VolumeControl = ({ selectedVolume, setSelectedVolume }) => {
         width: 16px;
         height: 16px;
         border-radius: 50%;
-        background: #3b82f6;
+        background: var(--dst-brass-ui);
         cursor: pointer;
         border: 2px solid #fff;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -81,7 +81,7 @@ export const VolumeControl = ({ selectedVolume, setSelectedVolume }) => {
           onChange={handleVolumeChange}
           className='flex-1 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer volume-slider'
           style={{
-            background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${selectedVolume}%, #e5e7eb ${selectedVolume}%, #e5e7eb 100%)`,
+            background: `linear-gradient(to right, var(--dst-brass-ui) 0%, var(--dst-brass-ui) ${selectedVolume}%, #e5e7eb ${selectedVolume}%, #e5e7eb 100%)`,
           }}
         />
         <span className='text-xs text-gray-600 font-medium w-10 text-right whitespace-nowrap'>

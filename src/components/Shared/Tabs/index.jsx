@@ -42,7 +42,7 @@ export const SectionCustomTab = styled(Tab)(() => ({
   transition: 'all 0.2s',
   '&.Mui-selected': {
     color: 'var(--color-secondary-dark)',
-    backgroundColor: 'var(--color-white)',
+    backgroundColor: 'var(--dst-surface)',
     boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
   },
   '&:hover': { color: 'var(--color-secondary-dark)' },

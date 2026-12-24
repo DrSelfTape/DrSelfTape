@@ -249,7 +249,7 @@ export const Signup = () => {
         position: 'absolute', inset: 0, pointerEvents: 'none',
         background: `
           linear-gradient(180deg, rgba(250,250,247,0.55) 0%, rgba(250,250,247,0.30) 32%, rgba(250,250,247,0.62) 70%, rgba(250,250,247,0.96) 100%),
-          radial-gradient(70% 45% at 80% 12%, rgba(212,168,95,0.30) 0%, transparent 55%),
+          radial-gradient(70% 45% at 80% 12%, rgba(180,221,164,0.30) 0%, transparent 55%),
           radial-gradient(60% 40% at 0% 38%, rgba(167,214,255,0.30) 0%, transparent 55%),
           radial-gradient(60% 45% at 60% 90%, rgba(159,230,180,0.28) 0%, transparent 55%)
         `,
@@ -329,12 +329,12 @@ export const Signup = () => {
                   dateOfBirth={formData.dateOfBirth}
                 />
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '14px 0 0' }}>
-                  <div style={{ flex: 1, height: 1, background: 'rgba(10,10,10,0.08)' }} />
+                  <div style={{ flex: 1, height: 1, background: 'var(--dst-line-soft)' }} />
                   <span style={{
                     fontFamily: "'JetBrains Mono', monospace", fontSize: 10,
                     color: DIM, letterSpacing: '0.15em',
                   }}>OR SIGN UP WITH EMAIL</span>
-                  <div style={{ flex: 1, height: 1, background: 'rgba(10,10,10,0.08)' }} />
+                  <div style={{ flex: 1, height: 1, background: 'var(--dst-line-soft)' }} />
                 </div>
               </div>
             )}
@@ -447,18 +447,18 @@ export const Signup = () => {
                       width: '100%',
                       height: '50px',
                       borderRadius: '100px',
-                      background: 'linear-gradient(135deg, #C99A4E 0%, #D4A85F 45%, #F0D097 100%)',
+                      background: 'linear-gradient(135deg, #9CCB8C 0%, #B4DDA4 45%, #DDFFD0 100%)',
                       color: '#1A1408',
                       fontWeight: 600,
                       fontSize: '15px',
                       letterSpacing: '-0.2px',
-                      boxShadow: '0 2px 4px rgba(122,90,24,0.25), 0 14px 30px rgba(212,168,95,0.4), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 0 0 1px rgba(212,168,95,0.3)',
+                      boxShadow: '0 2px 4px rgba(122,90,24,0.25), 0 14px 30px rgba(180,221,164,0.4), inset 0 1px 0 rgba(255,255,255,0.6), inset 0 0 0 1px rgba(180,221,164,0.3)',
                       '&:hover': {
-                        background: 'linear-gradient(135deg, #B98E44 0%, #C99A4E 45%, #E0C087 100%)',
-                        boxShadow: '0 2px 4px rgba(122,90,24,0.25), 0 16px 34px rgba(212,168,95,0.5), inset 0 1px 0 rgba(255,255,255,0.6)',
+                        background: 'linear-gradient(135deg, #B98E44 0%, #9CCB8C 45%, #E0C087 100%)',
+                        boxShadow: '0 2px 4px rgba(122,90,24,0.25), 0 16px 34px rgba(180,221,164,0.5), inset 0 1px 0 rgba(255,255,255,0.6)',
                       },
                       '&:disabled': {
-                        background: 'linear-gradient(135deg, #C99A4E 0%, #D4A85F 45%, #F0D097 100%)',
+                        background: 'linear-gradient(135deg, #9CCB8C 0%, #B4DDA4 45%, #DDFFD0 100%)',
                         color: '#1A1408',
                         opacity: 0.5,
                       },

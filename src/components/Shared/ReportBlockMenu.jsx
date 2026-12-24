@@ -200,7 +200,7 @@ export default function ReportBlockMenu({
             aria-label="Close"
             style={{
               width: 32, height: 32, borderRadius: '50%',
-              background: 'rgba(10,10,10,0.04)', border: 'none',
+              background: 'var(--dst-line-soft)', border: 'none',
               color: 'var(--aurora-sub)', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}
@@ -218,7 +218,7 @@ export default function ReportBlockMenu({
                 display: 'flex', alignItems: 'center', gap: 12,
                 padding: '14px 16px', borderRadius: 14,
                 border: '1px solid var(--aurora-line)',
-                background: 'rgba(10,10,10,0.02)',
+                background: 'var(--dst-line-soft)',
                 cursor: 'pointer', textAlign: 'left',
               }}
             >
@@ -269,7 +269,7 @@ export default function ReportBlockMenu({
                       padding: '12px 14px',
                       borderRadius: 12,
                       border: `1px solid ${on ? 'var(--aurora-heritage-gold)' : 'var(--aurora-line)'}`,
-                      background: on ? 'rgba(212,168,95,0.12)' : 'var(--aurora-surface-solid)',
+                      background: on ? 'rgba(180,221,164,0.12)' : 'var(--aurora-surface-solid)',
                       color: 'var(--aurora-text)',
                       fontSize: 14,
                       textAlign: 'left',
@@ -293,7 +293,7 @@ export default function ReportBlockMenu({
                   borderRadius: 12,
                   padding: 12,
                   fontSize: 13,
-                  background: 'rgba(10,10,10,0.02)',
+                  background: 'var(--dst-line-soft)',
                   color: 'var(--aurora-text)',
                   resize: 'vertical',
                   fontFamily: 'inherit',
@@ -314,7 +314,7 @@ export default function ReportBlockMenu({
                 background: mode === 'block'
                   ? 'var(--aurora-coral, #FF8280)'
                   : 'linear-gradient(135deg, var(--aurora-heritage-gold-light) 0%, var(--aurora-heritage-gold) 55%, var(--aurora-heritage-gold-deep) 100%)',
-                color: '#FFF',
+                color: mode === 'block' ? '#0B1516' : 'var(--dst-on-fill-ink)',
                 fontSize: 15,
                 fontWeight: 600,
                 cursor: !reason || submitting ? 'not-allowed' : 'pointer',

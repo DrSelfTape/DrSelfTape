@@ -98,7 +98,7 @@ async function extractPdfText(file) {
 
 /* Aurora warm-up missions — pre-recording ritual cards */
 const WARMUPS = [
-  { id: 'cold', label: 'Cold read', desc: 'Jump in raw: no prep, pure instinct.', tint: 'var(--aurora-heritage-gold)', shadow: 'rgba(212,168,95,0.40)', hot: true },
+  { id: 'cold', label: 'Cold read', desc: 'Jump in raw: no prep, pure instinct.', tint: 'var(--aurora-heritage-gold)', shadow: 'rgba(180,221,164,0.40)', hot: true },
   { id: 'emo',  label: 'Emotional prep', desc: 'Two breaths into the moment before the slate.', tint: 'var(--aurora-sky)', shadow: 'rgba(167,214,255,0.40)' },
   { id: 'phys', label: 'Physical warm-up', desc: 'Shake it out, drop into the body first.', tint: 'var(--aurora-mint)', shadow: 'rgba(159,230,180,0.40)' },
 ];
@@ -228,7 +228,7 @@ function WarmupAndRuler({ mission, setMission, len, setLen }) {
                   width: active ? 3 : 2,
                   height: major ? (active ? 28 : 20) : 12,
                   borderRadius: 3,
-                  background: t <= len ? 'var(--aurora-heritage-gold)' : 'rgba(10,10,10,0.12)',
+                  background: t <= len ? 'var(--aurora-heritage-gold)' : 'var(--dst-line-soft)',
                   opacity: active ? 1 : t <= len ? 0.85 : 1,
                   transition: 'background 0.2s',
                 }} />

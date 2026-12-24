@@ -103,7 +103,7 @@ export default function TutorialAchievement({ show, onClose }) {
             className="h-full rounded-full"
             style={{
               width: '100%',
-              background: 'linear-gradient(90deg, #D4A85F, #F0D097, #9FE6B4)',
+              background: 'linear-gradient(90deg, #B4DDA4, #DDFFD0, #9FE6B4)',
               animation: 'progressFill 1s ease-out 0.5s both',
             }}
           />

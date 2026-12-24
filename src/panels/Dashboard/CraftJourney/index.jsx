@@ -19,7 +19,7 @@ import { aiIdempotencyHeaders } from '../../../utils/aiIdempotency';
 
 const JOURNEY = [
   {
-    section: 'FOUNDATIONS', color: '#9FE6B4', tint: '#E8F8EE',
+    section: 'FOUNDATIONS', color: '#9FE6B4', tint: 'rgba(159,230,180,0.10)',
     nodes: [
       { id: 'f1', label: 'Cold Reads',      icon: 'doc',    state: 'current',    stars: 0 },
       { id: 'f2', label: 'Objectives',      icon: 'target', state: 'locked',    stars: 0 },
@@ -28,7 +28,7 @@ const JOURNEY = [
     ],
   },
   {
-    section: 'EMOTIONAL RANGE', color: '#A7D6FF', tint: '#E8F2FF',
+    section: 'EMOTIONAL RANGE', color: '#A7D6FF', tint: 'rgba(167,214,255,0.10)',
     nodes: [
       { id: 'e1', label: 'Vulnerability',   icon: 'heart',  state: 'locked',    stars: 0 },
       { id: 'e2', label: 'Anger Work',      icon: 'flame',  state: 'locked', stars: 0 },
@@ -37,7 +37,7 @@ const JOURNEY = [
     ],
   },
   {
-    section: 'ON CAMERA', color: '#D4A85F', tint: '#FBF1DE',
+    section: 'ON CAMERA', color: '#B4DDA4', tint: 'rgba(180,221,164,0.10)',
     nodes: [
       { id: 'c1', label: 'Eyeline',         icon: 'eye',    state: 'locked',  stars: 0 },
       { id: 'c2', label: 'Stillness',       icon: 'pause',  state: 'locked',  stars: 0 },
@@ -349,21 +349,21 @@ export default function CraftJourney() {
           </div>
         </div>
         <div style={{ display: 'flex', gap: 6 }}>
-          <Pill icon={<Star size={12} />} iconColor="#D4A85F">{liveStars}</Pill>
+          <Pill icon={<Star size={12} />} iconColor="#B4DDA4">{liveStars}</Pill>
           <Pill icon={<Flame size={12} />} iconColor="#5BC97D">{(JOURNEY.flatMap((s) => s.nodes).filter((n) => effState(n) === 'done').length)}</Pill>
         </div>
       </div>
 
       {/* Progress bar */}
       <div style={{ padding: '0 18px 14px' }}>
-        <div style={{ height: 8, background: 'rgba(10,10,10,0.06)', borderRadius: 100, overflow: 'hidden' }}>
+        <div style={{ height: 8, background: 'var(--dst-line-soft)', borderRadius: 100, overflow: 'hidden' }}>
           <div
             style={{
               height: '100%',
               width: `${(liveDone / total) * 100}%`,
-              background: 'linear-gradient(90deg, #9FE6B4, #D4A85F)',
+              background: 'linear-gradient(90deg, #9FE6B4, #B4DDA4)',
               borderRadius: 100,
-              boxShadow: '0 0 10px rgba(212,168,95,0.55)',
+              boxShadow: '0 0 10px rgba(180,221,164,0.55)',
               transition: 'width 0.6s cubic-bezier(.2,.7,.3,1)',
             }}
           />
@@ -398,8 +398,8 @@ export default function CraftJourney() {
           <div
             style={{
               width: 56, height: 56, borderRadius: 18,
-              background: 'rgba(10,10,10,0.05)',
-              border: '1px dashed rgba(10,10,10,0.18)',
+              background: 'var(--dst-line-soft)',
+              border: '1px dashed var(--dst-line-strong)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               color: 'var(--aurora-dim)',
             }}
@@ -452,9 +452,9 @@ export default function CraftJourney() {
                 width: 56, height: 56, margin: '0 auto 16px',
                 borderRadius: 18, display: 'flex',
                 alignItems: 'center', justifyContent: 'center',
-                background: 'linear-gradient(135deg, #D4A85F, #7A5A18)',
-                color: '#FFFFFF',
-                boxShadow: '0 12px 30px rgba(212,168,95,0.45)',
+                background: 'linear-gradient(135deg, #B4DDA4, #C8F6B6)',
+                color: 'var(--dst-on-fill-ink)',
+                boxShadow: '0 12px 30px rgba(180,221,164,0.45)',
               }}>
                 <Loader2 size={26} className="animate-spin" />
               </div>
@@ -520,7 +520,7 @@ function Section({ sec, effState, effStars, onStart }) {
               fontSize: 10,
               letterSpacing: '0.18em',
               fontWeight: 600,
-              color: '#0E0D0A',
+              color: 'var(--dst-ink)',
             }}
           >
             {sec.section}
@@ -614,15 +614,15 @@ function Node({ node, dx, color, state, stars, onStart }) {
           WebkitTapHighlightColor: 'transparent',
           position: 'relative',
           background: isLocked
-            ? 'rgba(10,10,10,0.06)'
+            ? 'var(--dst-line)'
             : `linear-gradient(135deg, ${color}, ${shade(color, -22)})`,
           boxShadow: isLocked
-            ? 'inset 0 -3px 0 rgba(10,10,10,0.05)'
+            ? 'inset 0 -3px 0 var(--dst-line)'
             : `0 6px 0 ${shade(color, -45)}, 0 10px 20px ${color}66`,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: isLocked ? 'rgba(10,10,10,0.28)' : '#0E0D0A',
+          color: isLocked ? 'var(--dst-ink-3)' : '#0E0D0A',
           transition: 'transform 0.12s',
         }}
       >
@@ -674,7 +674,7 @@ function Node({ node, dx, color, state, stars, onStart }) {
       {(isDone || isCurrent) && (
         <div style={{ display: 'flex', gap: 2, marginTop: 4 }}>
           {[0, 1, 2].map((i) => (
-            <Star key={i} size={11} fill={i < stars ? '#D4A85F' : 'rgba(10,10,10,0.12)'} stroke="none" />
+            <Star key={i} size={11} fill={i < stars ? '#B4DDA4' : 'var(--dst-line)'} stroke="none" />
           ))}
         </div>
       )}
@@ -717,7 +717,7 @@ function Celebration({ node, stars, xpAwarded, onClose }) {
         alignItems: 'center',
         justifyContent: 'center',
         padding: 24,
-        background: 'radial-gradient(circle at 50% 40%, rgba(212,168,95,0.22), rgba(10,10,10,0.55))',
+        background: 'radial-gradient(circle at 50% 40%, rgba(180,221,164,0.22), rgba(10,10,10,0.55))',
         backdropFilter: 'blur(8px)',
         WebkitBackdropFilter: 'blur(8px)',
         animation: 'craft-fade-in 0.3s ease',
@@ -737,7 +737,7 @@ function Celebration({ node, stars, xpAwarded, onClose }) {
         @keyframes craft-fade-in { from { opacity: 0; } to { opacity: 1; } }
       `}</style>
 
-      <V1Sparkles count={30} radius={140} size={8} color="#D4A85F" duration={1200} delayStagger={40} />
+      <V1Sparkles count={30} radius={140} size={8} color="#B4DDA4" duration={1200} delayStagger={40} />
 
       <div
         style={{
@@ -745,9 +745,9 @@ function Celebration({ node, stars, xpAwarded, onClose }) {
           width: '100%',
           maxWidth: 320,
           textAlign: 'center',
-          background: 'rgba(255,255,255,0.95)',
+          background: 'var(--dst-surface)',
           backdropFilter: 'blur(28px) saturate(1.5)',
-          border: '1px solid rgba(255,255,255,0.6)',
+          border: '1px solid var(--dst-line-strong)',
           borderRadius: 28,
           padding: '32px 24px 24px',
           boxShadow: '0 24px 60px rgba(10,10,10,0.25)',
@@ -764,7 +764,7 @@ function Celebration({ node, stars, xpAwarded, onClose }) {
                 width="4"
                 height="22"
                 rx="2"
-                fill="#D4A85F"
+                fill="#B4DDA4"
                 opacity={i % 2 ? 0.3 : 0.6}
                 transform={`rotate(${i * 30} 65 65)`}
               />
@@ -779,9 +779,9 @@ function Celebration({ node, stars, xpAwarded, onClose }) {
             height: 92,
             borderRadius: 26,
             margin: '6px auto 0',
-            background: 'linear-gradient(135deg, #D4A85F, #F0D097)',
+            background: 'linear-gradient(135deg, #B4DDA4, #DDFFD0)',
             border: '2px solid rgba(255,255,255,0.6)',
-            boxShadow: '0 12px 30px rgba(212,168,95,0.55), inset 0 1px 0 rgba(255,255,255,0.6)',
+            boxShadow: '0 12px 30px rgba(180,221,164,0.55), inset 0 1px 0 rgba(255,255,255,0.6)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -796,9 +796,9 @@ function Celebration({ node, stars, xpAwarded, onClose }) {
             <span
               key={i}
               style={{
-                color: i < shownStars ? '#D4A85F' : 'rgba(10,10,10,0.10)',
+                color: i < shownStars ? '#B4DDA4' : 'var(--dst-ink-3)',
                 animation: i < shownStars ? 'craft-star-pop 0.45s cubic-bezier(.2,1.5,.4,1)' : 'none',
-                filter: i < shownStars ? 'drop-shadow(0 4px 10px rgba(212,168,95,0.55))' : 'none',
+                filter: i < shownStars ? 'drop-shadow(0 4px 10px rgba(180,221,164,0.55))' : 'none',
                 transform: i === 1 ? 'translateY(-6px)' : 'none',
                 display: 'inline-flex',
               }}
@@ -843,7 +843,7 @@ function Celebration({ node, stars, xpAwarded, onClose }) {
               style={{
                 fontFamily: 'JetBrains Mono, monospace',
                 fontSize: 9,
-                color: '#2E6B3E',
+                color: 'var(--dst-brass-ink)',
                 letterSpacing: '0.15em',
               }}
             >
@@ -855,13 +855,13 @@ function Celebration({ node, stars, xpAwarded, onClose }) {
                 fontSize: 22,
                 fontWeight: 600,
                 letterSpacing: '-1px',
-                color: '#0E0D0A',
+                color: 'var(--dst-ink)',
               }}
             >
               +{xp}
             </div>
           </div>
-          <SparklesIcon size={20} color="#2E6B3E" />
+          <SparklesIcon size={20} color="var(--dst-brass-ink)" />
         </div>
 
         <button

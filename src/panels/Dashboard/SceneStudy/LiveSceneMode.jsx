@@ -96,7 +96,7 @@ function VoicePicker({ partnerCharacters, primaryVoice = DEFAULT_PARTNER_VOICE, 
                       className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl border-2 transition-all cursor-pointer ${
                         isSelected
                           ? 'border-[#D4A85F] bg-[#D4A85F]/10'
-                          : 'border-[rgba(10,10,10,0.08)] hover:border-[rgba(10,10,10,0.14)] bg-white'
+                          : 'border-[var(--dst-line)] hover:border-[var(--dst-line)] bg-white'
                       }`}
                     >
                       <span className="text-lg">{v.emoji}</span>
@@ -1935,7 +1935,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
                   : status === 'thinking'
                   ? 'bg-[#D4A85F]/10 text-[#7A5A18]'
                   : status === 'playing'
-                  ? 'bg-[#1AB680]/10 text-[#16634b]'
+                  ? 'bg-[#1AB680]/10 text-[var(--dst-brass-ink)]'
                   : status === 'error'
                   ? 'bg-red-500/10 text-red-400'
                   : 'text-[rgba(10,10,10,0.62)]'

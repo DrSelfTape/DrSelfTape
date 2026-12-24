@@ -119,7 +119,7 @@ const AiScenePartnerMainPanel = ({
               variant='outlined'
               onClick={handleRestartScene}
               className='!text-gray-700 !border-gray-300 hover:!bg-gray-50 disabled:opacity-50'
-              sx={{ borderColor: '#d1d5db', color: '#374151', '&:hover': { backgroundColor: '#f9fafb' } }}
+              sx={{ borderColor: 'var(--dst-line-strong)', color: 'var(--dst-ink)', '&:hover': { backgroundColor: 'var(--dst-line-soft)' } }}
             >
               Start Again
             </CustomButton>
@@ -130,11 +130,12 @@ const AiScenePartnerMainPanel = ({
             onClick={handleSessionButtonClick}
             disabled={!selectedCharacter || rehearsalStartLoading || (sessionStarted && rehearsalCompleteLoading)}
             loading={sessionStarted ? rehearsalCompleteLoading : rehearsalStartLoading}
-            className={`text-white ${sessionStarted ? '!bg-red-600 hover:!bg-red-700' : '!bg-blue-500 hover:!bg-blue-600'} disabled:opacity-70`}
+            className={`${sessionStarted ? '!bg-red-600 hover:!bg-red-700' : '!bg-[var(--dst-fill-ink)] hover:!bg-[var(--dst-fill-ink-press)]'} disabled:opacity-70`}
             sx={{
-              backgroundColor: sessionStarted ? '#dc2626' : '#3b82f6',
+              backgroundColor: sessionStarted ? '#dc2626' : '#C8F6B6',
+              color: sessionStarted ? '#fff' : 'var(--dst-on-fill-ink)',
               '&:hover': {
-                backgroundColor: sessionStarted ? '#b91c1c' : '#2563eb',
+                backgroundColor: sessionStarted ? '#b91c1c' : '#B4DDA4',
               },
             }}
           >
@@ -159,8 +160,8 @@ const AiScenePartnerMainPanel = ({
                 : 'border-gray-300 text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-400'
             }`}
             sx={{
-              borderColor: teleprompterMode ? '#f97316' : '#d1d5db',
-              color: teleprompterMode ? '#c2410c' : '#374151',
+              borderColor: teleprompterMode ? 'var(--dst-brass-ui)' : 'var(--dst-line-strong)',
+              color: teleprompterMode ? 'var(--dst-brass-ink)' : 'var(--dst-ink)',
               backgroundColor: teleprompterMode ? 'transparent' : 'transparent',
             }}
             startIcon={<TeleprompterIcon width={16} height={16} className={`transition-transform duration-200 ${teleprompterMode ? 'rotate-0' : ''}`} />}

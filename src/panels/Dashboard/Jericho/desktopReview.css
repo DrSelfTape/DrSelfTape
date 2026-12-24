@@ -1,15 +1,15 @@
 /* Ring 3 is opt-in through an actual desktop component. No mobile selectors. */
 .noir-review {
-  --nr-stage: #0b0a08;
-  --nr-panel: #141210;
-  --nr-raised: #1b1815;
-  --nr-line: rgba(245, 237, 220, .12);
-  --nr-text: #f5eddc;
-  --nr-dim: #a69c89;
-  --nr-gold: #d4a85f;
+  --nr-stage: var(--dst-paper);
+  --nr-panel: var(--dst-surface);
+  --nr-raised: var(--dst-surface-sunken);
+  --nr-line: var(--dst-line);
+  --nr-text: var(--dst-ink);
+  --nr-dim: var(--dst-ink-3);
+  --nr-gold: var(--dst-brass-ui);
   background: var(--nr-stage);
   color: var(--nr-text);
-  font: var(--type-body, 14px)/1.6 'Space Grotesk', sans-serif;
+  font: var(--type-body, 14px)/1.6 var(--dst-font-sans);
   border: 1px solid var(--nr-line);
   border-radius: 18px;
   padding: 28px;
@@ -17,9 +17,9 @@
   overflow-wrap: anywhere;
 }
 .noir-review :is(h2,h3,h4,p) { margin: 0; }
-.noir-review h2 { font: 400 32px/1.15 'Instrument Serif', serif; }
+.noir-review h2 { font: 400 32px/1.15 var(--dst-font-sans); }
 .noir-review h2 span { color: var(--nr-dim); }
-.noir-review h3 { font: 400 25px/1.2 'Instrument Serif', serif; margin-bottom: 14px; }
+.noir-review h3 { font: 400 25px/1.2 var(--dst-font-sans); margin-bottom: 14px; }
 .noir-review h4 { font-size: var(--type-sm, 13px); font-weight: 600; margin-bottom: 5px; }
 .noir-review .nr-eyebrow { font: 11px/1.5 'JetBrains Mono', monospace; letter-spacing: .08em; color: var(--nr-dim); margin-bottom: 12px; }
 .noir-review .nr-muted { color: var(--nr-dim); font-size: var(--type-sm, 13px); }
@@ -39,7 +39,7 @@
 .noir-review .nr-evidence a { color: var(--nr-dim); font-family: 'JetBrains Mono', monospace; border-radius: 30px; }
 .noir-review .nr-headline { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 24px 0; }
 .noir-review .nr-headline h3 { font-size: 32px; margin: 0; }
-.noir-review .nr-grade { font: 44px/1.2 'Instrument Serif', serif; color: var(--nr-gold); }
+.noir-review .nr-grade { font: 44px/1.2 var(--dst-font-sans); color: var(--nr-gold); }
 .noir-review .nr-grade small { font: 12px 'JetBrains Mono', monospace; color: var(--nr-dim); margin-left: 4px; }
 .noir-review .nr-readiness { position: relative; grid-column: 1/-1; height: 1px; background: var(--nr-line); margin: 8px 5px; }
 .noir-review .nr-readiness span { position: absolute; width: 8px; height: 8px; top: -4px; transform: translateX(-50%); border-radius: 50%; background: var(--nr-gold); }
@@ -48,13 +48,13 @@
 .noir-review .nr-rail { min-width: 0; position: sticky; top: 20px; }
 .noir-review .nr-pinned { max-height: calc(100vh - 40px); overflow-y: auto; overscroll-behavior: contain; }
 .noir-review .nr-section { padding: 22px; border: 1px solid var(--nr-line); border-radius: 12px; background: var(--nr-panel); scroll-margin-top: 24px; }
-.noir-review .nr-verdict > p:not(.nr-eyebrow), .noir-review .nr-pullquote { font: 25px/1.35 'Instrument Serif', serif; }
+.noir-review .nr-verdict > p:not(.nr-eyebrow), .noir-review .nr-pullquote { font: 25px/1.35 var(--dst-font-sans); }
 .noir-review .nr-tags { margin-top: 18px; }
 .noir-review .nr-tags span { font-size: 11px; color: var(--nr-gold); border: 1px solid var(--nr-line); border-radius: 30px; padding: 3px 9px; }
 .noir-review .nr-note + .nr-note, .noir-review .nr-note + button { margin-top: 20px; }
 .noir-review .nr-note p { color: var(--nr-dim); }
 .noir-review .nr-pullquote { padding-bottom: 20px; }
-.noir-review .nr-primary { background: linear-gradient(135deg, #d4a85f, #fce072); color: #141210; font-weight: 600; }
+.noir-review .nr-primary { background: linear-gradient(135deg, var(--dst-brass-ui), var(--dst-brass-pale)); color: var(--dst-on-fill-ink); font-weight: 600; }
 .noir-review .nr-score-list { margin: 0; }
 .noir-review .nr-score-list > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--nr-line); }
 .noir-review .nr-score-list dd { font-family: 'JetBrains Mono', monospace; color: var(--nr-gold); }

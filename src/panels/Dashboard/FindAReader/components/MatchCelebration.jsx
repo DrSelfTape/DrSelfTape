@@ -11,7 +11,7 @@ import { cheer } from '../../../../utils/haptics';
  * straight into rehearsing together — not to dead-end on confetti. Never hearts,
  * never dating language.
  */
-const COLORS = ['#4ADE80', '#FCE072', '#FF8280', '#A7ECDA', '#D4A85F', '#FFFFFF'];
+const COLORS = ['#4ADE80', '#FCE072', '#FF8280', '#A7ECDA', '#B4DDA4', '#FFFFFF'];
 const PARTICLE_COUNT = 60;
 
 function firstName(name) {
@@ -62,7 +62,7 @@ const MatchCelebration = ({ actor, onConnect, onDismiss }) => {
         fontSize: 'clamp(38px, 8.5vw, 76px)',
         fontWeight: 700, color: '#fff', textAlign: 'center',
         letterSpacing: '-0.02em', lineHeight: 1.05,
-        textShadow: '0 6px 30px rgba(212,168,95,0.5), 0 2px 10px rgba(0,0,0,0.4)',
+        textShadow: '0 6px 30px rgba(180,221,164,0.5), 0 2px 10px rgba(0,0,0,0.4)',
         animation: 'drst-match-pop2 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
         zIndex: 2,
       }}>
@@ -97,9 +97,9 @@ const MatchCelebration = ({ actor, onConnect, onDismiss }) => {
             onClick={onConnect}
             style={{
               width: '100%', padding: '15px 20px', borderRadius: 16, border: 'none', cursor: 'pointer',
-              background: 'linear-gradient(135deg, #D4A85F, #7A5A18)', color: '#0E0D0A',
+              background: 'linear-gradient(135deg, #B4DDA4, #C8F6B6)', color: '#0E0D0A',
               fontSize: 16, fontWeight: 800, letterSpacing: '-0.01em',
-              boxShadow: '0 10px 28px rgba(212,168,95,0.45)',
+              boxShadow: '0 10px 28px rgba(180,221,164,0.45)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
             }}
           >

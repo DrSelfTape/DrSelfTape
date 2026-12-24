@@ -17,8 +17,10 @@ import NativeLaunchIntro from './components/FutureStudio/NativeLaunchIntro';
 import { Capacitor } from '@capacitor/core';
 import './components/FutureStudio/future-studio.css';
 
-// The native app has one theme, including authentication and body-level portals.
-if (Capacitor.isNativePlatform()) document.documentElement.classList.add('future-theme');
+// One dark green theme on every platform, including authentication and
+// body-level portals. theme.jsx sets data-theme="dark" to match: the class
+// supplies the colours, the attribute drives the [data-theme="dark"] rules.
+document.documentElement.classList.add('future-theme');
 
 // Kick off Sentry init (dynamically loads the SDK only when a DSN is set, so it
 // stays out of the boot chunk). Fire-and-forget — capture* helpers load the SDK

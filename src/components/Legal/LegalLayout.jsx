@@ -7,16 +7,16 @@ export function LegalLayout({ title, lastUpdated, children }) {
   const navigate = useNavigate();
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--dst-paper)', color: 'var(--dst-ink)', fontFamily: "-apple-system, BlinkMacSystemFont, 'Space Grotesk', 'Poppins', sans-serif" }}>
+    <div style={{ minHeight: '100vh', background: 'var(--dst-paper)', color: 'var(--dst-ink)', fontFamily: 'var(--dst-font-sans)' }}>
       <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet" />
 
       {/* Sticky header */}
       <header style={{
         position: 'sticky', top: 0, zIndex: 10,
-        background: 'rgba(250,250,247,0.92)',
+        background: 'var(--dst-surface-veil)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
-        borderBottom: '1px solid rgba(10,10,10,0.06)',
+        borderBottom: '1px solid var(--dst-line)',
         padding: 'calc(env(safe-area-inset-top, 0px) + 12px) 20px 12px',
       }}>
         <button
@@ -25,7 +25,7 @@ export function LegalLayout({ title, lastUpdated, children }) {
           style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
             border: 'none', background: 'transparent',
-            color: 'rgba(10,10,10,0.62)', fontSize: 14, fontWeight: 500,
+            color: 'var(--dst-ink-2)', fontSize: 14, fontWeight: 500,
             cursor: 'pointer', padding: '6px 10px', borderRadius: 8,
           }}
         >
@@ -44,21 +44,21 @@ export function LegalLayout({ title, lastUpdated, children }) {
           Legal
         </p>
         <h1 style={{
-          fontFamily: "'Playfair Display', serif",
+          fontFamily: 'var(--dst-font-sans)',
           fontSize: 32, fontWeight: 700, letterSpacing: '-0.6px',
           color: 'var(--dst-ink)', margin: 0,
         }}>
           {title}
         </h1>
         {lastUpdated && (
-          <p style={{ fontSize: 13, color: 'rgba(10,10,10,0.5)', marginTop: 8 }}>
+          <p style={{ fontSize: 13, color: 'var(--dst-ink-2)', marginTop: 8 }}>
             Last updated: {lastUpdated}
           </p>
         )}
 
         <div style={{
           marginTop: 24, fontSize: 15, lineHeight: 1.65,
-          color: 'rgba(10,10,10,0.78)',
+          color: 'var(--dst-ink)',
         }}>
           {children}
         </div>
@@ -72,7 +72,7 @@ export function Section({ heading, children }) {
   return (
     <section style={{ marginTop: 28 }}>
       <h2 style={{
-        fontFamily: "'Playfair Display', serif",
+        fontFamily: 'var(--dst-font-sans)',
         fontSize: 20, fontWeight: 600, color: 'var(--dst-ink)',
         margin: '0 0 10px',
       }}>

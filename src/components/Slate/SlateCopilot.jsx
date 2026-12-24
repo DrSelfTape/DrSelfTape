@@ -14,16 +14,16 @@ import { pdfVisionFallback } from '../../utils/pdfToScript';
 
 // ── Design tokens (Aurora — from the Slate handoff) ──────────────────────────
 const T = {
-  accent: '#D4A85F', goldLight: '#E7BE72', goldMid: '#C99A4E', deep: '#7A5A18',
+  accent: '#B4DDA4', goldLight: '#E7BE72', goldMid: '#9CCB8C', deep: '#C8F6B6',
   text: '#0A0A0A', sub: 'rgba(10,10,10,0.62)', dim: 'rgba(10,10,10,0.40)',
-  bg: '#FAFAF7', line: 'rgba(10,10,10,0.06)', surface: 'rgba(255,255,255,0.62)',
+  bg: '#FAFAF7', line: 'var(--dst-line)', surface: 'rgba(255,255,255,0.62)',
   mint: '#9FE6B4', mintText: '#12401F', onGold: '#1A1408', rec: '#E5484D',
 };
 const GLASS = {
   background: 'linear-gradient(160deg, rgba(255,255,255,0.72), rgba(255,255,255,0.52))',
   backdropFilter: 'blur(26px) saturate(1.5)', WebkitBackdropFilter: 'blur(26px) saturate(1.5)',
   border: '1px solid rgba(255,255,255,0.6)', borderRadius: 24,
-  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(212,168,95,0.06), 0 1px 2px rgba(10,10,10,0.04), 0 8px 24px rgba(10,10,10,0.05), 0 24px 48px rgba(122,90,24,0.04)',
+  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(180,221,164,0.06), 0 1px 2px rgba(10,10,10,0.04), 0 8px 24px rgba(10,10,10,0.05), 0 24px 48px rgba(122,90,24,0.04)',
 };
 const MONO = "'JetBrains Mono', ui-monospace, monospace";
 const SANS = "'Space Grotesk', system-ui, sans-serif";
@@ -41,7 +41,7 @@ const SLATE_CSS = `
 @keyframes v1cDock { from { transform: translateY(20px); opacity:0; } to { transform:none; opacity:1; } }
 @keyframes v1cEq  { 0%,100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
 @keyframes v1cRec { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
-@keyframes v1AiGlow { 0%,100% { box-shadow: 0 10px 22px #D4A85F66, inset 0 1px 0 rgba(255,255,255,0.55); } 50% { box-shadow: 0 12px 30px #D4A85FAA, inset 0 1px 0 rgba(255,255,255,0.55); } }
+@keyframes v1AiGlow { 0%,100% { box-shadow: 0 10px 22px #B4DDA466, inset 0 1px 0 rgba(255,255,255,0.55); } 50% { box-shadow: 0 12px 30px #B4DDA4AA, inset 0 1px 0 rgba(255,255,255,0.55); } }
 @keyframes v1AiRipple { 0% { transform: scale(1); opacity:.5; } 100% { transform: scale(1.9); opacity:0; } }
 @keyframes slateBob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-4px) rotate(1.5deg); } }
 @keyframes slateHalo { 0%,100% { opacity:0.5; transform: scale(1); } 50% { opacity:0.85; transform: scale(1.1); } }
@@ -62,7 +62,7 @@ function Avatar({ size = 40 }) {
   // Same 3D mascot as the FAB so Slate looks identical everywhere.
   return (
     <div style={{ width: size, height: size, borderRadius: 10, overflow: 'hidden', flex: '0 0 auto',
-      background: 'linear-gradient(160deg,#FFFDF8,#F1E9D8)', boxShadow: 'inset 0 0 0 1px rgba(212,168,95,0.3)',
+      background: 'linear-gradient(160deg,#FFFDF8,#F1E9D8)', boxShadow: 'inset 0 0 0 1px rgba(180,221,164,0.3)',
       display: 'grid', placeItems: 'center' }}>
       <img src={`${import.meta.env.BASE_URL}slate-mascot.png`} alt="Slate"
         style={{ width: '94%', height: '94%', objectFit: 'contain' }} />
@@ -107,24 +107,24 @@ export function SlateFAB({ onOpen, hidden = false }) {
             position: 'absolute', right: 12, zIndex: 30,
             bottom: 'calc(env(safe-area-inset-bottom, 0px) + 182px)',
             maxWidth: 232, textAlign: 'left', cursor: 'pointer',
-            border: '1px solid rgba(212,168,95,0.42)', borderRadius: 16,
-            padding: '10px 14px', background: 'rgba(255,253,248,0.96)',
+            border: '1px solid rgba(180,221,164,0.42)', borderRadius: 16,
+            padding: '10px 14px', background: 'var(--dst-surface)',
             backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
             boxShadow: '0 10px 26px rgba(122,90,24,0.22)',
             animation: 'slateHintIn 0.42s cubic-bezier(.34,1.56,.64,1) both',
             WebkitTapHighlightColor: 'transparent',
           }}
         >
-          <div style={{ font: '700 13.5px/1.25 "Space Grotesk", sans-serif', color: '#2A2115' }}>
+          <div style={{ font: '700 13.5px/1.25 "Space Grotesk", sans-serif', color: 'var(--dst-ink)' }}>
             Hey, I'm Slate <span style={{ color: T.accent }}>✦</span>
           </div>
-          <div style={{ marginTop: 2, font: '500 12px/1.35 "Space Grotesk", sans-serif', color: '#6B5B3E' }}>
+          <div style={{ marginTop: 2, font: '500 12px/1.35 "Space Grotesk", sans-serif', color: 'var(--dst-ink-2)' }}>
             Need a reader, some notes, or wanna run lines? Just ask.
           </div>
           {/* Tail pointing down toward the mascot. */}
           <span style={{ position: 'absolute', right: 30, bottom: -6, width: 12, height: 12,
-            background: 'rgba(255,253,248,0.96)', borderRight: '1px solid rgba(212,168,95,0.42)',
-            borderBottom: '1px solid rgba(212,168,95,0.42)', transform: 'rotate(45deg)' }} />
+            background: 'var(--dst-surface)', borderRight: '1px solid rgba(180,221,164,0.42)',
+            borderBottom: '1px solid rgba(180,221,164,0.42)', transform: 'rotate(45deg)' }} />
         </button>
       )}
       <button
@@ -151,7 +151,7 @@ export function SlateFAB({ onOpen, hidden = false }) {
       >
         {/* Soft gold halo behind the character (breathes) + expanding ripple. */}
         <span className="slate-halo" style={{ position: 'absolute', inset: '2%', borderRadius: 100,
-          background: 'radial-gradient(circle, rgba(212,168,95,0.5), transparent 66%)',
+          background: 'radial-gradient(circle, rgba(180,221,164,0.5), transparent 66%)',
           animation: 'slateHalo 3.2s ease-in-out infinite', pointerEvents: 'none' }} />
         <span className="slate-ripple" style={{ position: 'absolute', inset: '14%', borderRadius: 100, border: `2px solid ${T.accent}66`,
           animation: 'v1AiRipple 2.6s ease-out infinite', pointerEvents: 'none' }} />
@@ -240,7 +240,7 @@ function Message({ m, onAct }) {
           maxWidth: m.voice ? '82%' : '78%', padding: m.voice ? '10px 14px' : '11px 15px',
           borderRadius: '18px 18px 6px 18px', background: `linear-gradient(150deg,${T.accent},${T.goldMid})`,
           color: T.onGold, fontWeight: 500, fontFamily: SANS, fontSize: 14, lineHeight: 1.45,
-          boxShadow: '0 4px 14px #D4A85F44',
+          boxShadow: '0 4px 14px #B4DDA444',
         }}>
           {m.voice ? (
             <>
@@ -519,7 +519,7 @@ export default function SlateCopilot({ minimized, context, scripts = [], onClose
       paddingTop: 'calc(54px + env(safe-area-inset-top, 0px))', animation: 'v1cSheet 0.42s cubic-bezier(.2,.75,.25,1)' }}>
       {/* Aurora backdrop */}
       <div style={{ position: 'absolute', inset: '-12%', pointerEvents: 'none', zIndex: 0, background:
-        'radial-gradient(60% 44% at 82% 8%, #D4A85F55 0%, transparent 55%), radial-gradient(52% 40% at -6% 26%, #A7D6FF88 0%, transparent 55%), radial-gradient(50% 38% at 60% 96%, #9FE6B488 0%, transparent 55%)' }} />
+        'radial-gradient(60% 44% at 82% 8%, #B4DDA455 0%, transparent 55%), radial-gradient(52% 40% at -6% 26%, #A7D6FF88 0%, transparent 55%), radial-gradient(50% 38% at 60% 96%, #9FE6B488 0%, transparent 55%)' }} />
 
       {/* Header */}
       <div style={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', gap: 12, padding: '4px 18px 12px', borderBottom: `1px solid ${T.line}` }}>
@@ -692,6 +692,6 @@ export default function SlateCopilot({ minimized, context, scripts = [], onClose
 const hdrBtn = { width: 34, height: 34, borderRadius: 100, background: T.surface, border: `1px solid ${T.line}`, display: 'grid', placeItems: 'center', cursor: 'pointer', WebkitTapHighlightColor: 'transparent' };
 const sendBtn = { width: 46, height: 46, borderRadius: 100, border: 'none', cursor: 'pointer', flex: '0 0 auto',
   background: `linear-gradient(150deg, ${T.goldLight}, ${T.accent} 60%, ${T.goldMid})`, display: 'grid', placeItems: 'center',
-  boxShadow: '0 6px 16px #D4A85F66, inset 0 1px 0 rgba(255,255,255,0.5)', WebkitTapHighlightColor: 'transparent' };
+  boxShadow: '0 6px 16px #B4DDA466, inset 0 1px 0 rgba(255,255,255,0.5)', WebkitTapHighlightColor: 'transparent' };
 
 function fmt(s) { const m = Math.floor(s / 60); const ss = String(s % 60).padStart(2, '0'); return `${m}:${ss}`; }

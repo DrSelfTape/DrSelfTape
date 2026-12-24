@@ -83,7 +83,7 @@ function GoldBtn({ children, onClick, disabled, style }) {
         fontSize: 15, fontWeight: 600, letterSpacing: '-0.2px',
         color: disabled ? 'var(--aurora-dim)' : '#1A1408',
         background: disabled
-          ? 'rgba(10,10,10,0.06)'
+          ? 'var(--dst-line)'
           : 'linear-gradient(135deg,#C99A4E 0%,var(--aurora-heritage-gold) 45%,var(--aurora-heritage-gold-light) 100%)',
         boxShadow: disabled
           ? 'none'
@@ -134,7 +134,7 @@ function TopBar({ step, total, onBack, onSkip }) {
         <div style={{ width: 11 }} />
       )}
       <div style={{
-        flex: 1, height: 6, background: 'rgba(10,10,10,0.07)',
+        flex: 1, height: 6, background: 'var(--dst-line-soft)',
         borderRadius: 100, overflow: 'hidden',
       }}>
         <div style={{

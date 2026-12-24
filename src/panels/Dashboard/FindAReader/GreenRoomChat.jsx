@@ -471,8 +471,8 @@ const GreenRoomChat = (props = {}) => {
           <span
             className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
             style={{
-              background: 'rgba(212,168,95,0.16)',
-              border: '1px solid rgba(212,168,95,0.30)',
+              background: 'rgba(180,221,164,0.16)',
+              border: '1px solid rgba(180,221,164,0.30)',
             }}
           >
             <span className="text-xs font-bold" style={{ color: 'var(--aurora-heritage-gold-deep)' }}>{partnerInitials}</span>
@@ -506,8 +506,8 @@ const GreenRoomChat = (props = {}) => {
             className="flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all disabled:opacity-50 shrink-0"
             style={{
               background: goldGradient,
-              color: '#FFF',
-              boxShadow: '0 6px 18px rgba(212,168,95,0.35)',
+              color: 'var(--dst-on-fill-ink)',
+              boxShadow: '0 6px 18px rgba(180,221,164,0.35)',
             }}
           >
             {startingRehearsal ? <Loader2 size={13} className="animate-spin" /> : <Video size={13} />}
@@ -589,7 +589,7 @@ const GreenRoomChat = (props = {}) => {
                     className="flex-1 flex flex-col items-center gap-1 rounded-xl py-3 text-xs font-semibold transition-all"
                     style={isSelected
                       ? { background: 'rgba(252,224,114,0.16)', border: '1.5px solid var(--aurora-gold)', color: 'var(--aurora-gold-deep)' }
-                      : { background: 'rgba(10,10,10,0.03)', border: '1px solid var(--aurora-line)', color: 'var(--aurora-sub)' }
+                      : { background: 'var(--dst-line-soft)', border: '1px solid var(--aurora-line)', color: 'var(--aurora-sub)' }
                     }
                   >
                     <Clock size={14} />
@@ -630,7 +630,7 @@ const GreenRoomChat = (props = {}) => {
           className="flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold transition-all disabled:opacity-50"
           style={{
             background: 'transparent',
-            border: '1px solid rgba(212,168,95,0.35)',
+            border: '1px solid rgba(180,221,164,0.35)',
             color: 'var(--aurora-heritage-gold-deep)',
           }}
         >
@@ -666,7 +666,7 @@ const GreenRoomChat = (props = {}) => {
                 width: 72, height: 72, borderRadius: '50%', overflow: 'hidden',
                 background: (!hasAvatar(otherActor.avatar_style) && otherActor.headshot)
                   ? `url(${otherActor.headshot}) center/cover`
-                  : 'linear-gradient(135deg, rgba(212,168,95,0.20), rgba(212,168,95,0.40))',
+                  : 'linear-gradient(135deg, rgba(180,221,164,0.20), rgba(180,221,164,0.40))',
                 border: '3px solid #FFFFFF',
                 boxShadow: '0 8px 24px rgba(20,18,14,0.16)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -705,9 +705,9 @@ const GreenRoomChat = (props = {}) => {
                     style={{
                       fontSize: 10, letterSpacing: '0.10em', textTransform: 'uppercase',
                       padding: '4px 10px', borderRadius: 100,
-                      background: 'rgba(212,168,95,0.10)',
+                      background: 'rgba(180,221,164,0.10)',
                       color: 'var(--aurora-heritage-gold-deep)',
-                      border: '1px solid rgba(212,168,95,0.30)',
+                      border: '1px solid rgba(180,221,164,0.30)',
                     }}
                   >
                     {g}
@@ -744,8 +744,8 @@ const GreenRoomChat = (props = {}) => {
                   disabled={sending}
                   className="text-xs px-3.5 py-2 rounded-full transition"
                   style={{
-                    background: 'rgba(212,168,95,0.14)',
-                    border: '1px solid rgba(212,168,95,0.35)',
+                    background: 'rgba(180,221,164,0.14)',
+                    border: '1px solid rgba(180,221,164,0.35)',
                     color: 'var(--aurora-heritage-gold-deep)',
                     cursor: sending ? 'wait' : 'pointer',
                     opacity: sending ? 0.6 : 1,
@@ -792,8 +792,8 @@ const GreenRoomChat = (props = {}) => {
                   onClick={() => setInput(s)}
                   className="text-xs whitespace-nowrap px-3 py-1.5 rounded-full transition"
                   style={{
-                    background: 'rgba(212,168,95,0.10)',
-                    border: '1px solid rgba(212,168,95,0.30)',
+                    background: 'rgba(180,221,164,0.10)',
+                    border: '1px solid rgba(180,221,164,0.30)',
                     color: 'var(--aurora-heritage-gold-deep)',
                   }}
                 >
@@ -813,7 +813,7 @@ const GreenRoomChat = (props = {}) => {
         {sidesFile && (
           <div
             className="mb-2 flex items-center gap-2 rounded-xl px-3 py-2 text-xs"
-            style={{ background: 'rgba(10,10,10,0.04)', color: 'var(--aurora-sub)' }}
+            style={{ background: 'var(--dst-line-soft)', color: 'var(--aurora-sub)' }}
           >
             <FileText size={14} style={{ color: 'var(--aurora-heritage-gold-deep)' }} />
             <span className="flex-1 truncate">{sidesFile.name}</span>
@@ -827,7 +827,7 @@ const GreenRoomChat = (props = {}) => {
               type="button"
               onClick={() => setShowActions((v) => !v)}
               className="flex h-10 w-10 items-center justify-center rounded-full transition-colors"
-              style={{ background: 'rgba(10,10,10,0.04)', border: '1px solid var(--aurora-line)', color: 'var(--aurora-sub)' }}
+              style={{ background: 'var(--dst-line-soft)', border: '1px solid var(--aurora-line)', color: 'var(--aurora-sub)' }}
             >
               {showActions ? <ChevronUp size={18} /> : <Paperclip size={18} />}
             </button>
@@ -906,7 +906,7 @@ const GreenRoomChat = (props = {}) => {
             className="flex-1 rounded-full px-4 py-2.5 text-sm outline-none transition-colors focus:border-[color:var(--aurora-heritage-gold)]"
             style={{
               border: '1px solid var(--aurora-line)',
-              background: 'rgba(10,10,10,0.025)',
+              background: 'var(--dst-line-soft)',
               color: 'var(--aurora-text)',
             }}
           />
@@ -917,8 +917,8 @@ const GreenRoomChat = (props = {}) => {
             className="flex h-10 w-10 items-center justify-center rounded-full transition-all disabled:opacity-40"
             style={{
               background: goldGradient,
-              color: '#FFF',
-              boxShadow: '0 6px 18px rgba(212,168,95,0.32)',
+              color: 'var(--dst-on-fill-ink)',
+              boxShadow: '0 6px 18px rgba(180,221,164,0.32)',
             }}
           >
             {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}

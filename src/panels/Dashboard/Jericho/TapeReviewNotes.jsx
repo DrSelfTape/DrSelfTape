@@ -16,7 +16,7 @@ function scoreChip(v) {
   const n = Number(v);
   if (!Number.isFinite(n)) return null;
   if (n >= 8) return { text: 'Casting-ready', color: 'var(--dst-success)', bg: 'rgba(34,197,94,0.12)' };
-  if (n >= 6) return { text: 'Solid', color: 'var(--dst-brass-ink)', bg: 'rgba(212,168,95,0.14)' };
+  if (n >= 6) return { text: 'Solid', color: 'var(--dst-brass-ink)', bg: 'rgba(180,221,164,0.14)' };
   return { text: 'Needs work', color: 'var(--dst-danger)', bg: 'rgba(255,130,128,0.14)' };
 }
 
@@ -58,7 +58,7 @@ export default function TapeReviewNotes({ review: r, revealStage = 3, afterNotes
     <>
         {/* Verdict */}
         {r.verdict && (
-          <div className="rounded-2xl border border-[#D4A85F]/25 p-4 sm:p-5 tr-reveal" style={{ '--tr-i': 1, background: 'linear-gradient(135deg, rgba(212,168,95,0.10), rgba(122,90,24,0.04))' }}>
+          <div className="rounded-2xl border border-[#D4A85F]/25 p-4 sm:p-5 tr-reveal" style={{ '--tr-i': 1, background: 'linear-gradient(135deg, rgba(180,221,164,0.10), rgba(122,90,24,0.04))' }}>
             <div className="flex items-start gap-3">
               <div className="w-9 h-9 rounded-xl bg-[#D4A85F]/15 flex items-center justify-center flex-shrink-0">
                 <Sparkles size={16} className="text-[var(--dst-brass-ink)]" />

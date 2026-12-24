@@ -141,7 +141,7 @@ const ReaderProfileCard = ({
 
         {/* Connect Button */}
         <CustomButton 
-          className='w-full !bg-primary !text-white hover:!bg-primary-dark !font-semibold !py-2 !rounded-lg !transition-all !shadow-sm hover:!shadow-md disabled:!bg-gray-300 disabled:!cursor-not-allowed !text-sm'
+          className='w-full !bg-primary !text-[var(--dst-on-fill-ink)] hover:!bg-primary-dark !font-semibold !py-2 !rounded-lg !transition-all !shadow-sm hover:!shadow-md disabled:!bg-gray-300 disabled:!cursor-not-allowed !text-sm'
           onClick={onRequestSession}
           disabled={!isAvailable}
         >

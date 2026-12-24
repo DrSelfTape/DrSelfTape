@@ -79,3 +79,33 @@
 .future-theme [class~="text-[rgba(10,10,10,0.7)]"]{color:var(--dst-ink-2)!important}
 .future-theme [class~="text-[rgba(10,10,10,0.78)]"]{color:var(--dst-ink-2)!important}
 .future-theme [class~="text-[rgba(10,10,10,0.82)]"]{color:var(--dst-ink-2)!important}
+/* Web-only and admin screens: the remaining light-palette utilities. Pale
+ * status tints become translucent washes so their label colour stays legible. */
+.future-theme :is([class~="border-gray-100"],[class~="border-gray-200"],[class~="border-gray-300"],[class~="border-[rgba(10,10,10,0.10)]"],[class~="border-[rgba(10,10,10,0.12)]"]){border-color:var(--dst-line)!important}
+.future-theme :is([class~="bg-red-50"],[class~="bg-red-100"]){background-color:color-mix(in srgb,var(--dst-danger) 14%,var(--dst-surface))!important}
+.future-theme :is([class~="bg-green-50"],[class~="bg-green-100"],[class~="bg-emerald-50"],[class~="bg-emerald-100"]){background-color:color-mix(in srgb,var(--dst-success) 14%,var(--dst-surface))!important}
+.future-theme :is([class~="bg-blue-50"],[class~="bg-blue-100"],[class~="bg-indigo-50"]){background-color:color-mix(in srgb,var(--dst-sky) 14%,var(--dst-surface))!important}
+.future-theme :is([class~="bg-amber-50"],[class~="bg-amber-100"],[class~="bg-yellow-50"],[class~="bg-yellow-100"],[class~="bg-orange-50"],[class~="bg-orange-100"]){background-color:color-mix(in srgb,var(--dst-peach) 14%,var(--dst-surface))!important}
+.future-theme :is([class~="bg-purple-50"],[class~="bg-purple-100"]){background-color:color-mix(in srgb,var(--dst-purple) 14%,var(--dst-surface))!important}
+.future-theme :is(.text-red-400,.text-red-800){color:var(--dst-danger)!important}
+.future-theme :is(.text-green-500,.text-green-800,.text-emerald-600,.text-emerald-700){color:var(--dst-success)!important}
+.future-theme :is(.text-blue-500,.text-blue-600,.text-blue-700,.text-blue-800){color:var(--dst-sky)!important}
+.future-theme :is(.text-amber-600,.text-amber-700,.text-amber-800,.text-yellow-600,.text-yellow-700,.text-yellow-800,.text-orange-600,.text-orange-700){color:var(--dst-peach)!important}
+.future-theme :is(.text-purple-600,.text-purple-700,.text-purple-800){color:var(--dst-purple)!important}
+.future-theme [class*="text-[rgba(10,10,10,"]:not([class*="hover:text-[rgba(10,10,10,"]){color:var(--dst-ink-2)!important}
+@media(hover:hover){
+.future-theme :is([class~="hover:bg-gray-50"],[class~="hover:bg-gray-100"],[class~="hover:bg-gray-200"],[class~="hover:bg-[#F4F4EE]"],[class~="hover:bg-white"],[class~="hover:bg-[#1E1E1E]"],[class~="hover:bg-[#2A2A2A]"]):hover{background-color:var(--dst-surface-sunken)!important}
+.future-theme [class~="hover:bg-red-50"]:hover{background-color:color-mix(in srgb,var(--dst-danger) 18%,var(--dst-surface))!important}
+.future-theme [class~="hover:text-[#0A0A0A]"]:hover{color:var(--dst-ink)!important}
+.future-theme :is([class~="hover:bg-[#C09850]"],[class~="hover:bg-[#D4A85F]/90"]):hover{background-color:var(--dst-fill-ink-press)!important}
+}
+.future-theme :is([class~="bg-cyan-100"],[class~="bg-indigo-100"]){background-color:color-mix(in srgb,var(--dst-sky) 14%,var(--dst-surface))!important}
+.future-theme [class~="bg-rose-100"]{background-color:color-mix(in srgb,var(--dst-rose) 14%,var(--dst-surface))!important}
+/* Filled mint controls carry dark ink, whatever white the markup asked for. */
+.future-theme :is(button:is(.bg-blue-500,.bg-blue-600,.bg-indigo-600),a.bg-blue-600){background:var(--dst-fill-ink)!important}
+.future-theme :is([class~="!bg-primary"],.bg-primary,button:is(.bg-blue-500,.bg-blue-600,.bg-indigo-600),a.bg-blue-600,.text-white[class~="bg-[#D4A85F]"]),
+.future-theme :is([class~="!bg-primary"],.bg-primary,button:is(.bg-blue-500,.bg-blue-600,.bg-indigo-600)) :is(span,p,svg){color:var(--dst-on-fill-ink)!important}
+/* MUI date pickers, menus and icons default to black text. */
+.future-theme :is(.MuiPickersInputBase-root,.MuiPickersSectionList-sectionContent,.MuiPickersDay-root,.MuiDayCalendar-weekDayLabel,.MuiPickersMonth-monthButton,.MuiPickersYear-yearButton,.MuiMenuItem-root,.MuiIconButton-root,.MuiAutocomplete-option){color:var(--dst-ink)}
+.future-theme .MuiPickersOutlinedInput-notchedOutline{border-color:var(--dst-line-strong)}
+.future-theme :is(.MuiPickersDay-root,.MuiPickersMonth-monthButton,.MuiPickersYear-yearButton).Mui-selected{background:var(--dst-fill-ink);color:var(--dst-on-fill-ink)}

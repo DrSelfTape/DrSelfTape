@@ -19,7 +19,7 @@ const RANGE_OPTIONS = [
 
 const PLAN_COLORS = {
   basic: '#3b82f6',
-  plus: '#D4A85F',
+  plus: '#B4DDA4',
   premium: '#FF8280',
 };
 
@@ -31,7 +31,7 @@ const TYPE_LABELS = {
 };
 const TYPE_COLORS = {
   cd_coach: '#FF8280',
-  live_scene: '#D4A85F',
+  live_scene: '#B4DDA4',
   scene_generator: '#3b82f6',
   audition_prep: '#22c55e',
 };
@@ -177,15 +177,15 @@ export default function AdminReports() {
             <AreaChart data={dailySignups}>
               <defs>
                 <linearGradient id="signupsGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#D4A85F" stopOpacity={0.4} />
-                  <stop offset="100%" stopColor="#D4A85F" stopOpacity={0} />
+                  <stop offset="0%" stopColor="#B4DDA4" stopOpacity={0.4} />
+                  <stop offset="100%" stopColor="#B4DDA4" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(10,10,10,0.06)" />
-              <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'rgba(10,10,10,0.5)' }} />
-              <YAxis tick={{ fontSize: 10, fill: 'rgba(10,10,10,0.5)' }} allowDecimals={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--dst-line)" />
+              <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'var(--dst-ink-2)' }} />
+              <YAxis tick={{ fontSize: 10, fill: 'var(--dst-ink-2)' }} allowDecimals={false} />
               <Tooltip />
-              <Area type="monotone" dataKey="count" stroke="#D4A85F" strokeWidth={2} fill="url(#signupsGrad)" />
+              <Area type="monotone" dataKey="count" stroke="#B4DDA4" strokeWidth={2} fill="url(#signupsGrad)" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -200,9 +200,9 @@ export default function AdminReports() {
                   <stop offset="100%" stopColor="#FF8280" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(10,10,10,0.06)" />
-              <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'rgba(10,10,10,0.5)' }} />
-              <YAxis tick={{ fontSize: 10, fill: 'rgba(10,10,10,0.5)' }} allowDecimals={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--dst-line)" />
+              <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'var(--dst-ink-2)' }} />
+              <YAxis tick={{ fontSize: 10, fill: 'var(--dst-ink-2)' }} allowDecimals={false} />
               <Tooltip />
               <Area type="monotone" dataKey="count" stroke="#FF8280" strokeWidth={2} fill="url(#sessionsGrad)" />
             </AreaChart>
@@ -264,19 +264,19 @@ export default function AdminReports() {
           {sessionsByType.length > 0 ? (
             <ResponsiveContainer width="100%" height={220}>
               <BarChart data={sessionsByType} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(10,10,10,0.06)" />
-                <XAxis type="number" tick={{ fontSize: 10, fill: 'rgba(10,10,10,0.5)' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--dst-line)" />
+                <XAxis type="number" tick={{ fontSize: 10, fill: 'var(--dst-ink-2)' }} />
                 <YAxis
                   type="category"
                   dataKey="type"
-                  tick={{ fontSize: 11, fill: 'rgba(10,10,10,0.6)' }}
+                  tick={{ fontSize: 11, fill: 'var(--dst-ink-2)' }}
                   tickFormatter={(v) => TYPE_LABELS[v] || v}
                   width={110}
                 />
                 <Tooltip />
                 <Bar dataKey="count" radius={[0, 4, 4, 0]}>
                   {sessionsByType.map((entry) => (
-                    <Cell key={entry.type} fill={TYPE_COLORS[entry.type] || '#D4A85F'} />
+                    <Cell key={entry.type} fill={TYPE_COLORS[entry.type] || '#B4DDA4'} />
                   ))}
                 </Bar>
               </BarChart>

@@ -234,7 +234,7 @@ export default function NotificationBell({ onNavigate }) {
 
   const panelContent = (
     <>
-      <button type="button" onClick={() => setPreferencesOpen(v => !v)} style={{ padding: 14, color: '#72531c' }}>{preferencesOpen ? 'Back to inbox' : 'Notification preferences'}</button>
+      <button type="button" onClick={() => setPreferencesOpen(v => !v)} style={{ padding: 14, color: 'var(--dst-brass-ink)' }}>{preferencesOpen ? 'Back to inbox' : 'Notification preferences'}</button>
       {preferencesOpen && <CommunicationPreferences />}
       {campaignError && <p role="alert">{campaignError}</p>}
       {/* Header */}
@@ -257,7 +257,7 @@ export default function NotificationBell({ onNavigate }) {
               {markingAll ? 'MARKING…' : unread.length === 1 ? 'MARK READ' : 'MARK ALL READ'}
             </button>
           )}
-          <button onClick={() => setOpen(false)} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(10,10,10,0.04)', color: 'var(--aurora-sub)' }}>
+          <button onClick={() => setOpen(false)} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'var(--dst-line-soft)', color: 'var(--aurora-sub)' }}>
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -281,12 +281,12 @@ export default function NotificationBell({ onNavigate }) {
         )}
         {!loading && sorted.map((notif) => {
           const Icon = NOTIF_ICONS[notif.type] || Bell;
-          const color = NOTIF_COLORS[notif.type] || '#D4A85F';
+          const color = NOTIF_COLORS[notif.type] || '#B4DDA4';
           const isUnread = !notif.is_read;
           return (
             <div key={notif.id} onClick={() => handleClick(notif)}
               className="flex gap-3 cursor-pointer transition-colors"
-              style={{ padding: '13px 18px', background: isUnread ? 'rgba(212,168,95,0.09)' : 'transparent', borderBottom: '1px solid var(--aurora-line-soft, rgba(10,10,10,0.045))' }}
+              style={{ padding: '13px 18px', background: isUnread ? 'rgba(180,221,164,0.09)' : 'transparent', borderBottom: '1px solid var(--aurora-line-soft, var(--dst-line))' }}
             >
               {/* Aurora glyph badge — dark icon on a color gradient */}
               <div className="flex items-center justify-center shrink-0" style={{
@@ -306,9 +306,9 @@ export default function NotificationBell({ onNavigate }) {
                   <span className="aurora-mono shrink-0" style={{ fontSize: 9, color: 'var(--text-dim)', letterSpacing: '0.1px' }}>{timeAgo(notif.created_at)}</span>
                 </div>
                 {notif.message && <p className={notif.type === 'campaign' ? 'leading-relaxed' : 'line-clamp-2 leading-relaxed'} style={{ fontSize: 11.5, marginTop: 3, color: 'var(--text-muted)' }}>{notif.message}</p>}
-                {notif.data?.cta_label && <span style={{ color: '#72531c', fontSize: 12 }}>{notif.data.cta_label} →</span>}
+                {notif.data?.cta_label && <span style={{ color: 'var(--dst-brass-ink)', fontSize: 12 }}>{notif.data.cta_label} →</span>}
               </div>
-              {isUnread && <span className="shrink-0" style={{ width: 7, height: 7, marginTop: 6, borderRadius: 100, background: '#D4A85F', boxShadow: '0 0 6px #D4A85F' }} />}
+              {isUnread && <span className="shrink-0" style={{ width: 7, height: 7, marginTop: 6, borderRadius: 100, background: '#B4DDA4', boxShadow: '0 0 6px #B4DDA4' }} />}
             </div>
           );
         })}
@@ -335,7 +335,7 @@ export default function NotificationBell({ onNavigate }) {
       >
         <Bell className="w-[16px] h-[16px]" style={{ color: 'var(--aurora-text)' }} />
         {unread.length > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full text-white text-[10px] font-bold flex items-center justify-center px-1"
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full text-[var(--dst-on-fill-ink)] text-[10px] font-bold flex items-center justify-center px-1"
             style={{
               background: 'var(--aurora-accent)',
               boxShadow: '0 4px 12px rgba(255,130,128,0.45)',
@@ -374,7 +374,7 @@ export default function NotificationBell({ onNavigate }) {
           <div ref={panelRef} className="fixed inset-0 z-[9999] flex flex-col"
             style={{ background: 'var(--aurora-bg, #FAFAF7)', color: 'var(--text-primary)', animation: 'notifSheetIn 0.42s cubic-bezier(.2,.75,.25,1)' }}>
             {/* aurora orbs */}
-            <div style={{ position: 'absolute', inset: '-12%', pointerEvents: 'none', zIndex: 0, background: 'radial-gradient(65% 45% at 90% 4%, rgba(212,168,95,0.30) 0%, transparent 55%), radial-gradient(55% 40% at -5% 28%, rgba(167,214,255,0.45) 0%, transparent 55%), radial-gradient(50% 38% at 55% 96%, rgba(159,230,180,0.40) 0%, transparent 55%)' }} />
+            <div style={{ position: 'absolute', inset: '-12%', pointerEvents: 'none', zIndex: 0, background: 'radial-gradient(65% 45% at 90% 4%, rgba(180,221,164,0.30) 0%, transparent 55%), radial-gradient(55% 40% at -5% 28%, rgba(167,214,255,0.45) 0%, transparent 55%), radial-gradient(50% 38% at 55% 96%, rgba(159,230,180,0.40) 0%, transparent 55%)' }} />
 
             {/* Header */}
             <div style={{ position: 'relative', zIndex: 2, padding: 'calc(env(safe-area-inset-top, 0px) + 12px) 22px 0' }}>
@@ -384,14 +384,14 @@ export default function NotificationBell({ onNavigate }) {
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
                 </button>
                 <button onClick={doMarkAll} disabled={unread.length === 0 || markingAll} className="aurora-mono"
-                  style={{ background: 'transparent', border: 'none', color: unread.length ? '#7A5A18' : 'var(--text-dim)', fontSize: 10, letterSpacing: '0.12px', fontWeight: 600, cursor: unread.length ? 'pointer' : 'default', padding: '8px 0' }}>
+                  style={{ background: 'transparent', border: 'none', color: unread.length ? '#C8F6B6' : 'var(--text-dim)', fontSize: 10, letterSpacing: '0.12px', fontWeight: 600, cursor: unread.length ? 'pointer' : 'default', padding: '8px 0' }}>
                   {markingAll ? 'MARKING…' : unread.length ? 'READ ALL' : 'INBOX ZERO'}
                 </button>
               </div>
               <div className="flex items-baseline" style={{ gap: 10, marginTop: 10, marginBottom: 4 }}>
                 <div style={{ fontFamily: "'Playfair Display', serif", fontSize: 32, letterSpacing: '-0.4px', lineHeight: 1, color: 'var(--text-primary)' }}>Notifications</div>
                 {unread.length > 0 ? (
-                  <div className="aurora-mono" style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.1px', padding: '4px 8px', borderRadius: 100, background: 'linear-gradient(135deg, #C99A4E, #D4A85F 60%, #F0D097)', color: '#1A1408', border: '1px solid rgba(255,255,255,0.5)', boxShadow: '0 4px 12px rgba(212,168,95,0.4)', animation: 'notifPillIn 0.35s cubic-bezier(.3,1.6,.4,1)' }}>{unread.length} NEW</div>
+                  <div className="aurora-mono" style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.1px', padding: '4px 8px', borderRadius: 100, background: 'linear-gradient(135deg, #9CCB8C, #B4DDA4 60%, #DDFFD0)', color: '#1A1408', border: '1px solid rgba(255,255,255,0.5)', boxShadow: '0 4px 12px rgba(180,221,164,0.4)', animation: 'notifPillIn 0.35s cubic-bezier(.3,1.6,.4,1)' }}>{unread.length} NEW</div>
                 ) : (
                   <div className="aurora-mono" style={{ fontSize: 9, fontWeight: 700, letterSpacing: '0.1px', padding: '4px 8px', borderRadius: 100, background: '#9FE6B4', color: '#0E1A14', border: '1px solid rgba(255,255,255,0.6)', animation: 'notifPillIn 0.35s cubic-bezier(.3,1.6,.4,1)' }}>ALL CLEAR ✦</div>
                 )}
@@ -415,7 +415,7 @@ export default function NotificationBell({ onNavigate }) {
 
             {/* Feed */}
             <div className="flex-1 overflow-y-auto overscroll-contain" style={{ position: 'relative', zIndex: 1, padding: '2px 22px calc(40px + env(safe-area-inset-bottom, 0px))', WebkitOverflowScrolling: 'touch' }}>
-              <button type="button" onClick={() => setPreferencesOpen(v => !v)} style={{ minHeight: 44, color: '#72531c' }}>{preferencesOpen ? 'Close preferences' : 'Notification preferences'}</button>
+              <button type="button" onClick={() => setPreferencesOpen(v => !v)} style={{ minHeight: 44, color: 'var(--dst-brass-ink)' }}>{preferencesOpen ? 'Close preferences' : 'Notification preferences'}</button>
               {preferencesOpen && <CommunicationPreferences />}
               {campaignError && <p role="alert">{campaignError}</p>}
               {loading && <div className="flex items-center justify-center py-12"><div className="w-6 h-6 border-2 border-[#D4A85F]/30 border-t-[#FF8280] rounded-full animate-spin" /></div>}
@@ -430,19 +430,19 @@ export default function NotificationBell({ onNavigate }) {
                 <div key={g + filter} style={{ marginBottom: 10 }}>
                   <div className="flex items-center" style={{ gap: 10, margin: '10px 2px' }}>
                     <div className="aurora-mono" style={{ fontSize: 10, letterSpacing: '0.18px', textTransform: 'uppercase', color: 'var(--text-dim)' }}>{GROUP_LABEL[g]}</div>
-                    <div style={{ flex: 1, height: 1, background: 'var(--aurora-line, rgba(10,10,10,0.06))' }} />
+                    <div style={{ flex: 1, height: 1, background: 'var(--aurora-line, var(--dst-line-soft))' }} />
                   </div>
                   <div className="flex flex-col" style={{ gap: 10 }}>
                     {rows.map((notif) => {
                       const Icon = NOTIF_ICONS[notif.type] || Bell;
-                      const color = NOTIF_COLORS[notif.type] || '#D4A85F';
+                      const color = NOTIF_COLORS[notif.type] || '#B4DDA4';
                       const isUnread = !notif.is_read;
                       const featured = notif.type === 'scene_partner_match';
                       const delay = (stagger++) * 0.05;
                       if (featured) {
                         return (
                           <div key={notif.id} onClick={() => handleClick(notif)} className="notif-row"
-                            style={{ animationDelay: `${delay}s`, background: 'linear-gradient(135deg, #C99A4E 0%, #D4A85F 42%, #F0D097 100%)', borderRadius: 22, padding: '15px 18px', color: '#1A1408', border: '1px solid rgba(255,255,255,0.45)', position: 'relative', overflow: 'hidden', boxShadow: '0 12px 30px rgba(212,168,95,0.4), inset 0 1px 0 rgba(255,255,255,0.6)', cursor: 'pointer' }}>
+                            style={{ animationDelay: `${delay}s`, background: 'linear-gradient(135deg, #9CCB8C 0%, #B4DDA4 42%, #DDFFD0 100%)', borderRadius: 22, padding: '15px 18px', color: '#1A1408', border: '1px solid rgba(255,255,255,0.45)', position: 'relative', overflow: 'hidden', boxShadow: '0 12px 30px rgba(180,221,164,0.4), inset 0 1px 0 rgba(255,255,255,0.6)', cursor: 'pointer' }}>
                             <div style={{ position: 'absolute', inset: 7, borderRadius: 16, border: '1px solid rgba(255,255,255,0.22)', pointerEvents: 'none' }} />
                             <div style={{ position: 'absolute', right: -40, top: -40, width: 150, height: 150, borderRadius: '50%', background: 'rgba(255,255,255,0.45)', filter: 'blur(28px)' }} />
                             <div className="flex justify-between items-center" style={{ position: 'relative' }}>
@@ -474,7 +474,7 @@ export default function NotificationBell({ onNavigate }) {
                                 </div>
                               </div>
                               {notif.message && <div className={notif.type === 'campaign' ? '' : 'line-clamp-2'} style={{ fontSize: 11.5, color: 'var(--text-muted)', marginTop: 4, lineHeight: 1.45 }}>{notif.message}</div>}
-                              {notif.data?.cta_label && <span style={{ color: '#72531c', fontSize: 12 }}>{notif.data.cta_label} →</span>}
+                              {notif.data?.cta_label && <span style={{ color: 'var(--dst-brass-ink)', fontSize: 12 }}>{notif.data.cta_label} →</span>}
                             </div>
                           </div>
                         </div>
@@ -490,9 +490,9 @@ export default function NotificationBell({ onNavigate }) {
               @keyframes notifSheetIn { from { transform: translateY(8%); opacity: 0; } to { transform: none; opacity: 1; } }
               @keyframes notifRowIn { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
               @keyframes notifPillIn { from { transform: scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
-              @keyframes notifDotGlow { 0%, 100% { box-shadow: 0 0 4px rgba(212,168,95,0.7); } 50% { box-shadow: 0 0 12px #D4A85F; } }
+              @keyframes notifDotGlow { 0%, 100% { box-shadow: 0 0 4px rgba(180,221,164,0.7); } 50% { box-shadow: 0 0 12px #B4DDA4; } }
               .notif-row { animation: notifRowIn 0.4s cubic-bezier(.2,.7,.3,1) both; }
-              .notif-dot { width: 8px; height: 8px; border-radius: 100px; flex-shrink: 0; background: #D4A85F; border: 1.5px solid #fff; animation: notifDotGlow 2.4s ease-in-out infinite; }
+              .notif-dot { width: 8px; height: 8px; border-radius: 100px; flex-shrink: 0; background: #B4DDA4; border: 1.5px solid #fff; animation: notifDotGlow 2.4s ease-in-out infinite; }
               @media (prefers-reduced-motion: reduce) { .notif-row, .notif-dot { animation: none !important; } }
             `}</style>
           </div>

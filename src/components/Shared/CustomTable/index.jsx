@@ -72,7 +72,7 @@ export const CustomTable = ({
           height: '100%',
           overflow: 'auto',
           borderRadius: '8px',
-          backgroundColor: 'var(--color-white)',
+          backgroundColor: 'var(--dst-surface)',
         }}
       >
         <Table
