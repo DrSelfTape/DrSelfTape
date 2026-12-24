@@ -29,3 +29,9 @@ test('basic reader accepts installed voices only and settles on cancellation and
   utterance.onend();
   await third.promise;
 });
+
+test('English voices come first, the device default leads, and sound effects are left out', () => {
+  const voice = (name, lang, isDefault) => ({ name, lang, default: isDefault, localService: true });
+  const voices = [voice('Amelie', 'fr-FR'), voice('Bells', 'en-US'), voice('Daniel', 'en-GB'), voice('Samantha', 'en-US', true), voice('Bad News', 'en-US')];
+  assert.deepEqual(localReaderVoices({ getVoices: () => voices }).map((v) => v.name), ['Samantha', 'Daniel', 'Amelie']);
+});

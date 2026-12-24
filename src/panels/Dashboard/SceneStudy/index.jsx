@@ -11,6 +11,8 @@ import useAIGate from '../../../components/AIConsent/useAIGate';
 import { parseScript, extractCharacters } from '../../../utils/scriptParse';
 import { unlockAudio } from '../../../utils/unlockAudio';
 import { readerPrefs, saveReaderPrefs } from './readerPrefs';
+import useDeviceVoices from './useDeviceVoices';
+import { unlockBasic } from '../../../utils/basicReader';
 
 // Picking a role lands straight in the AI Reader. The silent teleprompter
 // used to sit between them as its own step with a Practice / AI Reader toggle,
@@ -33,6 +35,16 @@ export default function SceneStudy() {
   const [cachedCharacters, setCachedCharacters] = useState(null);
   const [selectedRole, setSelectedRole] = useState('');
   const [selectedVoice, setSelectedVoice] = useState(() => readerPrefs().voice);
+  const deviceVoices = useDeviceVoices();
+  const [reader, setReader] = useState(() => ({ engine: readerPrefs().engine, voiceURI: readerPrefs().voiceURI }));
+  // A remembered voice can be missing on this device: fall back to one it has.
+  const engine = reader.engine === 'basic' && deviceVoices.length ? 'basic' : 'premium';
+  const voiceURI = (deviceVoices.find((v) => v.voiceURI === reader.voiceURI) || deviceVoices[0])?.voiceURI || '';
+  const selectReader = (patch) => {
+    const next = { engine, voiceURI, ...patch };
+    setReader(next);
+    saveReaderPrefs(next);
+  };
   // False only when the actor asked for the reader's full setup first.
   const [autoStart, setAutoStart] = useState(true);
   // Unlocked by the tap that starts the scene, then owned by LiveSceneMode.
@@ -127,6 +139,9 @@ export default function SceneStudy() {
         userRole={selectedRole}
         characters={characters}
         initialVoice={selectedVoice}
+        initialEngine={engine}
+        initialVoiceURI={voiceURI}
+        onReader={selectReader}
         craftSkill={craftSkill}
         autoStart={autoStart}
         audioContextRef={audioContextRef}
@@ -231,8 +246,13 @@ export default function SceneStudy() {
           onSelectRole={setSelectedRole}
           selectedVoice={selectedVoice}
           onSelectVoice={(v) => { setSelectedVoice(v); saveReaderPrefs({ voice: v }); }}
+          deviceVoices={deviceVoices}
+          engine={engine}
+          voiceURI={voiceURI}
+          onSelectEngine={selectReader}
           onStart={() => {
             audioContextRef.current = unlockAudio(audioContextRef.current);
+            if (engine === 'basic') unlockBasic();
             setAutoStart(true);
             setStep('live');
           }}

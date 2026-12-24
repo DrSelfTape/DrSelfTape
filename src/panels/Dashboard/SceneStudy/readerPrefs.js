@@ -9,6 +9,8 @@ export function readerPrefs() {
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* use defaults */ }
   return {
     voice: PARTNER_VOICE_IDS.includes(saved.voice) ? saved.voice : DEFAULT_PARTNER_VOICE,
+    engine: saved.engine === 'basic' ? 'basic' : 'premium',
+    voiceURI: typeof saved.voiceURI === 'string' ? saved.voiceURI : '',
     timed: saved.timed === true,
     pauseSeconds: [2, 3, 5, 8].includes(saved.pauseSeconds) ? saved.pauseSeconds : 3,
   };

@@ -13,6 +13,10 @@ export default function RolePicker({
   onSelectRole,
   selectedVoice,
   onSelectVoice,
+  deviceVoices = [],
+  engine = 'premium',
+  voiceURI,
+  onSelectEngine,
   onStart,
   onOptions,
   onTape,
@@ -49,7 +53,39 @@ export default function RolePicker({
       )}
 
       <h3 className="text-base font-bold text-[#0A0A0A] mt-8 mb-3">Your reader’s voice</h3>
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-2 gap-2 mb-3" role="group" aria-label="Voice quality">
+        {[
+          { id: 'premium', label: 'Premium', note: 'Natural character voices. Uses AI tokens unless your plan is unlimited.' },
+          { id: 'basic', label: 'Basic', note: deviceVoices.length ? 'Your device’s own voice. Never uses tokens.' : 'No voices installed on this device.' },
+        ].map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={engine === option.id}
+            disabled={option.id === 'basic' && !deviceVoices.length}
+            onClick={() => onSelectEngine({ engine: option.id })}
+            className={`${chip(engine === option.id)} px-4 py-3 text-left disabled:opacity-50 disabled:cursor-not-allowed`}
+          >
+            <span className="block text-sm font-semibold">{option.label}</span>
+            <span className="block text-xs text-[rgba(10,10,10,0.62)]">{option.note}</span>
+          </button>
+        ))}
+      </div>
+      {engine === 'basic' ? (
+        <label className="block text-sm font-medium text-[#0A0A0A]">
+          Device voice
+          <select
+            value={voiceURI}
+            onChange={(event) => onSelectEngine({ voiceURI: event.target.value })}
+            className="block w-full min-h-[44px] mt-1 px-3 rounded-xl border border-[var(--dst-line)] bg-white"
+          >
+            {deviceVoices.map((v) => <option key={v.voiceURI} value={v.voiceURI}>{v.name} · {v.lang}</option>)}
+          </select>
+          <span className="block mt-2 text-xs font-normal text-[rgba(10,10,10,0.62)]">
+            One voice reads every other character.{onTape && ' Self-tapes always use a premium voice.'}
+          </span>
+        </label>
+      ) : <div className="flex flex-wrap gap-2">
         {VOICES.map((v) => (
           <button
             key={v.id}
@@ -62,7 +98,7 @@ export default function RolePicker({
             <span className="block text-xs text-[rgba(10,10,10,0.62)]">{v.gender} · {v.accent}</span>
           </button>
         ))}
-      </div>
+      </div>}
 
       <button
         type="button"
