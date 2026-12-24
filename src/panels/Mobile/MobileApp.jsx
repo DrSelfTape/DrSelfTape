@@ -993,7 +993,7 @@ const MORE_FEATURES = [
   // Review tab's compare mode (dst_compare_takes handoff, see TapeReview.jsx).
   { id: "compare-takes", label: "Compare Takes", desc: "Upload 2–4 takes — AI picks the winner", emoji: "🏆", color: "#FCE072", section: "AI Studio" },
   { id: "cd-sim", label: "Acting Coach", desc: "Get expert feedback on your scene work", emoji: "🎭", color: "#FF8280", section: "AI Studio" },
-  { id: "generator", label: "Scene Generator", desc: "AI-written sides on demand", emoji: "✨", color: "#FF8280", section: "AI Studio" },
+  { id: "generator", label: "Scene Generator", desc: "Scenes and monologues on demand", emoji: "✨", color: "#FF8280", section: "AI Studio" },
   { id: "scripts", label: "Scripts", desc: "Your personal script library", emoji: "📝", color: "#FFB49A", section: "Practice" },
   { id: "self-tapes", label: "Self-Tapes", desc: "Record and submit auditions", emoji: "📹", color: "#FFB49A", section: "Practice" },
   { id: "progress", label: "Progress", desc: "Your practice week and lines to work on", emoji: "📈", color: "#A7ECDA", section: "Practice" },

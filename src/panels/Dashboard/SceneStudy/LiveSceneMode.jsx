@@ -366,7 +366,12 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
   // actor's role AND the partner. A flattened/garbled script that collapses to
   // one undifferentiated blob has no cue to listen for — so we run TIMED mode
   // instead of stranding the actor on a dead "Line 1 of 1" reader.
+  // A monologue: every line is the actor's. There is no reader to hand over to,
+  // so the scene moves on one beat at a time.
+  const solo = lines?.length > 1 && lines.every((l) => l.character === userRole);
+
   const canListen = useMemo(() => {
+    if (solo) return true;
     // Derive the distinct-character check from `lines` (the actual playback
     // array) rather than the `characters` prop — after a mis-parse the two can
     // diverge, leaving the selected role with no real beats and stranding the
@@ -377,7 +382,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     const actorBeats = lines.filter((l) => l.character === userRole).length;
     const partnerBeats = lines.filter((l) => l.character !== userRole).length;
     return actorBeats >= 1 && partnerBeats >= 1;
-  }, [lines, userRole]);
+  }, [lines, userRole, solo]);
 
   // ── Casting ────────────────────────────────────────────────────────────────
   // Every non-user character, in the order they first speak. Derived from
@@ -853,7 +858,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       // Listen mode advances ONE line at a time (consecutive same-character
       // lines are separate beats). Voice mode keeps skip-to-next-AI.
       let nextIdx;
-      if (readerModeRef.current === 'listen') {
+      if (solo || readerModeRef.current === 'listen') {
         nextIdx = currentLineIdxRef.current + 1;
       } else {
         nextIdx = currentLineIdxRef.current;
@@ -870,7 +875,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
 
       // The next line is ALSO the actor's (listen mode) → advance the
       // teleprompter and listen for it; don't hand off to the reader yet.
-      if (readerModeRef.current === 'listen' && lines[nextIdx].character === userRole) {
+      if ((solo || readerModeRef.current === 'listen') && lines[nextIdx].character === userRole) {
         setCurrentLine(nextIdx);
         scrollToLine(nextIdx);
         setStatus('listening');
@@ -886,7 +891,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
         isProcessingRef.current = false;
       }
     },
-    [lines, userRole, playAiLinesFrom, scrollToLine, setCurrentLine, finishScene]
+    [lines, userRole, solo, playAiLinesFrom, scrollToLine, setCurrentLine, finishScene]
   );
 
   // The actor's expected turn = the CURRENT line only — progress one beat at a
@@ -979,14 +984,14 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
           if (isActiveRef.current) {
             fire(finalSoFar || final);
           }
-        }, quietMsToEnd(expected, heard));
+        }, quietMsToEnd(expected, heard) * (solo ? 2 : 1)); // a pause belongs to a monologue
       } else if (hasInterimRef.current) {
         // Still getting interim results — set longer timeout
         silenceTimerRef.current = setTimeout(() => {
           if (isActiveRef.current && displayText) {
             fire(heard || displayText);
           }
-        }, quietMsToEnd(expected, heard));
+        }, quietMsToEnd(expected, heard) * (solo ? 2 : 1)); // a pause belongs to a monologue
       }
     };
 
@@ -1023,7 +1028,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     } catch {
       // recognition start failed
     }
-  }, [SpeechRecognition, handleActorLineComplete, expectedActorTurn]);
+  }, [SpeechRecognition, handleActorLineComplete, expectedActorTurn, solo]);
 
   // ── Native "listen" mode (iOS default): SFSpeechRecognizer via the Capgo
   // plugin + known-line endpointing. Both engines share expectedActorTurn and
@@ -1552,9 +1557,9 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
   // Back to the cue before this line: the actor hears it again, then answers.
   const goBack = useCallback(() => {
     let idx = currentLineIdxRef.current - 1;
-    while (idx > 0 && lines[idx].character === userRole) idx -= 1;
+    while (!solo && idx > 0 && lines[idx].character === userRole) idx -= 1;
     playFrom(Math.max(0, idx));
-  }, [lines, userRole, playFrom]);
+  }, [lines, userRole, solo, playFrom]);
 
   const startHandsFree = () => {
     setShowMicPermission(false);
@@ -2069,7 +2074,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       {/* Bottom Status Bar */}
       {sceneStarted && <StudioRehearsalControls status={status} paused={isPaused} complete={sceneComplete}
         actorTurn={status === 'listening' && lines[currentLineIdx]?.character === userRole}
-        readerMode={readerMode} transcript={liveTranscript} onNext={forceAdvanceActor}
+        solo={solo} readerMode={readerMode} transcript={liveTranscript} onNext={forceAdvanceActor}
         onPause={pauseScene} onResume={resumeScene} onEnd={() => endScene()} onTimed={() => switchToPretimedRef.current?.()}
         onBack={goBack} onAgain={() => runFrom(0)} onTape={onTape && (() => endScene(onTape))} />}
       <div className="dst-rehearsal-footer px-4 sm:px-6 py-3 border-t border-[#1a1a2e] flex items-center justify-between">
@@ -2103,7 +2108,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
             </div>
           )}
           <span className="text-xs text-[rgba(10,10,10,0.62)] hidden sm:inline">
-            {readerSettings.engine === 'basic' ? 'Device voice' : partnerCharacters.length > 1
+            {solo ? 'Monologue' : readerSettings.engine === 'basic' ? 'Device voice' : partnerCharacters.length > 1
               ? `${partnerCharacters.length} voices`
               : voiceLabel(voiceFor(partnerName))}
           </span>

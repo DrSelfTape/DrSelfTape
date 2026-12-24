@@ -15,9 +15,10 @@ export const SCRIPT = [
 ].join('\n');
 
 const entry = `
-import React from 'react';
+import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import SceneStudy from './src/panels/Dashboard/SceneStudy/index.jsx';
+import Generator from './src/panels/Dashboard/AuditionGenerator/index.jsx';
 window.requests = [];
 window.recognizers = [];
 // Hears nothing by itself; a test says a line with window.say(text).
@@ -37,7 +38,13 @@ navigator.mediaDevices.getUserMedia = async () => new MediaStream([
   ...canvas.captureStream(5).getTracks(),
   ...new AudioContext().createMediaStreamDestination().stream.getTracks(),
 ]);
-createRoot(document.getElementById('root')).render(<SceneStudy/>);
+// window.startAt = 'generator' opens the Scene Generator; its buttons lead on to Scene Study.
+function Flow() {
+  const [path, setPath] = useState(window.startAt);
+  window.goTo = setPath;
+  return path === 'generator' ? <Generator/> : <SceneStudy/>;
+}
+createRoot(document.getElementById('root')).render(<Flow/>);
 `;
 
 // A real, short WAV, so the page decodes and plays it for real. Silent unless a
@@ -52,14 +59,15 @@ const wav = () => {
   if (window.voiceSeconds) for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.sin(i / 3) * 9000, true);
   return b;
 };
-export default { post: async (url, body) => { window.requests.push({ url, body }); return { data: url === 'tts' ? wav() : {} }; } };`;
+export default { post: async (url, body) => { window.requests.push({ url, body }); return { data: url === 'tts' ? wav() : url === 'generate' ? { data: { scene: window.written } } : {} }; } };`;
 
 const mocks = {
-  'react-router-dom': `const location = { state: { scriptContent: ${JSON.stringify(SCRIPT)}, characters: ['MARA', 'CLAIRE'] } };
+  'react-router-dom': `let location = { state: { scriptContent: ${JSON.stringify(SCRIPT)}, characters: ['MARA', 'CLAIRE'] } };
+    export const useNavigate = () => (path, options) => { location = options; window.goTo(path); };
     export const useLocation = () => location; export const useSearchParams = () => [new URLSearchParams()];`,
   'react-redux': 'const dispatch = () => Promise.resolve({}); export const useDispatch = () => dispatch; export const useSelector = () => null;',
   'http': http,
-  'constant': `export const baseURL = ''; export default { tts: 'tts', scenePartner: 'partner', sceneDirections: 'directions' };`,
+  'constant': `export const baseURL = ''; export default { tts: 'tts', scenePartner: 'partner', sceneDirections: 'directions', generateScene: 'generate' };`,
   'analytics': 'export const trackEvent = () => {}; export const Events = {};',
   'PermissionsModal': `import React from 'react';
     export default ({ isOpen, onGranted, onDenied }) => isOpen ? React.createElement('div', { 'data-mic-modal': true },

@@ -11,11 +11,11 @@ export function StudioRehearsalHeader({ role, lineIndex, lineCount, onEnd }) {
   </header>;
 }
 
-export function StudioRehearsalControls({ status, paused, actorTurn, readerMode, transcript, complete, onNext, onPause, onResume, onEnd, onTimed, onBack, onAgain, onTape }) {
+export function StudioRehearsalControls({ solo = false, status, paused, actorTurn, readerMode, transcript, complete, onNext, onPause, onResume, onEnd, onTimed, onBack, onAgain, onTape }) {
   // The stage/quote area is hidden on phones once the scene starts, so completion
   // has to surface here or the actor is left on "Preparing your next line" forever.
   const heading = complete ? 'Scene complete' : paused ? 'Scene paused' : actorTurn ? 'Your turn' : status === 'playing' ? 'Your scene partner' : status === 'error' ? 'Let’s try again' : 'Preparing your next line';
-  const detail = complete ? 'Go again while it’s fresh, or put it on tape.' : paused ? 'Take a moment. Resume when you’re ready.' : actorTurn ? readerMode === 'pretimed' ? 'Say your line. The scene moves on by itself.' : 'Just say your line. Your partner is listening.' : status === 'playing' ? 'Listen. Let their words land.' : 'Stay in the scene.';
+  const detail = complete ? 'Go again while it’s fresh, or put it on tape.' : paused ? 'Take a moment. Resume when you’re ready.' : actorTurn ? readerMode === 'pretimed' ? 'Say your line. The scene moves on by itself.' : solo ? 'Just say it. The next part comes up when you finish.' : 'Just say your line. Your partner is listening.' : status === 'playing' ? 'Listen. Let their words land.' : 'Stay in the scene.';
   return <footer className="studio-rehearsal-controls">
     <div className="studio-listening" role="status"><span className="studio-mic"><Mic size={23} strokeWidth={1.5} /></span><div><h2><span className="studio-status-dot" data-active={complete || (!paused && actorTurn)} />{heading}</h2><p>{detail}</p></div></div>
     {transcript && actorTurn && <p className="studio-transcript">“{transcript}”</p>}
