@@ -1,7 +1,7 @@
 import ReaderDialogue from './ReaderDialogue';
 import { resultLabel } from '../../../utils/sceneResults';
 
-export default function StudioScript({ lines, userRole, currentLineIdx, panelRef, hideActor = false, showDirections = true, onPick, results }) {
+export default function StudioScript({ lines, userRole, currentLineIdx, panelRef, hideActor = false, showDirections = true, onPick, results, spokenWord = -1, speakDirections }) {
   return (
 <div
           ref={panelRef}
@@ -41,7 +41,7 @@ export default function StudioScript({ lines, userRole, currentLineIdx, panelRef
                     {line.character}
                   </span>
                   <p className={`text-sm leading-snug ${isCurrent ? 'text-[#0A0A0A] font-medium' : 'text-[rgba(10,10,10,0.82)]'}`}>
-                    <ReaderDialogue key={`${currentLineIdx}-${hideActor}`} text={line.dialogue} hidden={isUser && hideActor} showDirections={showDirections}/>
+                    <ReaderDialogue key={`${currentLineIdx}-${hideActor}`} text={line.dialogue} hidden={isUser && hideActor} showDirections={showDirections} speakDirections={speakDirections} spokenWord={isCurrent && !isUser ? spokenWord : -1}/>
                   </p>
                   {results?.[i] && <small className="studio-line-result" data-clear={results[i].clear}>{resultLabel(results[i])}</small>}
                 </div>

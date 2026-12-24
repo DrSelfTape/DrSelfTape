@@ -40,14 +40,16 @@ navigator.mediaDevices.getUserMedia = async () => new MediaStream([
 createRoot(document.getElementById('root')).render(<SceneStudy/>);
 `;
 
-// A real, short, silent WAV, so the page decodes and plays it for real.
+// A real, short WAV, so the page decodes and plays it for real. Silent unless a
+// test sets window.voiceSeconds, which makes it sound that long.
 const http = `
 const wav = () => {
-  const n = 1200, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+  const n = window.voiceSeconds ? window.voiceSeconds * 8000 : 1200, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
   const s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
   s(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true);
   v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 16000, true);
   v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * 2, true);
+  if (window.voiceSeconds) for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.sin(i / 3) * 9000, true);
   return b;
 };
 export default { post: async (url, body) => { window.requests.push({ url, body }); return { data: url === 'tts' ? wav() : {} }; } };`;

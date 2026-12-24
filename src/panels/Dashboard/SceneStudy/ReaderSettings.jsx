@@ -1,14 +1,7 @@
-import { useEffect, useState } from 'react';
-import { localReaderVoices } from '../../../utils/basicReader';
+import useDeviceVoices from './useDeviceVoices';
 
 export default function ReaderSettings({ value, onChange }) {
-  const [voices, setVoices] = useState(() => localReaderVoices());
-  useEffect(() => {
-    const update = () => setVoices(localReaderVoices());
-    window.speechSynthesis?.addEventListener('voiceschanged', update);
-    update();
-    return () => window.speechSynthesis?.removeEventListener('voiceschanged', update);
-  }, []);
+  const voices = useDeviceVoices();
   const change = patch => onChange({ ...value, ...patch });
   return <fieldset className="rounded-xl border border-black/10 p-3 my-3 text-sm text-[#0A0A0A] text-left">
     <legend className="px-1 font-semibold">Reader setup</legend>

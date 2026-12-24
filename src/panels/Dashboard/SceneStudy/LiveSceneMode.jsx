@@ -6,6 +6,7 @@ import ReaderSettings from './ReaderSettings';
 import ReaderDialogue from './ReaderDialogue';
 import SceneResults from './SceneResults';
 import { speakBasic } from '../../../utils/basicReader';
+import { followWords, wordAtChar, wordStarts } from '../../../utils/wordTiming';
 import { StudioRehearsalHeader, StudioRehearsalControls } from './StudioRehearsalChrome';
 import axios from '../../../redux/http';
 import endPoints from '../../../redux/constant';
@@ -211,7 +212,7 @@ const STATUS_MESSAGES = {
   error: 'Something went wrong',
 };
 
-export default function LiveSceneMode({ lines, userRole, characters, initialVoice, craftSkill, autoStart = false, audioContextRef: sharedAudioRef, onTape, onExit }) {
+export default function LiveSceneMode({ lines, userRole, characters, initialVoice, initialEngine = 'premium', initialVoiceURI = '', onReader, craftSkill, autoStart = false, audioContextRef: sharedAudioRef, onTape, onExit }) {
   // Live Study Mode owns its own Pause / End Scene controls in the top
   // banner — the persistent MobileApp top bar + bottom tab pill just
   // crowd the script and the mic. Slide them both away.
@@ -238,17 +239,20 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     setCurrentLineIdx(idx);
   }, []);
   const [errorMsg, setErrorMsg] = useState('');
-  const [readerSettings, setReaderSettings] = useState({ hideActor: false, showDirections: true, speakDirections: false, engine: 'premium', voiceURI: '' });
+  const [readerSettings, setReaderSettings] = useState({ hideActor: false, showDirections: true, speakDirections: false, engine: initialEngine, voiceURI: initialVoiceURI });
   const readerSettingsRef = useRef(readerSettings);
   const updateReaderSettings = value => {
     readerSettingsRef.current = value;
     setReaderSettings(value);
+    onReader?.({ engine: value.engine, voiceURI: value.voiceURI });
     // Do not keep paid prefetches alive after selecting a device voice.
     ttsCacheRef.current.forEach(entry => entry.controller.abort());
     ttsCacheRef.current.clear();
   };
   const readerText = useCallback(text => readerSettingsRef.current.speakDirections ? text : spokenText(text), []);
   const [aiCurrentLine, setAiCurrentLine] = useState('');
+  // The word of that line the reader is on, or -1 when it isn't speaking.
+  const [spokenWord, setSpokenWord] = useState(-1);
   // Which partner is speaking right now — with a voice per character the
   // on-screen name has to follow the audio instead of always naming the lead.
   const [aiCurrentCharacter, setAiCurrentCharacter] = useState('');
@@ -418,7 +422,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
 
   // Ask for the scene's directions on arrival, while the actor is still
   // choosing a voice, so they are ready before the first line is requested.
-  useEffect(() => { if (lines?.length) sceneDirections(lines); }, [lines]);
+  useEffect(() => { if (lines?.length && readerSettingsRef.current.engine === 'premium') sceneDirections(lines); }, [lines]);
 
   /**
    * Fetch — or reuse — the audio for one line. Prefetch and playback both come
@@ -535,7 +539,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
   /**
    * Play TTS audio for the AI response.
    */
-  const playPremiumTTS = useCallback(async (text, selectedVoice, idx) => {
+  const playPremiumTTS = useCallback(async (text, selectedVoice, idx, onWord) => {
     // Each line starts with a clean slate — a failure banner from a previous
     // line disappears as soon as a new line attempts playback.
     setErrorMsg('');
@@ -605,10 +609,18 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
       await new Promise((resolve, reject) => {
         let done = false;
         let watchdog;
+        let stopFollowing = () => {};
+        // A suspended context can still decode, which is all the word times
+        // need. Never waited for: the voice plays with or without them.
+        ctx?.decodeAudioData(arrayBuf.slice(0)).then((heard) => {
+          if (done) return;
+          stopFollowing = followWords(wordStarts(text, heard.getChannelData(0), heard.sampleRate), () => audio.currentTime, onWord);
+        }).catch(() => { /* no highlight for this line */ });
         const cleanup = (error) => {
           if (done) return;
           done = true;
           clearTimeout(watchdog);
+          stopFollowing();
           audio.onended = null;
           audio.onerror = null;
           audio.pause();
@@ -649,6 +661,11 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     return new Promise((resolve, reject) => {
       const source = ctx.createBufferSource();
       source.buffer = audioBuffer;
+      let starts = null;
+      try {
+        starts = wordStarts(text, audioBuffer.getChannelData(0), audioBuffer.sampleRate);
+      } catch { /* the line still plays, without the highlight */ }
+      let stopFollowing = () => {};
       // Boost the reader's voice — TTS output + the post-recording speaker route
       // can be quiet. >1 gain amplifies above the raw buffer level.
       const gain = ctx.createGain();
@@ -666,6 +683,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
         if (done) return;
         done = true;
         clearTimeout(watchdog);
+        stopFollowing();
         source.onended = null;
         if (audioRef.current === source) audioRef.current = null;
         source.disconnect();
@@ -677,23 +695,31 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
         finish(new Error('The reader audio timed out.'));
         try { source.stop(); } catch { /* already ended */ }
       }, watchdogMs);
-      try { source.start(0); } catch (error) { finish(error); }
+      try {
+        source.start(0);
+        const begun = ctx.currentTime + (ctx.outputLatency || 0);
+        stopFollowing = followWords(starts, () => ctx.currentTime - begun, onWord);
+      } catch (error) { finish(error); }
     });
   }, [requestTTS, audioContextRef]);
 
   const playTTS = useCallback(async (text, selectedVoice, idx) => {
     const generation = playGenRef.current;
     setErrorMsg('');
+    setSpokenWord(-1);
     if (!text?.trim()) return;
+    // A stopped line can settle after the next one has begun.
+    const onWord = (word) => { if (generation === playGenRef.current) setSpokenWord(word); };
     try {
       if (readerSettingsRef.current.engine === 'basic') {
-        const playback = speakBasic(text, readerSettingsRef.current.voiceURI);
+        const playback = speakBasic(text, readerSettingsRef.current.voiceURI, undefined, (char) => onWord(wordAtChar(text, char)));
         audioRef.current = playback;
         await playback.promise;
         if (audioRef.current === playback) audioRef.current = null;
       } else {
-        await playPremiumTTS(text, selectedVoice, idx);
+        await playPremiumTTS(text, selectedVoice, idx, onWord);
       }
+      onWord(-1);
     } catch (error) {
       if (generation !== playGenRef.current || !isActiveRef.current) return;
       isActiveRef.current = false;
@@ -1425,6 +1451,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
     if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
     if (cueConfirmRef.current) { clearTimeout(cueConfirmRef.current); cueConfirmRef.current = null; }
     playGenRef.current += 1;
+    setSpokenWord(-1);
     stopCurrentAudio();
     // Resolve any pending actor-line wait so the pre-timed Promise
     // doesn't dangle forever. runPreTimed's post-await `isActiveRef`
@@ -1836,6 +1863,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
           </div>
         )}
         <StudioScript lines={lines} userRole={userRole} currentLineIdx={currentLineIdx} panelRef={scriptPanelRef} hideActor={readerSettings.hideActor} showDirections={readerSettings.showDirections}
+          speakDirections={readerSettings.speakDirections} spokenWord={spokenWord}
           onPick={sceneStarted && (isPaused || sceneComplete) ? runFrom : undefined} results={sceneComplete ? results : undefined}/>
 
         {/* Main Stage */}
@@ -1943,7 +1971,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
                   {aiCurrentCharacter || partnerName}
                 </span>
                 <p className="text-[#0A0A0A] text-xl md:text-3xl font-light leading-relaxed">
-                  <ReaderDialogue text={aiCurrentLine} showDirections={readerSettings.showDirections}/>
+                  <ReaderDialogue text={aiCurrentLine} showDirections={readerSettings.showDirections} speakDirections={readerSettings.speakDirections} spokenWord={spokenWord}/>
                 </p>
               </>
             ) : status === 'listening' && lines[currentLineIdx]?.character === userRole ? (
@@ -2075,7 +2103,7 @@ export default function LiveSceneMode({ lines, userRole, characters, initialVoic
             </div>
           )}
           <span className="text-xs text-[rgba(10,10,10,0.62)] hidden sm:inline">
-            {partnerCharacters.length > 1
+            {readerSettings.engine === 'basic' ? 'Device voice' : partnerCharacters.length > 1
               ? `${partnerCharacters.length} voices`
               : voiceLabel(voiceFor(partnerName))}
           </span>
